@@ -1,128 +1,155 @@
-# � APGI Framework — Implementation TODO
-
-### Security Implementation
-
-- [ ] **HSTS Header** — Web server deployment
-- [ ] **CSRF Token Validation** — Server-side verification on state-changing requests
-- [ ] **Rate Limiting** — 5/min on login, 3/hour on password reset
-- [ ] **Account Lockout** — Lock after 10 failed attempts (30-min cooldown)
-- [ ] **Password Reset Expiration** — 24-hour expiration, one-time use
-- [ ] **Session Management** — HttpOnly cookie auth & validation
-- [ ] **reCAPTCHA Verification** — Backend token verification
-- [ ] **Webhook Signature Verification** — Stripe webhook security
-
-### Infrastructure & Database
-
-- [ ] **TLS/SSL Certificate** — Valid certificate deployment
-- [ ] **Security Headers** — Web server configuration (Apache/Nginx)
-- [ ] **Database Permissions** — Least privilege user access
-- [ ] **Access Logging** — Security event logging & monitoring
-- [ ] **Secure Configuration** — Environment variables for secrets
-
-### UI/UX Polish
-
-- [ ] **"Back to Top" Button** — Floating button visible after 300px scroll
-- [ ] **Copy Button** — On code blocks (pattern in export-ui.js)
-- [ ] **Print Stylesheet** — Optimized styles for printing
-- [ ] **Last Updated Date** — Timestamp on content pages
-- [ ] **Expandable FAQ** — Collapsible Q&A sections
-- [ ] **Page Loading Animation** — Fade-in animation on page load
-- [ ] **Toast Notifications** — Dismiss-able toast messages
-- [ ] **Table of Contents** — Auto-generated TOC for long pages
-- [ ] **Related Content Links** — "See Also" sections
-- [ ] **Floating Contact Widget** — Persistent chat/contact widget
-
-| Page | Rating | Verdict | Suggestions |
-|---|---:|---|---|
-| index.html | 88 | Ready | Strong home page; consolidate duplicates with `index-apgi.html` / `index-polaris.html`. |
-| index-apgi.html | 82 | Not Ready | Duplicate homepage variant; choose canonical winner or remove from navigation. |
-| index-polaris.html | 82 | Not Ready | Duplicate homepage variant; either ship as canonical or exclude. |
-| apgi-landing.html | 84 | Ready | Good narrative landing page; tighten CTA hierarchy and ensure it does not compete with homepage. |
-| Landing-Page.html | 60 | Do Not Include | Missing title/meta/canonical; design-system prototype naming; either integrate properly or remove. |
-| papers-index.html | 90 | Ready | Strong research hub; add clearer publication/download status if relevant. |
-| framework-paper.html | 87 | Ready | Solid paper page; add abstract summary and citation/export affordances. |
-| liquid-networks-paper.html | 87 | Ready | Solid; fix any references to typo redirect and add citation/download affordances. |
-| multi-scale-consciousness-paper.html | 87 | Ready | Strong content; add share/citation metadata and improve skimmable abstract. |
-| epistemic-architecture-paper.html | 88 | Ready | Strongest paper page; add download/citation CTA. |
-| apgi-series.html | 45 | Do Not Include | Redirect shim only; keep only if needed for legacy URLs, otherwise exclude from app listings. |
-| lquid-networks-paper.html | 42 | Do Not Include | Typo redirect; useful only for typo recovery, not public navigation/sitemap. |
-| apgi_protocol_reference.html | 74 | Not Ready | Good reference depth; missing description/canonical and filename style is inconsistent. |
-| book-outline.html | 86 | Ready | Strong book page; fix bad mixed-case link to `Book-Available-Now.html#bundles`. |
-| book-available-now.html | 62 | Not Ready | Missing image asset and many “coming soon” labels contradict “available now”. |
-| apgi-assessment.html | 80 | Not Ready | Feature-rich, but very large inline JS and debug `window.testCalculations` should be production-cleaned. |
-| assessment-onepage.html | 78 | Not Ready | Useful assessment variant; clarify whether it replaces or duplicates main assessment. |
-| quiz-signature.html | 76 | Not Ready | Strong scripted quiz, but thin initial HTML and needs fuller intro/SEO fallback. |
-| state-assessment.html | 73 | Not Ready | Interesting tool, but thin content and external Chart dependency need fallback validation. |
-| apgi-signature.html | 72 | Not Ready | Good concept page; relies on CDN Tailwind/Lucide and needs richer body content. |
-| app-explorer.html | 84 | Ready | Good product-style page; validate image dimensions/mobile rendering. |
-| app-appendix.html | 82 | Ready | Good companion page; add clearer user path back to Explorer/Assessment. |
-| apgi-experiments.html | 85 | Ready | Strong interactive/research page; add more context above models for first-time users. |
-| apgi-software-system.html | 86 | Ready | Strong architecture/product page; reduce CDN reliance and clarify implementation status. |
-| consciousness-visualization.html | 77 | Not Ready | Likely useful interactive, but static HTML is very thin; add explanatory fallback content. |
-| neuromodulatory-cascade.html | 75 | Not Ready | Strong canvas scripting, but page copy is thin; add metadata-level explanation and controls fallback. |
-| funnels.html | 74 | Ready | Good launcher; add more descriptive visible copy and confirm intended public inclusion. |
-| funnels/1_individual_self_explorers.html | 77 | Ready | Best consumer funnel; verify Stripe/test purchase behavior before production. |
-| funnels/2_therapists_coaches.html | 78 | Ready | Good professional funnel; tighten claims and add proof/examples. |
-| funnels/3_academic_researchers.html | 82 | Ready | Strongest funnel; good depth, but shorten sections for conversion. |
-| funnels/4_organizational_development.html | 70 | Not Ready | Promising, but thin and generic; add concrete organizational use cases. |
-| funnels/5_educational_institutions.html | 66 | Not Ready | Uses emoji in H1 and feels less polished; add evidence, institution-specific outcomes. |
-| funnels/6_healthcare_professionals.html | 68 | Not Ready | Healthcare claims need extra caution/disclaimers and evidence framing. |
-| funnels/7_tech_industry_professionals.html | 70 | Not Ready | Good idea, but “adaptive cognitive patterns” needs clearer technical offer. |
-| funnels/_internal/1_individual_self_explorers_journey.html | 48 | Do Not Include | Internal mockup; many H1s and generic ad content. |
-| funnels/_internal/2_therapists_coaches_journey.html | 48 | Do Not Include | Internal journey/ad template; not public-page quality. |
-| funnels/_internal/3_academic_researchers_journey.html | 49 | Do Not Include | Internal template; repeated generic social ad copy. |
-| funnels/_internal/4_organizational_development_journey.html | 48 | Do Not Include | Internal template; lacks metadata/canonical and uses many H1s. |
-| funnels/_internal/5_educational_institutions_journey.html | 48 | Do Not Include | Internal template; generic campaign copy should stay unpublished. |
-| funnels/_internal/6_healthcare_professionals_journey.html | 48 | Do Not Include | Internal template; healthcare marketing needs stricter review before use. |
-| funnels/_internal/7_tech_industry_professionals_journey.html | 48 | Do Not Include | Internal template; not suitable for app navigation. |
-| funnels/_internal/ad-display.html | 46 | Do Not Include | Internal ad board; many H1s and generic “transform your mind” messaging. |
-| funnels/_internal/social-media-ads.html | 40 | Do Not Include | Missing all referenced ad images; keep internal only until assets exist. |
-| booking-index.html | 50 | Do Not Include | Unrelated booking prototype; broken link to `booking-design-showcase.html`. |
-| booking-modern-saas.html | 48 | Do Not Include | Polished prototype, but unrelated to APGI production app and missing SEO metadata. |
-| booking-dark-scientific.html | 48 | Do Not Include | Prototype only; exclude unless APGI booking is an actual product feature. |
-| booking-warm-approachable.html | 48 | Do Not Include | Prototype only; no canonical/description and off-brand for app. |
-| booking-bold-minimalist.html | 48 | Do Not Include | Prototype only; visually likely fine, but not production APGI content. |
-| contact.html | 80 | Ready | Good utility page; test form/env config end to end. |
-| privacy-policy.html | 84 | Ready | Solid legal page; confirm policy text matches actual data/export behavior. |
-| terms-of-service.html | 84 | Ready | Solid; confirm medical/assessment disclaimers are legally sufficient. |
-| sitemap.html | 78 | Not Ready | Useful, but should exclude internal, redirect, prototype, and not-ready pages. |
-| 404.html | 72 | Ready | Functional; static audit shows very little text because much may be styled/hidden, but it has useful recovery links. |
+# APGI Tasks
 
 
+### 1a. apgiframework.com
 
-| Page Name	Rating	Verdict	Key Issues	Priority
-| index.html	82/100	✅ Ready	Add schema.org, lazy-loading	medium
-| 404.html	75/100	❌ Exclude	No content, needs error page design	critical
-| Landing-Page.html	68/100	❌ Exclude	Inline CSS, unclear purpose, duplicate of index.html	critical
-| apgi-software.html	79/100	✅ Ready	Extract CSS to external file	high
-| contact.html	77/100	✅ Ready	Add form validation, CAPTCHA	high
-| privacy-policy.html	81/100	✅ Ready	Add TOC, changelog, print styles	medium
-| apgi-assessment.html	88/100	✅ Ready	Add loading skeletons, auto-save	medium
-| assessment-onepage.html	76/100	✅ Ready	Verify differentiation from main assessment	medium
-| state-assessment.html	74/100	✅ Ready	Document use case	medium
-| apgi-landing.html	65/100	❌ Exclude	Duplicate of index.html, redirect needed	critical
-| apgi-software-system.html	72/100	❌ Exclude	Duplicate of apgi-software.html	critical
-| apgi_protocol_reference.html	80/100	✅ Ready	Add copy-to-clipboard, sidebar nav	high
-| app-appendix.html	77/100	✅ Ready	Add breadcrumb, better linking	medium
-| app-explorer.html	79/100	✅ Ready	Add instructions, export feature	high
-| book-available-now.html	81/100	✅ Ready	Add testimonials, sample chapters	high
-| book-outline.html	78/100	✅ Ready	Add chapter descriptions, preview links	medium
-| booking-bold-minimalist.html	65/100	❌ Exclude	Consolidate with other booking pages	critical
-| booking-dark-scientific.html	65/100	❌ Exclude	Consolidate with other booking pages	critical
-| booking-index.html	65/100	❌ Exclude	Consolidate with other booking pages	critical
-| booking-modern-saas.html	65/100	❌ Exclude	Consolidate with other booking pages	critical
-| booking-warm-approachable.html	65/100	❌ Exclude	Consolidate with other booking pages	critical
-| consciousness-visualization.html	83/100	✅ Ready	Add animation controls, text alternative	medium
-| epistemic-architecture-paper.html	79/100	✅ Ready	Add PDF download, citation export	high
-| framework-paper.html	81/100	✅ Ready	Add DOI, related papers links	medium
-| funnels.html	72/100	⚠️ Not Ready	Unclear purpose, potential internal tool	high
-| index-apgi.html	68/100	❌ Exclude	Duplicate index.html, SEO issues	critical
-| index-polaris.html	65/100	❌ Exclude	Unclear purpose, possible duplicate	critical
-| liquid-networks-paper.html	80/100	✅ Ready	Add co-authors, funding info	medium
-| liquid-networks-paper.html	20/100	❌ Exclude	⚠️ TYPO IN FILENAME - Rename to liquid-networks-paper.html	critical
-| multi-scale-consciousness-paper.html	81/100	✅ Ready	Add methodology section	medium
-| neuromodulatory-cascade.html	77/100	✅ Ready	Add interactive diagrams, animation	high
-| papers-index.html	82/100	✅ Ready	Add search, filtering, sorting	high
-| quiz-signature.html	80/100	✅ Ready	Add social sharing, export results	medium
-| sitemap.html	79/100	✅ Ready	Add search box, update dates	medium
-| terms-of-service.html	78/100	✅ Ready	Add TOC, version history	medium
+- [ ] **CRITICAL** — `apgi-signature.html`: rename the 4 clinical presets ("Anxiety," "OCD," "Psychosis," "Depression"/"MDD Signature") to non-clinical labels; remove "disorder" from the page's own definition line (L75). See CLAIM_AUDIT.md A-3/D-5.
+- [ ] **CRITICAL** — `state-assessment.html`: rename the two delivered results currently named "Anxiety" and "Depression" (L1069/1095) and strip their clinical mechanism text (L2085–2087). See A-4.
+- [ ] **CRITICAL** — `apgi-assessment.html`: strip the raw ε/π/β/θ scores, 95% CIs, and percentiles from the results screen (L901–1146) and the PDF export (L3757–3810) until K7 passes. See D-1.
+- [x] **PARTIALLY DONE** — `apgi-assessment.html`: the front-facing "N=1,247 anonymous normative database" claim (L724–727) is fixed and the underlying `NORMATIVE_DATA` object is now explicitly labeled as a non-real placeholder. **Still open:** the percentile/CI results screen itself (L901–1146, PDF export L3757–3810) still computes and displays numbers derived from that placeholder data — the "do not ship a percentile display backed by it" half of this item is the bigger D-1 fix, not done here. See E-1/D-1.
+- [ ] **CRITICAL** — `apgi-assessment.html`: remove the debug leak `window.testCalculations` (L3889) — structural, not claim-discipline, but blocking either way.
+- [ ] **CRITICAL** — `assessment-onepage.html`: strip raw parameter values from the "Your APGI Parameter Profile" block (L1738–1777) and the generated recommendation text (L2221, L2366). See D-2.
+- [ ] **CRITICAL** — `assessment-onepage.html`: rewrite the "risk of anxiety/hypervigilance" and "vulnerable to somatic anxiety" lines (L2302, L2326). See A-5.
+- [ ] **CRITICAL** — `quiz-signature.html`: remove the "Parameter Signature" panel and per-item 0–100 scores tied to θ/ε/π/β (L745–789, L835–853). See D-3.
+- [ ] **CRITICAL** — `quiz-signature.html`: fix the 2 of 7 archetype names/descriptions with clinical resonance ("The Hypervigilant Analyst," "The Anxious Reactor," and the "Anxiety loops" phrase inside "The Overloaded Scanner"'s failure list) — see §0 of CLAIM_AUDIT.md for the full per-profile assessment.
+- [ ] **CRITICAL** — `state-assessment.html`: strip the raw `val-e`/`val-p`/`val-t`/`val-b` numeric+verbal display (L2033–2058). See D-4.
+- [ ] **CRITICAL** — `funnels/6_healthcare_professionals.html`: remove the FDA regulatory classification claim and the three fabricated journal citations (L512–517); remove or rewrite the "Clinical," "Treatment," "HIPAA Compliance" framing throughout. **Route through legal/regulatory review before republishing in any form** — see §5 (human action). See A-1/E-4.
+- [ ] **CRITICAL** — `funnels/2_therapists_coaches.html`: remove the fabricated NBCC/APA/NASW accreditation badges (L1099–1101) and the unverifiable "Dr. Sarah Chen, Clinical Psychologist" testimonial (L969–970); remove the unbacked APA-attributed retention statistic (L867–869). See A-2/E-2.
+- [x] **DONE** — `funnels/3_academic_researchers.html`: removed the "Journals Featuring APGI Research" list, the Cronbach's α/test-retest figures, the N=2,847/N=312/47-countries footnotes, the "internal normative database" pricing bullet, and the "Preferred partner for NSF, NIH" claim. Replaced with honest pre-registration/pilot-phase framing throughout. See E-3.
+- [ ] HIGH — `multi-scale-consciousness-paper.html`: reframe L925's "intervention targets" language and the PTSD/Depression/Dissociation/Autism tags (L931–958) as illustrative/theoretical, not clinical. See A-6.
+- [ ] HIGH — `framework-paper.html`: hedge the declarative "explaining"/"biomarkers" language at L932, L979, L1002–1004. See A-7.
+- [ ] HIGH — sitewide: replace "scientifically validated" claims with hedged language to match the disclaimer already present on the homepages — hits in `app-explorer.html` (L709, L744, L1090), `apgi-software.html`/`apgi-software-system.html` (L641/equivalent), `apgi-experiments.html` (L883). See C-1.
+- [ ] MEDIUM — `funnels/5_educational_institutions.html`: rewrite "Wellness Integration"/"holistic student care" (L311–315). See B-1.
+- [ ] LOW — `app-appendix.html`: consider renaming the "Clinical applications and psychiatric disorders" TOC label (L920) — low severity, not blocking. See A-9.
+- [ ] LOW — `liquid-networks-paper.html`: soften the present-tense "Disorders of Consciousness" application card (L955–958) to a hedged future-possibility framing. See A-11.
+- [ ] LOW — `apgi-api/web/checkout.html`: drop the "Favorable somatic bias registered" flavor text (L575) — normalizes a gated term even in a low-stakes context. See D-10.
+- [ ] Follow-up, not blocking: confirm the canonical Neural Glow wellness/spiritual forbidden-word list against the `apgi-design` skill — CLAIM_AUDIT.md's Category B findings are heuristic without it.
+- [ ] Re-run the CLAIM_AUDIT.md verification pass (same file list, same term greps) after the above land, before Phase 1 of DEPLOY_PLAN.md starts.
+
+### 1b. apgi-api
+
+- [ ] **CRITICAL** — `app/routes/state.py`: add a K7-gate check (feature flag / capability check keyed to per-parameter identifiability status) in front of `GET /v1/sessions/{id}/state`, `/interoception`, `/prediction-errors`, `/somatic-markers`. Until a parameter clears K7, it must be **absent** from the response (not null, not present-with-caveat) — governing doc §3.6's own allow-list model. See CLAIM_AUDIT.md D-7/D-8.
+- [ ] **CRITICAL** — `app/models/schemas.py`: update `PrecisionState`, `IgnitionState`, `SystemStateResponse`, `PredictionErrorsResponse`, `SomaticMarkersResponse` to support the allow-list gating above (fields conditionally omitted, not defaulted to zero/null).
+- [ ] HIGH — `docs/THEORY.md`: add hedging language to the 6 identified lines that state APGI's consciousness constructs as established fact rather than a theoretical model (e.g. "the neural signature of consciousness," "APGI is a neuroscientific theory of consciousness").
+- [ ] MEDIUM — `web/Landing.html`: rewrite marketing copy advertising raw parameter delivery (L341, L465, L514, L577) to match whatever the gated API actually returns once 1b's first two items land. See D-9.
+
+---
+
+## 2. Structural fixes — apgiframework.com
+
+- [ ] **New finding (Lighthouse pass, this session)** — `papers-index.html` scores Accessibility 81/100, failing `color-contrast`, `heading-order`, and `landmark-one-main` (no `<main>` landmark). Not fixed this session — contrast fixes need care against the brand-locked Neural Glow palette; recommend a dedicated accessibility pass across all "stays" pages rather than a one-off fix here.
+- [ ] **New finding (nav audit, this session)** — nav patterns are inconsistent sitewide: 11 pages use the shared `.main-nav` component/markup, 6 more were wired to it this session, but `papers-index.html` and `apgi-experiments.html` have their own distinct custom nav bars, and the 4 paper pages plus `funnels/1_individual_self_explorers.html` use a minimal "back to index" pattern. Left alone this session because collapsing them into one pattern is a design decision (would remove intentional-looking variation), not a mechanical fix — flagging for an explicit product/design call.
+- [ ] **Sitewide, launch-blocking**: fix `assets/images/APGI-Framework-Diagram.png` — every page's `og:image` meta tag references this exact filename, but the real file on disk is `2-APGI-Framework-Diagram.png`. Either rename the file (1 change) or fix ~35 meta tags (35 changes). **New finding this pass**, broader than the single instance flagged earlier.
+- [ ] Fix `sitemap.xml` casing mismatches (e.g. `APGI-Assessment.html` vs. real `apgi-assessment.html`) — will 404 on a case-sensitive Linux production host even though it resolves fine locally on macOS.
+- [ ] Fix `book-outline.html`'s broken cross-link at L961 (`Book-Available-Now.html#bundles` → `book-available-now.html#bundles`).
+- [ ] Fix `book-available-now.html`'s broken image reference (`APGI-Framework-Diagram.png` → the actual `2-APGI-Framework-Diagram.png`, same root cause as the sitewide OG-image bug above) and resolve the "available now" vs. "coming soon" copy contradiction.
+- [ ] Archive `index-apgi.html` and `index-polaris.html` (duplicate canonical of `index.html`); pick `index.html` as the sole canonical homepage.
+- [ ] Archive `apgi-software.html` (duplicate of `apgi-software-system.html`, canonical points to a nonexistent `/software.html`).
+- [ ] Delete `Landing-Page.html`, `APGI-Landing-Page.html`, `_ds/`, `support.js` — confirmed non-deployable (require a React runtime nothing loads).
+- [ ] Delete or relocate the 6-file booking-prototype cluster (`booking-*.html` ×5 + `BOOKING-README.md`) — pending the roadmap question in §4.
+- [ ] Rewrite `sitemap.html` to exclude internal/redirect/prototype/blocked pages once §1a lands.
+- [ ] Verify `contact.html`'s form/env wiring end-to-end (no `action=` attribute today, JS-driven submission via `form-handler.js`).
+- [ ] Fix `terms-of-service.html`'s two dead `href="#"` placeholder links (Cookie Policy, Accessibility) — either build the target pages (§6) or remove the links.
+- [x] (Done) Delete `assets/js/enhanced-cdn-fallbacks.js`, `d3-fallback.js`, `performance-optimizer-v2.js`, `lazy-quiz-loader.js`, `quiz.js`, `dropdown-navigation.js`, `image-converter.js`, `data-extraction.js`, `polyfills.js`, `ui-components.js`, `ui-components-examples.js`, `assets/css/buttons.css`, `assets/css/fallbacks.css`, `assets/css/input.css` — confirmed dead with no scaffolding intent (see FILE_MANIFEST.md for the verification behind each).
+
+---
+
+## 3. Product/roadmap decisions needed before further work
+
+- [ ] Is a booking/scheduling feature actually on the APGI roadmap? Determines archive-with-rebuild-note vs. permanent delete for the booking cluster.
+- [ ] Which of `assessment-onepage.html`, `quiz-signature.html`, `state-assessment.html`, `apgi-signature.html` launch alongside `apgi-assessment.html` once §1a is fixed, and which are retired?
+- [ ] Is `apgi-landing.html` a real paid-traffic landing page or a stale draft? Not in live nav today.
+- [ ] Is `funnels.html` meant to be a public launcher (add to nav) or should it be deindexed like `funnels/_internal/`?
+- [ ] Which unwired JS feature clusters in `assets/js/` (auth, payments, error-monitoring, analytics, site-search, recaptcha, the legacy quiz engine) are on a near-term roadmap vs. safe to delete? See FILE_MANIFEST.md's "future" section for the full per-file breakdown.
+- [ ] `assets/css/unified-buttons.css` vs. the confirmed-dead `assets/css/buttons.css` — is `unified-buttons.css` meant to roll out sitewide (currently only 1 page uses it)?
+- [ ] `assets/images/APGI-Framework-Diagram.svg`, `Evolutionary-Mismatch.svg`, `mismatch.jpg` — confirm live/dead status and intended use (not fully verified this pass).
+- [ ] `apgi-api`: is `app/services/task_executor.py` or `app/services/task_execution/task_executor.py` authoritative? (Possible dead duplicate.)
+- [ ] `apgi-api`: is `app/tasks/experimental_tasks.py` production-bound or scaffolding that should be renamed/flagged?
+- [ ] `apgi-api`: is `tests/e2e/`'s empty scaffold (conftest only, zero test files) planned or abandoned?
+- [ ] `apgi-api`: confirm `pyproject.toml`'s `--cov-fail-under=100` is intentional and currently achievable.
+- [ ] `apgi-api`: `deployment/kubernetes/redis-cluster.yaml` — Cloud Run + Memorystore, or a genuine intent to self-host Redis? Needed before Phase 7 of DEPLOY_PLAN.md.
+- [ ] `apgi-api`: does `docs/DEPLOYMENT.md` reference the stale AWS terraform/K8s? Needs a rewrite pass alongside the infra rewrite either way.
+
+---
+
+## 4. Missing pages — apgiframework.com
+
+- [x] Build an **About** page — `about.html`, linked from the homepage and shared navigation.
+- [x] Link to the canonical **API docs** at `https://api.apgiframework.com/docs` from the homepage, shared navigation and information pages. Keep `apgi_protocol_reference.html` as a research reference with an explicit API-docs link. Backend documentation retirement remains a separate `apgi-api` task.
+- [x] Build a **Cookie Policy** page — `cookie-policy.html`; legal and homepage links wired. Optional analytics remains disabled; provider inventory and applicable consent controls are prerequisites to activation.
+- [x] Build an **Accessibility Statement** page — `accessibility.html`; documents the target, known limitations and reporting route without claiming conformance.
+
+---
+
+## 5. Security & infrastructure — carried over from TODO.md, still outstanding
+
+- [ ] HSTS header — web server deployment
+- [ ] CSRF token validation — server-side verification on state-changing requests
+- [ ] Rate limiting — 5/min on login, 3/hour on password reset
+- [ ] Account lockout — lock after 10 failed attempts (30-min cooldown)
+- [ ] Password reset expiration — 24-hour expiration, one-time use
+- [ ] Session management — HttpOnly cookie auth & validation
+- [ ] reCAPTCHA verification — backend token verification (pairs with `assets/js/recaptcha-helper.js` in §3's roadmap list)
+- [ ] Webhook signature verification — Stripe webhook security
+- [ ] TLS/SSL certificate — valid certificate deployment (see DEPLOY_PLAN.md Phase 4)
+- [ ] Security headers — web server configuration (Apache/Nginx) — note `assets/security/security-headers.txt` already documents the intended CSP; wire it into the actual server config
+- [ ] Database permissions — least-privilege user access
+- [ ] Access logging — security event logging & monitoring
+- [ ] Secure configuration — environment variables for secrets (apgi-api already does this correctly in `app/config.py`; extend the same pattern frontend-side if any secrets end up there)
+
+Most of these belong to `apgi-api`/the hosting layer rather than static HTML — cross-reference against DEPLOY_PLAN.md Phase 6 (monitoring) and Phase 7 (data-layer services) when scheduling.
+
+---
+
+## 6. UI/UX polish — carried over from TODO.md, still outstanding
+
+- [ ] "Back to Top" button — floating button visible after 300px scroll
+- [ ] Copy button on code blocks (pattern already exists in `export-ui.js`, confirmed live — extend its usage)
+- [ ] Print stylesheet — optimized styles for printing
+- [ ] Last-updated date — timestamp on content pages
+- [ ] Expandable FAQ — collapsible Q&A sections
+- [ ] Page loading animation — fade-in on load
+- [ ] Toast notifications — dismissible toast messages
+- [ ] Table of contents — auto-generated TOC for long pages
+- [ ] Related-content links — "See Also" sections
+- [ ] Floating contact widget — persistent chat/contact widget
+
+---
+
+## 7. apgi-api — structural/code tasks
+
+- [ ] Delete `requirements-prod.txt` — confirmed stale, missing `stripe`/`pyotp`/`cryptography`/`aiohttp`; would break the build if the Dockerfile were ever switched to use it (it currently uses `requirements.txt`).
+- [ ] Archive `web/Landing.html` and `web/API.html` — unwired, duplicate the real marketing/API-doc content that should live on `apgiframework.com`/its API-docs surface instead.
+- [ ] Decide fate of `web/register.html` and `web/checkout.html` — both hardcode `http://127.0.0.1:8000`; either env-configure the API base URL for real use, or archive as dev scratch pages.
+- [ ] Resolve `app/create_db.py` / `create_demo_user.py` / `reset_db.py` / `alter_alembic.py` shipping inside the prod image (Dockerfile currently `COPY app/` wholesale) — confirm intended or exclude via `.dockerignore`.
+- [ ] Move or rename `app/tests/api_contract_tests.py` — lives inside `app/` rather than `tests/`, inconsistent with the rest of the suite.
+- [ ] Run a `git filter-repo`/BFG pass to scrub the old `.env` blob still recoverable from git history (4 commits, `f3c25b5`→`0a6ad9d`) — low urgency given placeholder content, but real hygiene debt.
+
+---
+
+## 8. Deployment infrastructure — both repos (per DEPLOY_PLAN.md)
+
+- [ ] Rewrite `apgi-api/deployment/terraform/main.tf` for GCP — the existing file targets AWS (VPC, RDS, ElastiCache) and cannot be adapted, only rewritten, before any staging deploy can proceed. See DEPLOY_PLAN.md Phase 3.
+- [ ] Archive `apgi-api/deployment/kubernetes/postgres-shards.yaml` (conflicts with managed Cloud SQL target) and `hpa.yaml`/`service.yaml`/`deployment.yaml` if Cloud Run is adopted (redundant with serverless autoscaling).
+- [ ] Implement the signed audit log for scoring/report access (governing doc §9.2.1) — does not exist anywhere in `apgi-api` today; the governing doc calls this "the cheapest of the seven controls and the highest-leverage." See DEPLOY_PLAN.md Phase 7.
+- [ ] Implement the `cohort_type`-required norms service (governing doc §5) — replaces the fabricated `NORMATIVE_DATA` object flagged in §1a with a real, versioned pipeline.
+- [ ] Implement the tested cascading-deletion job across Cloud SQL, Cloud Storage, and BigQuery (governing doc §7.4/§9.2.1) — run against a seeded test participant on every deploy in staging before trusting it in production.
+- [ ] Migrate Celery workers from self-hosted to Cloud Run Jobs (`apgi-jobs`).
+- [ ] Stand up Cloud Scheduler jobs for monthly re-scoring, retest reminders, norm refreshes.
+- [x] **Decided, not doing:** no separate staging GCP project — operator explicitly declined the added infrastructure cost. `apgi-api` runs in `ENVIRONMENT=staging` *mode* within the single `apgiframework-web` project instead (see INFRASTRUCTURE.md) — good enough to skip requiring real Stripe/SMTP credentials, but there's no isolated environment to test destructive changes (like the cascading-deletion job below) against before they hit the only project that exists.
+- [ ] Add a GCP deploy job to `apgi-api/.github/workflows/ci.yml` — currently lint/typecheck/security/test/build/docs only, no deploy step.
+
+---
+
+## 9. Human action required — cannot be automated
+
+- [ ] Legal/regulatory review of `funnels/6_healthcare_professionals.html` and `funnels/2_therapists_coaches.html` before either is republished in any form (medical-device reclassification risk).
+- [ ] Confirm domain registrar and current DNS provider for `apgiframework.com`.
+- [x] Billing confirmed enabled on `apgiframework-web` (linked at project creation). No separate staging project — operator's explicit call, see §8.
+- [ ] Grant IAM roles to the deploying identity on both GCP projects. For `apgiframework.com`, run the Workload Identity Federation setup in `.github/workflows/deploy.yml`'s header comment and add the two resulting values as `GCP_WORKLOAD_IDENTITY_PROVIDER`/`GCP_SERVICE_ACCOUNT` repo secrets — the workflow itself is wired up and waiting on this.
+- [ ] OSF pre-registration (governing doc §0.1) — required before any pilot recruitment.
+- [ ] Privacy lawyer review of the item bank (governing doc §7.2) — required given Article 9 special-category-data exposure (interoceptive/mood items).
+- [ ] IRB approval — commercial IRB, university affiliation, or professional-association ethics committee (governing doc §7.3); attach the approval number to the OSF registration during the pilot phase, not later.
+- [ ] Data-residency decision for EU participants (concrete GCP region choice).
+- [ ] Decide and state in the consent text whether research consent is irrevocable for already-published aggregate results.
+- [ ] Confirm the canonical Neural Glow wellness/spiritual forbidden-language list against the `apgi-design` skill (referenced by the governing doc, not found locally).
