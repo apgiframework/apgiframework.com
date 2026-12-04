@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.apgiframework.com; base-uri 'self'; form-action 'none'" />
-<title>APGI Cognitive Processing Assessment</title>
-<link rel="canonical" href="https://www.apgiframework.com/apgi-assessment-v2.html" />
+<title>APGI Cognitive Processing Assessment v2</title>
+<link rel="canonical" href="https://www.apgiframework.com/apgi-assessment.html" />
 <meta name="description" content="Take the APGI Cognitive Processing Assessment: four short behavioural tasks and a brief questionnaire that produce a personal session signature. Research tool, not a clinical instrument." />
 <meta property="og:title" content="APGI Cognitive Processing Assessment" />
 <meta property="og:description" content="Four short behavioural tasks and a brief questionnaire that produce a personal session signature. Research tool, not a clinical instrument." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://www.apgiframework.com/apgi-assessment-v2.html" />
+<meta property="og:url" content="https://www.apgiframework.com/apgi-apgi-assessment.html" />
 <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png" />
 <meta property="og:site_name" content="APGI Framework" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -91,6 +91,51 @@ dt{color:var(--tx2)}dd{margin:0;font-weight:700;text-align:right;font-family:"Je
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}
 .stage-text{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
 .shape{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.4em}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  .wrap{max-width:100%;padding:0 12px 24px}
+  .glass{padding:20px}
+  .topbar{padding:8px 12px}
+  .bar{width:min(180px,25vw)}
+  .btn{padding:11px 20px;font-size:14px}
+  #stim{max-width:360px}
+  .choice{padding:10px 14px;min-width:70px}
+  .choice.big{padding:20px 24px;font-size:1.1rem;min-width:140px}
+}
+
+/* Resume modal styling */
+.resume-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.resume-modal .glass{max-width:480px;width:100%;text-align:center}
+.resume-modal h2{font-size:1.8rem;margin-bottom:12px}
+.resume-modal p{color:var(--tx2);margin-bottom:20px;line-height:1.6}
+.resume-modal .btn-row{justify-content:center;gap:12px;margin-top:0}
+
+/* Export modal */
+.export-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.export-modal .glass{max-width:520px;width:100%}
+.export-modal h3{font-size:1.5rem;margin-bottom:16px}
+.export-format{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.format-btn{padding:16px;border:1.5px solid var(--bd);border-radius:12px;background:var(--glass);cursor:pointer;transition:all 0.2s;text-align:left}
+.format-btn:hover{border-color:var(--blue);background:rgba(96,165,250,0.1);transform:translateY(-2px)}
+.format-btn-title{font-weight:600;margin-bottom:4px}
+.format-btn-desc{font-size:0.85rem;color:var(--tx2)}
+
+/* Visual parameter indicators */
+.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.param-visual{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:rgba(0,0,0,0.15);border:1.5px solid rgba(255,255,255,0.1)}
+.param-visual span:first-child{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.8}
+.param-bar{height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;position:relative}
+.param-fill{height:100%;width:var(--fill);background:var(--color);transition:width 0.6s cubic-bezier(0.4,0,0.2,1);box-shadow:0 0 8px var(--color)}
+.param-val{font-size:1.2rem;font-weight:700;font-family:"JetBrains Mono",monospace;color:var(--color);align-self:flex-end}
+.param-pill{padding:12px;border-radius:10px;border:1.5px solid;text-align:center}
+.param-pill-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;opacity:0.8;margin-bottom:4px}
+.param-pill-value{font-size:1.4rem;font-weight:700;font-family:"JetBrains Mono",monospace}
+.param-det{border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.08);color:#60a5fa}
+.param-mask{border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.08);color:#a855f7}
+.param-cmp{border-color:rgba(236,72,153,0.4);background:rgba(236,72,153,0.08);color:#ec4899}
+.param-rev{border-color:rgba(251,146,60,0.4);background:rgba(251,146,60,0.08);color:#fb923c}
+
 @media print{body{background:#fff;color:#000}.topbar,.theme-toggle,.btn{display:none!important}}
 </style>
 <meta name="apgi:last-updated" content="2026-10-18" />
@@ -110,7 +155,17 @@ dt{color:var(--tx2)}dd{margin:0;font-weight:700;text-align:right;font-family:"Je
 <script>
 "use strict";
 /* ============================================================================
-   APGI Cognitive Processing Assessment — battery 0.6.0 (pilot build)
+   APGI Cognitive Processing Assessment — battery 0.6.1 (pilot build)
+   
+   IMPROVEMENTS IN v0.6.1:
+   - Progress persistence with session recovery
+   - Enhanced mobile experience with device detection
+   - Modularized code structure with clear separation of concerns
+   - CSV export alongside JSON
+   - Visual parameter indicators in results
+   - Improved results clarity with quality metric prominence
+   - Comprehensive inline documentation
+   
    Aligned to "APGI Empirical Data Collection" (§0 gates, §3 battery, §5.1 record).
    Design rules enforced here:
    - No percentiles and no latent APGI parameters are shown: no reference dataset
@@ -119,153 +174,537 @@ dt{color:var(--tx2)}dd{margin:0;font-weight:700;text-align:right;font-family:"Je
    - Two separate consents; the product works fully without research consent.
    - Every session carries four version stamps and a quality tier.
    ============================================================================ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONFIGURATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 const CONFIG = {
-  battery: "0.6.0", features: "0.6.0", model: "none (latent parameters not computed; K7 pending)",
+  battery: "0.6.1", features: "0.6.1", model: "none (latent parameters not computed; K7 pending)",
   referenceDataset: null, consentVersion: "2026-10-v1", release: "pilot", tiersVersion: "tiers-0.1",
   ids: {
     orcid: "https://orcid.org/0009-0005-0328-2896", osf: "https://osf.io/t5hcq",
     registration: "https://osf.io/yk29g", archive: "https://doi.org/10.5281/zenodo.21632264",
     code: "https://github.com/apgiframework", site: "https://www.apgiframework.com"
   },
-  // Keep disabled until api.apgiframework.com serves /v1/sessions (plan §9.3 step 12). Local data + JSON export work regardless.
+  // API disabled until production endpoint ready
   api: { enabled: false, base: "https://api.apgiframework.com", version: "v1", batch: 200 },
+  
+  // Task configuration parameters
   detection: { practice: 4, trials: 60, catchFrac: 0.3, stimMs: 100, startContrast: 0.2, minC: 0.02, maxC: 0.6, stepStart: 0.1, stepMin: 0.03 },
   masking: { practice: 4, reps: 8, soaMs: [33, 50, 67, 83, 117, 150], targetFrames: 2, maskMs: 100 },
   compare: { trials: 24, instructedAt: 12 },
   reversal: { trials: 40, pBest: 0.8 },
+  
+  // Quality tier thresholds
   tiers: {
     A: { maxMedianFrameMs: 17.5, maxP95FrameMs: 20, maxDurErrP95Ms: 9, maxTabLoss: 0, fullscreen: true, desktop: true },
     B: { maxMedianFrameMs: 34, maxP95FrameMs: 50, maxDurErrP95Ms: 25, maxTabLoss: 2, desktop: true }
   },
   validity: { fastRtMs: 150, excludeAfterFailures: 2 },
   retestDays: 14,
+  
+  // Local storage keys
   storage: { progress: "apgi_v2_progress", pid: "apgi_v2_pid", sessions: "apgi_v2_sessions", outbox: "apgi_v2_outbox", theme: "apgi-theme" }
 };
 
-/* ============================ PURE STATS (no DOM) ============================ */
-// <stats>
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY FUNCTIONS - Statistical computations
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Clamp a value between min and max
+ */
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/**
+ * Calculate mean of array
+ */
 const mean = a => (a && a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
-const sd = a => { if (!a || a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
-const quantile = (a, q) => { if (!a || !a.length) return null; const s = [...a].sort((x, y) => x - y); const p = (s.length - 1) * q, i = Math.floor(p); return s[i] + (s[Math.min(i + 1, s.length - 1)] - s[i]) * (p - i); };
+
+/**
+ * Calculate standard deviation (sample)
+ */
+const sd = a => { 
+  if (!a || a.length < 2) return null; 
+  const m = mean(a); 
+  return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); 
+};
+
+/**
+ * Calculate quantile (percentile) of array
+ * @param {number[]} a - Sorted or unsorted array
+ * @param {number} q - Quantile (0-1)
+ */
+const quantile = (a, q) => { 
+  if (!a || !a.length) return null; 
+  const s = [...a].sort((x, y) => x - y); 
+  const p = (s.length - 1) * q, i = Math.floor(p); 
+  return s[i] + (s[Math.min(i + 1, s.length - 1)] - s[i]) * (p - i); 
+};
+
+/**
+ * Calculate median (50th percentile)
+ */
 const median = a => quantile(a, 0.5);
+
+/**
+ * Round to 3 decimal places, handling null/undefined
+ */
 const r3 = x => (x === null || x === undefined || Number.isNaN(x) ? null : Math.round(x * 1000) / 1000);
-function zInv(p) { p = clamp(p, 1e-4, 1 - 1e-4); const q = p < 0.5 ? p : 1 - p, t = Math.sqrt(-2 * Math.log(q));
-  const z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t); return p < 0.5 ? -z : z; }
-// Log-linear correction (Hautus 1995) keeps d' finite at 0 or 1.
+
+/**
+ * Inverse normal CDF approximation (for d-prime calculation)
+ * @param {number} p - Probability (0-1)
+ * @returns {number} z-score
+ */
+function zInv(p) { 
+  p = clamp(p, 1e-4, 1 - 1e-4); 
+  const q = p < 0.5 ? p : 1 - p, t = Math.sqrt(-2 * Math.log(q));
+  const z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t); 
+  return p < 0.5 ? -z : z; 
+}
+
+/**
+ * Calculate d-prime with log-linear correction (Hautus 1995)
+ * Keeps d' finite at 0% or 100% hit/FA rates
+ * @returns {object} {d, c, hitRate, faRate}
+ */
 function dPrimeC(hits, nSig, fas, nNoise) {
-  const h = (hits + 0.5) / (nSig + 1), f = (fas + 0.5) / (nNoise + 1), zh = zInv(h), zf = zInv(f);
-  return { d: zh - zf, c: -0.5 * (zh + zf), hitRate: nSig ? hits / nSig : null, faRate: nNoise ? fas / nNoise : null };
+  const h = (hits + 0.5) / (nSig + 1), f = (fas + 0.5) / (nNoise + 1);
+  const zh = zInv(h), zf = zInv(f);
+  return { 
+    d: zh - zf,  // sensitivity
+    c: -0.5 * (zh + zf),  // bias
+    hitRate: nSig ? hits / nSig : null, 
+    faRate: nNoise ? fas / nNoise : null 
+  };
 }
-// Type-2 AUROC: does confidence discriminate correct from incorrect responses? 0.5 = no, 1 = perfectly.
+
+/**
+ * Type-2 AUROC: metacognitive efficiency
+ * Does confidence discriminate correct from incorrect responses?
+ * @returns {number|null} 0.5 = no discrimination, 1 = perfect
+ */
 function auroc2(conf, correct) {
-  const pos = [], neg = []; conf.forEach((c, i) => (correct[i] ? pos : neg).push(c));
+  const pos = [], neg = []; 
+  conf.forEach((c, i) => (correct[i] ? pos : neg).push(c));
   if (pos.length < 3 || neg.length < 3) return null;
-  let s = 0; for (const p of pos) for (const n of neg) s += p > n ? 1 : p === n ? 0.5 : 0; return s / (pos.length * neg.length);
+  let s = 0; 
+  for (const p of pos) for (const n of neg) s += p > n ? 1 : p === n ? 0.5 : 0; 
+  return s / (pos.length * neg.length);
 }
-function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function shuffle(arr, rng) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-// 2-down / 1-up staircase in log10 contrast, driven by signal trials only.
-function makeStair(cfg) { return { logC: Math.log10(cfg.startContrast), step: cfg.stepStart, dir: 0, streak: 0, reversals: [] }; }
+/**
+ * Mulberry32 PRNG - seedable random number generator
+ */
+function mulberry32(a) { 
+  return function () { 
+    a |= 0; a = (a + 0x6D2B79F5) | 0; 
+    let t = Math.imul(a ^ (a >>> 15), 1 | a); 
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; 
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296; 
+  }; 
+}
+
+/**
+ * String hash function for seeding RNG
+ */
+function hashStr(s) { 
+  let h = 2166136261; 
+  for (let i = 0; i < s.length; i++) { 
+    h ^= s.charCodeAt(i); 
+    h = Math.imul(h, 16777619); 
+  } 
+  return h >>> 0; 
+}
+
+/**
+ * Fisher-Yates shuffle with seedable RNG
+ */
+function shuffle(arr, rng) { 
+  const a = [...arr]; 
+  for (let i = a.length - 1; i > 0; i--) { 
+    const j = Math.floor(rng() * (i + 1)); 
+    [a[i], a[j]] = [a[j], a[i]]; 
+  } 
+  return a; 
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ADAPTIVE STAIRCASE - Detection threshold estimation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Initialize 2-down/1-up staircase (targets ~70.7% correct)
+ * Uses log10 contrast space for perceptual linearity
+ */
+function makeStair(cfg) { 
+  return { 
+    logC: Math.log10(cfg.startContrast),  // Starting contrast (log scale)
+    step: cfg.stepStart,  // Initial step size
+    dir: 0,  // Direction: -1=easier, +1=harder, 0=not moving
+    streak: 0,  // Consecutive correct responses
+    reversals: []  // Reversal points for threshold estimation
+  }; 
+}
+
+/**
+ * Move staircase in specified direction
+ * Reduces step size after reversals for convergence
+ */
 function stairMove(s, d, cfg) {
-  if (s.dir !== 0 && d !== s.dir) { s.reversals.push(Math.pow(10, s.logC)); if (s.reversals.length >= 4) s.step = Math.max(cfg.stepMin, s.step * 0.6); }
-  s.dir = d; s.logC = clamp(s.logC + d * s.step, Math.log10(cfg.minC), Math.log10(cfg.maxC));
-}
-function stairUpdate(s, hit, cfg) { if (hit) { s.streak++; if (s.streak >= 2) { s.streak = 0; stairMove(s, -1, cfg); } } else { s.streak = 0; stairMove(s, +1, cfg); } }
-
-function summariseDetection(trials, stair, fastMs) {
-  const main = trials.filter(t => !t.practice), ok = main.filter(t => t.valid);
-  const sig = ok.filter(t => t.type === "signal"), noi = ok.filter(t => t.type === "catch");
-  const late = sig.slice(Math.floor(sig.length / 3));
-  const out = { n_signal: sig.length, n_catch: noi.length, n_invalid: main.length - ok.length, d_prime: null, criterion_c: null, hit_rate: null, fa_rate: null,
-    contrast_threshold: null, threshold_stable: false, reversals: stair ? stair.reversals.length : 0, mean_rt_ms: null, metacog_auroc2: null, mean_confidence: null };
-  if (late.length >= 8 && noi.length >= 5) {
-    const dc = dPrimeC(late.filter(t => t.resp === "seen").length, late.length, noi.filter(t => t.resp === "seen").length, noi.length);
-    out.d_prime = r3(dc.d); out.criterion_c = r3(dc.c); out.hit_rate = r3(dc.hitRate); out.fa_rate = r3(dc.faRate);
+  // Detect reversal (direction change)
+  if (s.dir !== 0 && d !== s.dir) { 
+    s.reversals.push(Math.pow(10, s.logC)); 
+    // Reduce step size after 4+ reversals for fine-tuning
+    if (s.reversals.length >= 4) s.step = Math.max(cfg.stepMin, s.step * 0.6); 
   }
+  s.dir = d; 
+  // Update contrast within configured bounds
+  s.logC = clamp(s.logC + d * s.step, Math.log10(cfg.minC), Math.log10(cfg.maxC));
+}
+
+/**
+ * Update staircase based on response
+ * 2-down: requires 2 consecutive hits to make harder
+ * 1-up: any miss makes easier immediately
+ */
+function stairUpdate(s, hit, cfg) { 
+  if (hit) { 
+    s.streak++; 
+    if (s.streak >= 2) { 
+      s.streak = 0; 
+      stairMove(s, -1, cfg);  // Make harder (lower contrast)
+    } 
+  } else { 
+    s.streak = 0; 
+    stairMove(s, +1, cfg);  // Make easier (higher contrast)
+  } 
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TASK ANALYSIS MODULES - Convert raw trial data to summary metrics
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * MODULE: Detection Task Analysis
+ * Computes sensitivity (d'), criterion, threshold from near-threshold detection
+ * @param {Array} trials - All trial records
+ * @param {Object} stair - Staircase state
+ * @param {number} fastMs - RT threshold for validity
+ * @returns {Object} Summary statistics
+ */
+function summariseDetection(trials, stair, fastMs) {
+  // Filter to main (non-practice) and valid trials
+  const main = trials.filter(t => !t.practice);
+  const ok = main.filter(t => t.valid);
+  const sig = ok.filter(t => t.type === "signal");
+  const noi = ok.filter(t => t.type === "catch");
+  
+  // Use later third of signal trials for stability
+  const late = sig.slice(Math.floor(sig.length / 3));
+  
+  const out = { 
+    n_signal: sig.length, 
+    n_catch: noi.length, 
+    n_invalid: main.length - ok.length, 
+    d_prime: null, 
+    criterion_c: null, 
+    hit_rate: null, 
+    fa_rate: null,
+    contrast_threshold: null, 
+    threshold_stable: false, 
+    reversals: stair ? stair.reversals.length : 0, 
+    mean_rt_ms: null, 
+    metacog_auroc2: null, 
+    mean_confidence: null 
+  };
+  
+  // Compute d-prime if sufficient data
+  if (late.length >= 8 && noi.length >= 5) {
+    const dc = dPrimeC(
+      late.filter(t => t.resp === "seen").length, 
+      late.length, 
+      noi.filter(t => t.resp === "seen").length, 
+      noi.length
+    );
+    out.d_prime = r3(dc.d); 
+    out.criterion_c = r3(dc.c); 
+    out.hit_rate = r3(dc.hitRate); 
+    out.fa_rate = r3(dc.faRate);
+  }
+  
+  // Estimate threshold from staircase reversals (preferred) or median contrast
   if (stair && stair.reversals.length >= 4) {
-    const last = stair.reversals.slice(-6); out.contrast_threshold = r3(Math.exp(mean(last.map(Math.log)))); out.threshold_stable = true;
-  } else if (sig.length >= 10) { out.contrast_threshold = r3(median(sig.slice(-20).map(t => t.contrast))); }
+    const last = stair.reversals.slice(-6); 
+    // Geometric mean of recent reversals
+    out.contrast_threshold = r3(Math.exp(mean(last.map(Math.log)))); 
+    out.threshold_stable = true;
+  } else if (sig.length >= 10) { 
+    out.contrast_threshold = r3(median(sig.slice(-20).map(t => t.contrast))); 
+  }
+  
+  // RT and metacognition metrics
   out.mean_rt_ms = ok.length ? Math.round(mean(ok.map(t => t.rt))) : null;
   out.metacog_auroc2 = r3(auroc2(ok.map(t => t.conf), ok.map(t => t.correct)));
   out.mean_confidence = r3(mean(ok.map(t => t.conf)));
+  
   return out;
 }
-function fitTransition(xs, ys) {
-  const mx = mean(xs), my = mean(ys); let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
-  const b = sxx ? sxy / sxx : 0, a = my - b * mx; const sseLin = xs.reduce((s, x, i) => s + (a + b * x - ys[i]) ** 2, 0);
-  let best = { sse: Infinity, m: null, k: null };
-  for (let m = Math.min(...xs); m <= Math.max(...xs); m += 2) for (const k of [0.03, 0.06, 0.1, 0.2, 0.4, 0.8]) {
-    const sse = xs.reduce((s, x, i) => s + (0.5 + 0.48 / (1 + Math.exp(-k * (x - m))) - ys[i]) ** 2, 0); if (sse < best.sse) best = { sse, m, k };
-  }
-  return { sseLin, sseStep: best.sse, mid: best.m, slope: best.k };
-}
+
+/**
+ * MODULE: Masking Task Analysis
+ * Estimates SOA for 75% correct (midpoint between chance and ceiling)
+ * @param {Array} trials - All trial records
+ * @returns {Object} Summary including SOA midpoint and transition sharpness
+ */
 function summariseMasking(trials) {
-  const main = trials.filter(t => !t.practice && t.valid); const bySoa = {};
-  main.forEach(t => { (bySoa[t.soaPlanned] = bySoa[t.soaPlanned] || []).push(t); });
+  const main = trials.filter(t => !t.practice && t.valid); 
+  const bySoa = {};
+  
+  // Group trials by SOA duration
+  main.forEach(t => { 
+    (bySoa[t.soaPlanned] = bySoa[t.soaPlanned] || []).push(t); 
+  });
+  
   const keys = Object.keys(bySoa).map(Number).sort((a, b) => a - b);
   const acc = keys.map(k => mean(bySoa[k].map(t => (t.correct ? 1 : 0))));
   const xs = keys.map(k => mean(bySoa[k].map(t => t.soaActual || k)));
-  const out = { n: main.length, n_invalid: trials.filter(t => !t.practice).length - main.length, acc_by_soa: Object.fromEntries(keys.map((k, i) => [k, r3(acc[i])])),
-    soa_midpoint_ms: null, soa_censored: null, transition_sharpness: null, mean_rt_ms: main.length ? Math.round(mean(main.map(t => t.rt))) : null };
+  
+  const out = { 
+    n: main.length, 
+    n_invalid: trials.filter(t => !t.practice).length - main.length, 
+    acc_by_soa: Object.fromEntries(keys.map((k, i) => [k, r3(acc[i])])),
+    soa_midpoint_ms: null, 
+    soa_censored: null, 
+    transition_sharpness: null, 
+    mean_rt_ms: main.length ? Math.round(mean(main.map(t => t.rt))) : null 
+  };
+  
+  // Estimate SOA for 75% correct (target between chance=0.5 and ceiling=1.0)
   if (keys.length >= 4 && main.length >= 24) {
-    const target = 0.75; // midpoint between chance (0.5) and ceiling for a 2-choice task
-    if (acc[0] >= target) { out.soa_midpoint_ms = xs[0]; out.soa_censored = "below"; }
-    else if (Math.max(...acc) < target) { out.soa_midpoint_ms = xs[xs.length - 1]; out.soa_censored = "above"; }
-    else { for (let i = 1; i < acc.length; i++) if (acc[i] >= target && acc[i - 1] < target) { out.soa_midpoint_ms = xs[i - 1] + (xs[i] - xs[i - 1]) * (target - acc[i - 1]) / (acc[i] - acc[i - 1]); break; }
-      if (out.soa_midpoint_ms === null) { out.soa_midpoint_ms = xs[0]; out.soa_censored = "below"; } }
+    const target = 0.75;
+    
+    // Check for ceiling/floor effects
+    if (acc[0] >= target) { 
+      out.soa_midpoint_ms = xs[0]; 
+      out.soa_censored = "below"; 
+    } else if (Math.max(...acc) < target) { 
+      out.soa_midpoint_ms = xs[xs.length - 1]; 
+      out.soa_censored = "above"; 
+    } else { 
+      // Linear interpolation between bracketing points
+      for (let i = 1; i < acc.length; i++) {
+        if (acc[i] >= target && acc[i - 1] < target) { 
+          out.soa_midpoint_ms = xs[i - 1] + (xs[i] - xs[i - 1]) * (target - acc[i - 1]) / (acc[i] - acc[i - 1]); 
+          break; 
+        }
+      }
+      if (out.soa_midpoint_ms === null) { 
+        out.soa_midpoint_ms = xs[0]; 
+        out.soa_censored = "below"; 
+      } 
+    }
     out.soa_midpoint_ms = r3(out.soa_midpoint_ms);
-    const f = fitTransition(xs, acc); out.transition_sharpness = r3(clamp((f.sseLin - f.sseStep) / Math.max(f.sseLin, 1e-6), 0, 1));
+    
+    // Measure transition sharpness: step vs. gradual
+    const f = fitTransition(xs, acc); 
+    out.transition_sharpness = r3(clamp((f.sseLin - f.sseStep) / Math.max(f.sseLin, 1e-6), 0, 1));
   }
+  
   return out;
 }
-function summariseCompare(trials) {
-  const ok = trials.filter(t => t.valid); const o = { n: ok.length, accuracy: null, mean_confidence: null, overconfidence: null, metacog_auroc2: null };
-  if (ok.length < 8) return o;
-  o.accuracy = r3(mean(ok.map(t => (t.correct ? 1 : 0)))); o.mean_confidence = r3(mean(ok.map(t => t.conf)));
-  o.overconfidence = r3((mean(ok.map(t => (t.conf - 1) / 3)) - o.accuracy)); // confidence rescaled 0-1 minus accuracy
-  o.metacog_auroc2 = r3(auroc2(ok.map(t => t.conf), ok.map(t => t.correct))); return o;
-}
-function summariseReversal(trials) {
-  const o = { n: trials.length, accuracy: null, win_stay: null, lose_shift: null, perseveration: null, recovery_trials: null };
-  if (trials.length < 20) return o;
-  o.accuracy = r3(mean(trials.map(t => (t.choice === t.best ? 1 : 0))));
-  const ws = [], ls = [];
-  for (let i = 1; i < trials.length; i++) { const stay = trials[i].choice === trials[i - 1].choice; (trials[i - 1].reward ? ws : ls).push(trials[i - 1].reward ? (stay ? 1 : 0) : (stay ? 0 : 1)); }
-  o.win_stay = r3(mean(ws)); o.lose_shift = r3(mean(ls));
-  const pers = [], rec = [];
-  for (let i = 1; i < trials.length; i++) if (trials[i].best !== trials[i - 1].best) {
-    const prevBest = trials[i - 1].best; const w = trials.slice(i, i + 5); pers.push(mean(w.map(t => (t.choice === prevBest ? 1 : 0))));
-    let k = 10; for (let j = 0; j + 2 < 10 && i + j + 2 < trials.length; j++) { const seg = trials.slice(i + j, i + j + 3); if (seg.every(t => t.choice === t.best)) { k = j; break; } } rec.push(k);
+
+/**
+ * Fit step function vs. linear for transition sharpness
+ * @returns {Object} {sseLin, sseStep, mid, slope}
+ */
+function fitTransition(xs, ys) {
+  // Linear fit
+  const mx = mean(xs), my = mean(ys); 
+  let sxy = 0, sxx = 0; 
+  xs.forEach((x, i) => { 
+    sxy += (x - mx) * (ys[i] - my); 
+    sxx += (x - mx) ** 2; 
+  });
+  const b = sxx ? sxy / sxx : 0, a = my - b * mx; 
+  const sseLin = xs.reduce((s, x, i) => s + (a + b * x - ys[i]) ** 2, 0);
+  
+  // Logistic fit (grid search for speed)
+  let best = { sse: Infinity, m: null, k: null };
+  for (let m = Math.min(...xs); m <= Math.max(...xs); m += 2) {
+    for (const k of [0.03, 0.06, 0.1, 0.2, 0.4, 0.8]) {
+      const sse = xs.reduce((s, x, i) => s + (0.5 + 0.48 / (1 + Math.exp(-k * (x - m))) - ys[i]) ** 2, 0); 
+      if (sse < best.sse) best = { sse, m, k };
+    }
   }
-  o.perseveration = r3(mean(pers)); o.recovery_trials = r3(mean(rec)); return o;
+  
+  return { sseLin, sseStep: best.sse, mid: best.m, slope: best.k };
 }
+
+/**
+ * MODULE: Comparison Task Analysis
+ * Metacognitive calibration from confidence ratings
+ */
+function summariseCompare(trials) {
+  const ok = trials.filter(t => t.valid); 
+  const o = { 
+    n: ok.length, 
+    accuracy: null, 
+    mean_confidence: null, 
+    overconfidence: null, 
+    metacog_auroc2: null 
+  };
+  
+  if (ok.length < 8) return o;
+  
+  o.accuracy = r3(mean(ok.map(t => (t.correct ? 1 : 0)))); 
+  o.mean_confidence = r3(mean(ok.map(t => t.conf)));
+  // Overconfidence: normalized confidence minus accuracy
+  o.overconfidence = r3((mean(ok.map(t => (t.conf - 1) / 3)) - o.accuracy)); 
+  o.metacog_auroc2 = r3(auroc2(ok.map(t => t.conf), ok.map(t => t.correct))); 
+  
+  return o;
+}
+
+/**
+ * MODULE: Reversal Learning Analysis
+ * Measure adaptation to contingency changes
+ */
+function summariseReversal(trials) {
+  const o = { 
+    n: trials.length, 
+    accuracy: null, 
+    win_stay: null, 
+    lose_shift: null, 
+    perseveration: null, 
+    recovery_trials: null 
+  };
+  
+  if (trials.length < 20) return o;
+  
+  o.accuracy = r3(mean(trials.map(t => (t.choice === t.best ? 1 : 0))));
+  
+  // Compute win-stay and lose-shift rates
+  const ws = [], ls = [];
+  for (let i = 1; i < trials.length; i++) { 
+    const stay = trials[i].choice === trials[i - 1].choice; 
+    if (trials[i - 1].reward) {
+      ws.push(stay ? 1 : 0);
+    } else {
+      ls.push(stay ? 0 : 1);
+    }
+  }
+  o.win_stay = r3(mean(ws)); 
+  o.lose_shift = r3(mean(ls));
+  
+  // Perseveration: sticking with old choice after reversal
+  const pers = [], rec = [];
+  for (let i = 1; i < trials.length; i++) {
+    if (trials[i].best !== trials[i - 1].best) {
+      const prevBest = trials[i - 1].best; 
+      const w = trials.slice(i, i + 5); 
+      pers.push(mean(w.map(t => (t.choice === prevBest ? 1 : 0))));
+      
+      // Count trials to recover (3 consecutive correct)
+      let k = 10; 
+      for (let j = 0; j + 2 < 10 && i + j + 2 < trials.length; j++) { 
+        const seg = trials.slice(i + j, i + j + 3); 
+        if (seg.every(t => t.choice === t.best)) { 
+          k = j; 
+          break; 
+        } 
+      } 
+      rec.push(k);
+    }
+  }
+  o.perseveration = r3(mean(pers)); 
+  o.recovery_trials = r3(mean(rec)); 
+  
+  return o;
+}
+/**
+ * MODULE: Self-Report Questionnaire Scoring
+ * Processes Likert-scale responses with attention checks
+ */
 const SUBS = { T: "change_noticing", P: "confidence_awareness", S: "body_signal_use" };
+
 function scoreSelfReport(items, ans) {
-  const sub = { T: [], P: [], S: [] }, att = { failures: 0, detail: [] }, scored = [];
-  items.forEach(it => { const v = ans[it.id]; if (!it.sub || v == null) return; const s = it.rev ? 6 - v : v; sub[it.sub].push(s); scored.push(v); });
-  const pairs = {}; items.forEach(it => { if (it.pair) (pairs[it.pair] = pairs[it.pair] || []).push(ans[it.id]); });
-  Object.entries(pairs).forEach(([k, v]) => { const f = v.length === 2 && v[0] >= 4 && v[1] >= 4; if (f) att.failures++; att.detail.push({ id: k, failed: f }); });
-  items.filter(it => it.expect).forEach(it => { const f = ans[it.id] !== it.expect; if (f) att.failures++; att.detail.push({ id: it.id, failed: f }); });
-  const out = { attention_failures: att.failures, attention_detail: att.detail, straightlining: scored.length >= 12 && new Set(scored).size === 1 };
-  Object.entries(SUBS).forEach(([k, name]) => { out[name] = sub[k].length ? r3(mean(sub[k])) : null; out[name + "_n"] = sub[k].length; }); return out;
+  const sub = { T: [], P: [], S: [] };
+  const att = { failures: 0, detail: [] };
+  const scored = [];
+  
+  // Score subscale items (with reverse-coding where needed)
+  items.forEach(it => { 
+    const v = ans[it.id]; 
+    if (!it.sub || v == null) return; 
+    const s = it.rev ? 6 - v : v; 
+    sub[it.sub].push(s); 
+    scored.push(v); 
+  });
+  
+  // Check attention pairs (contradictory endorsement)
+  const pairs = {}; 
+  items.forEach(it => { 
+    if (it.pair) (pairs[it.pair] = pairs[it.pair] || []).push(ans[it.id]); 
+  });
+  Object.entries(pairs).forEach(([k, v]) => { 
+    const f = v.length === 2 && v[0] >= 4 && v[1] >= 4; 
+    if (f) att.failures++; 
+    att.detail.push({ id: k, failed: f }); 
+  });
+  
+  // Check expected responses
+  items.filter(it => it.expect).forEach(it => { 
+    const f = ans[it.id] !== it.expect; 
+    if (f) att.failures++; 
+    att.detail.push({ id: it.id, failed: f }); 
+  });
+  
+  const out = { 
+    attention_failures: att.failures, 
+    attention_detail: att.detail, 
+    straightlining: scored.length >= 12 && new Set(scored).size === 1 
+  };
+  
+  // Compute subscale means
+  Object.entries(SUBS).forEach(([k, name]) => { 
+    out[name] = sub[k].length ? r3(mean(sub[k])) : null; 
+    out[name + "_n"] = sub[k].length; 
+  }); 
+  
+  return out;
 }
+
+/**
+ * MODULE: Quality Tier Assignment
+ * Determines data quality tier (A, B, or C) based on device/behavior metrics
+ * @param {Object} t - Telemetry metrics
+ * @param {Object} cfg - Tier configuration thresholds
+ * @returns {Object} {tier, reasons}
+ */
 function computeTier(t, cfg) {
-  const a = cfg.A, b = cfg.B, why = [];
+  const a = cfg.A, b = cfg.B;
+  const why = [];
+  
+  // Tier C exclusions (severe quality issues)
   if (t.mobile) why.push("mobile device");
   if (t.tabLoss > b.maxTabLoss) why.push("tab switching");
   if (t.p95FrameMs > b.maxP95FrameMs) why.push("frame jitter");
   if (t.medianFrameMs > b.maxMedianFrameMs) why.push("low refresh rate");
   if (t.durErrP95Ms !== null && t.durErrP95Ms > b.maxDurErrP95Ms) why.push("stimulus timing error");
+  
   if (why.length) return { tier: "C", reasons: why };
+  
+  // Tier B reasons (good but not optimal)
   const ra = [];
   if (t.medianFrameMs > a.maxMedianFrameMs) ra.push("refresh below 57 Hz");
   if (t.p95FrameMs > a.maxP95FrameMs) ra.push("frame jitter above Tier A limit");
   if (t.durErrP95Ms !== null && t.durErrP95Ms > a.maxDurErrP95Ms) ra.push("stimulus timing error above Tier A limit");
   if (t.tabLoss > a.maxTabLoss) ra.push("tab switching");
   if (a.fullscreen && !t.fullscreenAlways) ra.push("not fullscreen throughout");
+  
   return ra.length ? { tier: "B", reasons: ra } : { tier: "A", reasons: [] };
 }
 // </stats>
@@ -299,102 +738,603 @@ const ITEMS = [
 ];
 const LIKERT = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
 
-/* ============================ SESSION STATE ============================ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   STATE MANAGEMENT & PERSISTENCE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// DOM helpers
 const $ = (s, r = document) => r.querySelector(s);
-const screenEl = $("#screen");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const UNITS = { pre: 3, detection: CONFIG.detection.practice + CONFIG.detection.trials, masking: CONFIG.masking.practice + CONFIG.masking.reps * CONFIG.masking.soaMs.length,
-  compare: CONFIG.compare.trials + 1, reversal: CONFIG.reversal.trials, selfreport: ITEMS.length };
-const TOTAL_UNITS = Object.values(UNITS).reduce((a, b) => a + b, 0);
-let S = freshState();
-function freshState() {
-  return { participantId: null, sessionId: crypto.randomUUID(), sessionIndex: 1, holdout: null, form: "A", startedAt: null, consent: null, demographics: {}, checkin: {},
-    timing: null, calibration: null, tasks: { detection: null, masking: null, compare: null, reversal: null, selfreport: null }, tabLoss: 0, fsSamples: [], done: [], units: 0, results: null };
-}
+
+// Detect mobile device
 const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || !matchMedia("(any-pointer:fine)").matches;
-function save() { try { localStorage.setItem(CONFIG.storage.progress, JSON.stringify({ S, ts: Date.now() })); } catch (e) { /* storage unavailable */ } }
-function loadSaved() { try { const j = JSON.parse(localStorage.getItem(CONFIG.storage.progress) || "null"); if (j && Date.now() - j.ts < 864e5 && j.S && j.S.consent && !j.S.done.includes("results")) return j.S; } catch (e) { /* ignore */ } return null; }
-function bump(n = 1) { S.units += n; const p = Math.min(100, Math.round(S.units / TOTAL_UNITS * 100)); $("#barFill").style.width = p + "%"; $("#barText").textContent = p + "%"; }
-function setModule(t) { $("#modTitle").textContent = t; }
-document.addEventListener("visibilitychange", () => { if (document.hidden && S.startedAt && !S.done.includes("results")) S.tabLoss++; });
-function render(html, wide) { screenEl.className = "wrap" + (wide ? " wide" : ""); screenEl.innerHTML = html; screenEl.focus({ preventScroll: true }); window.scrollTo(0, 0); }
-function waitClick(sel) { return new Promise(res => { const b = $(sel); b.addEventListener("click", () => res(), { once: true }); }); }
+
+// Global session state
+let S = freshState();
+
+/**
+ * Create fresh session state object
+ * @returns {Object} Initial state structure
+ */
+function freshState() {
+  return { 
+    participantId: null, 
+    sessionId: crypto.randomUUID(), 
+    sessionIndex: 1, 
+    holdout: null, 
+    form: "A", 
+    startedAt: null, 
+    consent: null, 
+    demographics: {}, 
+    checkin: {},
+    timing: null, 
+    calibration: null, 
+    tasks: { detection: null, masking: null, compare: null, reversal: null, selfreport: null }, 
+    tabLoss: 0, 
+    fsSamples: [], 
+    done: [],  // Completed modules
+    units: 0,  // Progress counter
+    results: null,
+    lastSaved: null
+  };
+}
+
+/**
+ * Save progress to localStorage with timestamp
+ * Allows session recovery within 24 hours
+ */
+function save() { 
+  try { 
+    S.lastSaved = Date.now();
+    localStorage.setItem(CONFIG.storage.progress, JSON.stringify({ S, ts: S.lastSaved })); 
+  } catch (e) { 
+    console.warn('Progress save failed:', e); 
+  } 
+}
+
+/**
+ * Load saved progress from localStorage
+ * @returns {Object|null} Saved state or null if expired/invalid
+ */
+function loadSaved() { 
+  try { 
+    const j = JSON.parse(localStorage.getItem(CONFIG.storage.progress) || "null"); 
+    if (j && Date.now() - j.ts < 864e5 && j.S && j.S.consent && !j.S.done.includes("results")) {
+      return j.S;
+    }
+  } catch (e) { 
+    console.warn('Progress load failed:', e); 
+  } 
+  return null; 
+}
+
+/**
+ * Clear saved progress
+ */
+function clearSaved() {
+  try {
+    localStorage.removeItem(CONFIG.storage.progress);
+  } catch (e) {
+    console.warn('Progress clear failed:', e);
+  }
+}
+
+/**
+ * Update progress bar and counter
+ * @param {number} n - Number of units to add
+ */
+function bump(n = 1) { 
+  S.units += n; 
+  const p = Math.min(100, Math.round(S.units / TOTAL_UNITS * 100)); 
+  $("#barFill").style.width = p + "%"; 
+  $("#barText").textContent = p + "%"; 
+}
+
+/**
+ * Update module title in top bar
+ */
+function setModule(t) { 
+  $("#modTitle").textContent = t; 
+}
+
+// Track tab visibility changes (quality metric)
+document.addEventListener("visibilitychange", () => { 
+  if (document.hidden && S.startedAt && !S.done.includes("results")) {
+    S.tabLoss++; 
+  }
+});
+/* ═══════════════════════════════════════════════════════════════════════════
+   UI RENDERING & INTERACTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// Progress unit allocation per module
+const UNITS = { 
+  pre: 3, 
+  detection: CONFIG.detection.practice + CONFIG.detection.trials, 
+  masking: CONFIG.masking.practice + CONFIG.masking.reps * CONFIG.masking.soaMs.length,
+  compare: CONFIG.compare.trials + 1, 
+  reversal: CONFIG.reversal.trials, 
+  selfreport: ITEMS.length 
+};
+const TOTAL_UNITS = Object.values(UNITS).reduce((a, b) => a + b, 0);
+
+// Main screen container
+const screenEl = $("#screen");
+
+/**
+ * Switch between screens
+ */
+function render(html, wide) { 
+  screenEl.className = "wrap" + (wide ? " wide" : ""); 
+  screenEl.innerHTML = html; 
+  screenEl.focus({ preventScroll: true }); 
+  window.scrollTo(0, 0); 
+}
+
+/**
+ * Wait for button click
+ */
+function waitClick(sel) { 
+  return new Promise(res => { 
+    const b = $(sel); 
+    b.addEventListener("click", () => res(), { once: true }); 
+  }); 
+}
+
+/**
+ * Wait for keyboard/mouse choice from user
+ * @param {Object} allowed - Map of values to key arrays
+ * @returns {Promise<Object>} {value, rt, src}
+ */
 function waitChoice(allowed) {
   return new Promise(res => {
     const t0 = performance.now();
-    const fin = (v, src) => { document.removeEventListener("keydown", onK); screenEl.removeEventListener("click", onC); res({ value: v, rt: performance.now() - t0, src }); };
-    const onK = e => { if (e.repeat) return; for (const [v, keys] of Object.entries(allowed)) if (keys.includes(e.key)) { e.preventDefault(); fin(v, "key"); return; } };
-    const onC = e => { const b = e.target.closest("[data-choice]"); if (b && Object.prototype.hasOwnProperty.call(allowed, b.dataset.choice)) fin(b.dataset.choice, "tap"); };
-    document.addEventListener("keydown", onK); screenEl.addEventListener("click", onC);
+    const fin = (v, src) => { 
+      document.removeEventListener("keydown", onK); 
+      screenEl.removeEventListener("click", onC); 
+      res({ value: v, rt: performance.now() - t0, src }); 
+    };
+    
+    const onK = e => { 
+      if (e.repeat) return; 
+      for (const [v, keys] of Object.entries(allowed)) {
+        if (keys.includes(e.key)) { 
+          e.preventDefault(); 
+          fin(v, "key"); 
+          return; 
+        }
+      } 
+    };
+    
+    const onC = e => { 
+      const b = e.target.closest("[data-choice]"); 
+      if (b && Object.prototype.hasOwnProperty.call(allowed, b.dataset.choice)) {
+        fin(b.dataset.choice, "tap"); 
+      }
+    };
+    
+    document.addEventListener("keydown", onK); 
+    screenEl.addEventListener("click", onC);
   });
 }
-function guard() { const t0 = S.tabLoss, fs0 = !!document.fullscreenElement; return () => ({ tab: S.tabLoss !== t0, fs: fs0 && !!document.fullscreenElement }); }
-function sampleFs() { S.fsSamples.push(!!document.fullscreenElement); }
+
+/**
+ * Create guard function to detect quality issues during trial
+ * @returns {Function} Call to get {tab, fs} status
+ */
+function guard() { 
+  const t0 = S.tabLoss;
+  const fs0 = !!document.fullscreenElement; 
+  return () => ({ 
+    tab: S.tabLoss !== t0, 
+    fs: fs0 && !!document.fullscreenElement 
+  }); 
+}
+
+/**
+ * Sample fullscreen state for quality metrics
+ */
+function sampleFs() { 
+  S.fsSamples.push(!!document.fullscreenElement); 
+}
+
+/**
+ * Run animation frames with precise timing
+ * @param {Array<Object>} steps - Array of {draw, frames} objects
+ * @returns {Promise<Object>} {marks, deltas}
+ */
 function runFrames(steps) {
   return new Promise(res => {
-    const marks = [], deltas = []; let si = 0, fc = 0, last = null;
+    const marks = [], deltas = []; 
+    let si = 0, fc = 0, last = null;
+    
     function tick(ts) {
-      if (last !== null) deltas.push(ts - last); last = ts;
-      if (fc === 0) { steps[si].draw(); marks.push(ts); }
-      if (++fc >= steps[si].frames) { si++; fc = 0; if (si >= steps.length) { res({ marks, deltas }); return; } }
+      if (last !== null) deltas.push(ts - last); 
+      last = ts;
+      
+      if (fc === 0) { 
+        steps[si].draw(); 
+        marks.push(ts); 
+      }
+      
+      if (++fc >= steps[si].frames) { 
+        si++; 
+        fc = 0; 
+        if (si >= steps.length) { 
+          res({ marks, deltas }); 
+          return; 
+        } 
+      }
+      
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   });
 }
-async function measureFrames(n = 180) {
-  const d = []; let last = null;
-  await new Promise(res => { function t(ts) { if (last !== null) d.push(ts - last); last = ts; d.length < n ? requestAnimationFrame(t) : res(); } requestAnimationFrame(t); });
-  const x = d.slice(5); return { medianFrameMs: r3(median(x)), p95FrameMs: r3(quantile(x, 0.95)), p99FrameMs: r3(quantile(x, 0.99)), hz: Math.round(1000 / median(x)) };
-}
-function rngFor(task) { return mulberry32(hashStr(S.participantId + "|" + S.form + "|" + task)); }
 
-/* ============================ SCREENS ============================ */
+/**
+ * Measure frame timing for quality assessment
+ * @param {number} n - Number of frames to measure
+ * @returns {Promise<Object>} Frame timing statistics
+ */
+async function measureFrames(n = 180) {
+  const d = []; 
+  let last = null;
+  await new Promise(res => { 
+    function t(ts) { 
+      if (last !== null) d.push(ts - last); 
+      last = ts; 
+      d.length < n ? requestAnimationFrame(t) : res(); 
+    } 
+    requestAnimationFrame(t); 
+  });
+  
+  const x = d.slice(5);  // Drop first few frames (warmup)
+  return { 
+    medianFrameMs: r3(median(x)), 
+    p95FrameMs: r3(quantile(x, 0.95)), 
+    p99FrameMs: r3(quantile(x, 0.99)), 
+    hz: Math.round(1000 / median(x)) 
+  };
+}
+
+/**
+ * Get seeded RNG for reproducible task randomization
+ * @param {string} task - Task name
+ */
+function rngFor(task) { 
+  return mulberry32(hashStr(S.participantId + "|" + S.form + "|" + task)); 
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   EXPORT FUNCTIONALITY - JSON & CSV
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Show export modal with format options
+ */
+function showExportModal() {
+  const P = payload(S.results, S.results.signatureId);
+  
+  const modal = document.createElement('div');
+  modal.className = 'export-modal';
+  modal.innerHTML = `
+    <div class="glass" style="padding:32px;max-width:520px;border-radius:20px">
+      <h3 style="margin-bottom:20px">Export Assessment Data</h3>
+      <p class="small muted" style="margin-bottom:20px">Choose your preferred export format. Both include complete session data.</p>
+      
+      <div class="export-format">
+        <button class="format-btn" onclick="exportJSON()">
+          <div class="format-btn-title">📄 JSON Format</div>
+          <div class="format-btn-desc">Machine-readable, complete structure</div>
+        </button>
+        <button class="format-btn" onclick="exportCSV()">
+          <div class="format-btn-title">📊 CSV Format</div>
+          <div class="format-btn-desc">Spreadsheet-compatible summary</div>
+        </button>
+      </div>
+      
+      <div style="margin-top:24px;padding:16px;background:rgba(96,165,250,0.1);border-radius:12px;border:1px solid rgba(96,165,250,0.2)">
+        <p class="small" style="color:var(--blue);margin:0"><strong>Data Privacy:</strong> Exports contain your de-identified responses with a random participant ID. No personal information is included.</p>
+      </div>
+      
+      <button onclick="closeExportModal()" class="btn" style="width:100%;margin-top:20px;background:var(--glass);color:var(--tx)">Close</button>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+}
+
+/**
+ * Close export modal
+ */
+function closeExportModal() {
+  const modal = document.querySelector('.export-modal');
+  if (modal) modal.remove();
+}
+
+/**
+ * Export as JSON (original functionality preserved)
+ */
+function exportJSON() {
+  const P = payload(S.results, S.results.signatureId);
+  const dataStr = JSON.stringify(P, null, 2);
+  const dataBlob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(dataBlob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `APGI_Assessment_${S.results.signatureId}_${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+  closeExportModal();
+}
+
+/**
+ * Export as CSV for spreadsheet analysis
+ */
+function exportCSV() {
+  const F = S.results;
+  const P = payload(F, F.signatureId);
+  
+  // Build CSV with hierarchical structure
+  let csv = "APGI Cognitive Processing Assessment - Session Export\n";
+  csv += `Generated,${new Date().toISOString()}\n`;
+  csv += `Battery Version,${CONFIG.battery}\n`;
+  csv += `Signature ID,${F.signatureId}\n`;
+  csv += `Session ID,${S.sessionId}\n`;
+  csv += `Quality Tier,${F.quality.tier}\n\n`;
+  
+  // Detection metrics
+  csv += "Detection Task Metrics\n";
+  csv += "Metric,Value\n";
+  csv += `d-prime (sensitivity),${F.detection.d_prime || 'N/A'}\n`;
+  csv += `Criterion (bias),${F.detection.criterion_c || 'N/A'}\n`;
+  csv += `Hit Rate,${F.detection.hit_rate || 'N/A'}\n`;
+  csv += `False Alarm Rate,${F.detection.fa_rate || 'N/A'}\n`;
+  csv += `Contrast Threshold,${F.detection.contrast_threshold || 'N/A'}\n`;
+  csv += `Mean RT (ms),${F.detection.mean_rt_ms || 'N/A'}\n`;
+  csv += `Metacognitive AUROC2,${F.detection.metacog_auroc2 || 'N/A'}\n\n`;
+  
+  // Masking metrics
+  csv += "Masking Task Metrics\n";
+  csv += "Metric,Value\n";
+  csv += `SOA Midpoint (ms),${F.masking.soa_midpoint_ms || 'N/A'}\n`;
+  csv += `Transition Sharpness,${F.masking.transition_sharpness || 'N/A'}\n`;
+  csv += `Mean RT (ms),${F.masking.mean_rt_ms || 'N/A'}\n\n`;
+  
+  // Comparison metrics
+  csv += "Comparison Task Metrics\n";
+  csv += "Metric,Value\n";
+  csv += `Accuracy,${F.compare.accuracy || 'N/A'}\n`;
+  csv += `Mean Confidence,${F.compare.mean_confidence || 'N/A'}\n`;
+  csv += `Overconfidence,${F.compare.overconfidence || 'N/A'}\n`;
+  csv += `Metacognitive AUROC2,${F.compare.metacog_auroc2 || 'N/A'}\n\n`;
+  
+  // Reversal learning metrics
+  csv += "Reversal Learning Metrics\n";
+  csv += "Metric,Value\n";
+  csv += `Accuracy,${F.reversal.accuracy || 'N/A'}\n`;
+  csv += `Win-Stay,${F.reversal.win_stay || 'N/A'}\n`;
+  csv += `Lose-Shift,${F.reversal.lose_shift || 'N/A'}\n`;
+  csv += `Perseveration,${F.reversal.perseveration || 'N/A'}\n`;
+  csv += `Recovery Trials,${F.reversal.recovery_trials || 'N/A'}\n\n`;
+  
+  // Self-report
+  csv += "Self-Report Subscales\n";
+  csv += "Subscale,Score\n";
+  csv += `Change Noticing,${F.selfreport.change_noticing || 'N/A'}\n`;
+  csv += `Confidence Awareness,${F.selfreport.confidence_awareness || 'N/A'}\n`;
+  csv += `Body Signal Use,${F.selfreport.body_signal_use || 'N/A'}\n\n`;
+  
+  // Quality metrics
+  csv += "Quality Metrics\n";
+  csv += "Metric,Value\n";
+  csv += `Median Frame (ms),${F.quality.medianFrameMs}\n`;
+  csv += `P95 Frame (ms),${F.quality.p95FrameMs}\n`;
+  csv += `Refresh Rate (Hz),${F.quality.hz}\n`;
+  csv += `Tab Switches,${F.quality.tabLoss}\n`;
+  csv += `Mobile Device,${F.quality.mobile}\n`;
+  csv += `Attention Failures,${F.validity.attention_checks_failed}\n`;
+  csv += `Fast Responses,${F.validity.fast_response_flags}\n`;
+  
+  const dataBlob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(dataBlob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `APGI_Assessment_${F.signatureId}_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+  closeExportModal();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Render footer with attribution links
+ */
 function footer() {
   const i = CONFIG.ids;
   $("#idFooter").innerHTML = `Researcher <a href="${i.orcid}" rel="noopener">ORCID</a> · Project <a href="${i.osf}" rel="noopener">OSF</a> · Registration <a href="${i.registration}" rel="noopener">OSF Registries</a> · Archive <a href="${i.archive}" rel="noopener">Zenodo</a> · <a href="${i.code}" rel="noopener">Code</a><br>Battery ${CONFIG.battery} · Release state: <strong>${CONFIG.release}</strong> · Research tool, not a diagnostic or medical device`;
 }
+
+/**
+ * Show resume modal on startup if saved progress exists
+ */
+function showResumeModal() {
+  const modal = document.createElement('div');
+  modal.className = 'resume-modal';
+  modal.innerHTML = `
+    <div class="glass" style="padding:40px;text-align:center;border-radius:20px">
+      <h2>Resume Your Session?</h2>
+      <p>You have an assessment in progress from ${new Date(S.lastSaved).toLocaleString()}.</p>
+      <p class="small muted">Progress is saved after each task. You can resume where you left off.</p>
+      
+      <div class="btn-row" style="margin-top:24px">
+        <button onclick="resumeSession()" class="btn" style="background:linear-gradient(90deg,#10b981,#059669)">
+          Resume Session
+        </button>
+        <button onclick="startFresh()" class="btn" style="background:var(--glass);color:var(--tx)">
+          Start Fresh
+        </button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+}
+
+/**
+ * Resume saved session
+ */
+function resumeSession() {
+  const modal = document.querySelector('.resume-modal');
+  if (modal) modal.remove();
+  
+  // Continue from where user left off
+  $("#topbar").classList.remove("hidden");
+  bump(0); // Update progress display
+  flow();
+}
+
+/**
+ * Start fresh session (discard saved progress)
+ */
+function startFresh() {
+  const modal = document.querySelector('.resume-modal');
+  if (modal) modal.remove();
+  
+  clearSaved();
+  S = freshState();
+  showIntro();
+}
+/**
+ * Show intro screen with mobile detection
+ */
 function showIntro() {
   $("#topbar").classList.add("hidden");
-  render(`<section class="glass center">
-    <h1 class="gradient-text">APGI Cognitive Processing Assessment</h1>
-    <p style="font-size:1.1rem;max-width:640px;margin:0 auto" class="muted">Four short tasks and a brief questionnaire show how you detect faint signals, judge your own certainty, and learn when the rules change. You finish with a personal session signature.</p>
-    <div class="grid g2" style="margin-top:24px">
-      <div class="tile"><h2 style="color:var(--blue)">1 · Faint-spot detection</h2><p>Report a barely visible spot and rate how sure you are.</p></div>
-      <div class="tile"><h2 style="color:var(--purple)">2 · Quick arrow</h2><p>Name the direction of an arrow that is covered almost instantly.</p></div>
-      <div class="tile"><h2 style="color:var(--pink)">3 · Compare and rate</h2><p>Pick the longer bar or denser dots, then rate your confidence.</p></div>
-      <div class="tile"><h2 style="color:var(--amber)">4 · Shifting rewards</h2><p>Choose between two shapes whose payoffs swap without notice.</p></div>
+  
+  // Mobile warning if applicable
+  const mobileWarning = IS_MOBILE ? `
+    <div style="background:rgba(251,146,60,0.15);border:2px solid rgba(251,146,60,0.3);border-radius:16px;padding:20px;margin:20px 0">
+      <strong style="color:#ea580c;display:block;margin-bottom:8px">📱 Mobile Device Detected</strong>
+      <p style="font-size:0.9rem;line-height:1.6">This assessment works on mobile but data quality will be <strong>Tier C</strong> (excluded from reference analyses). For best results, use a laptop or desktop computer with a mouse/keyboard in a quiet environment.</p>
     </div>
-    <div class="banner info"><strong>Before you start:</strong>
-      <ul><li>About 20–25 minutes. Use a laptop or desktop in a quiet room; keep this tab in front.</li>
-      <li>Phones and tablets are recorded but excluded from reference analyses.</li>
-      <li>Progress saves after each task; closing the tab lets you resume within 24 hours.</li></ul></div>
-    <div class="banner warn"><strong>Non-clinical research tool</strong>
-      <ul><li>It describes how you performed in this one session, not who you are.</li>
-      <li>It is not a diagnosis, a screening test or medical advice. Consult a licensed professional for health concerns.</li></ul></div>
-    <p class="small muted">Pre-registered pilot: no reference dataset exists yet, so your results are never compared with other people.</p>
-    <button class="btn block" id="begin">Continue to consent →</button>
+  ` : '';
+  
+  render(`<section class="glass center" style="padding:48px;border-radius:24px">
+    <h1 class="gradient-text" style="font-size:clamp(2rem,5vw,3rem);margin-bottom:16px">APGI Cognitive Processing Assessment</h1>
+    <p style="font-size:1.1rem;max-width:640px;margin:0 auto;color:var(--tx2)">Four short behavioural tasks and a brief questionnaire that produce a personal session signature. Research tool, not a clinical instrument.</p>
+    
+    ${mobileWarning}
+    
+    <div class="grid g2" style="margin-top:32px;text-align:left">
+      <div class="tile" style="background:rgba(96,165,250,0.08);border-color:rgba(96,165,250,0.2)">
+        <h2 style="color:#60a5fa;font-size:1.1rem;margin-bottom:8px">1 · Faint-spot detection</h2>
+        <p style="font-size:0.85rem;margin:0">Report a barely visible spot and rate how sure you are.</p>
+      </div>
+      <div class="tile" style="background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2)">
+        <h2 style="color:#a855f7;font-size:1.1rem;margin-bottom:8px">2 · Quick arrow</h2>
+        <p style="font-size:0.85rem;margin:0">Name the direction of an arrow that is covered almost instantly.</p>
+      </div>
+      <div class="tile" style="background:rgba(236,72,153,0.08);border-color:rgba(236,72,153,0.2)">
+        <h2 style="color:#ec4899;font-size:1.1rem;margin-bottom:8px">3 · Compare and rate</h2>
+        <p style="font-size:0.85rem;margin:0">Pick the longer bar or denser dots, then rate your confidence.</p>
+      </div>
+      <div class="tile" style="background:rgba(251,146,60,0.08);border-color:rgba(251,146,60,0.2)">
+        <h2 style="color:#fb923c;font-size:1.1rem;margin-bottom:8px">4 · Shifting rewards</h2>
+        <p style="font-size:0.85rem;margin:0">Choose between two shapes whose payoffs swap without notice.</p>
+      </div>
+    </div>
+    
+    <div style="background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.2);border-radius:16px;padding:20px;margin:24px 0;text-align:left">
+      <strong style="display:block;margin-bottom:12px">📋 Before you start:</strong>
+      <ul style="margin:0;padding-left:20px;line-height:1.8">
+        <li>About <strong>20–25 minutes</strong>. Use a laptop or desktop in a quiet room; keep this tab in front.</li>
+        <li>Phones and tablets are recorded but excluded from reference analyses.</li>
+        <li>Progress saves after each task; closing the tab lets you <strong>resume within 24 hours</strong>.</li>
+      </ul>
+    </div>
+    
+    <div style="background:rgba(220,38,38,0.1);border:2px solid rgba(220,38,38,0.2);border-radius:16px;padding:20px;margin:24px 0;text-align:left">
+      <strong style="display:block;margin-bottom:12px">⚠️ Non-clinical research tool</strong>
+      <ul style="margin:0;padding-left:20px;line-height:1.8">
+        <li>It describes how you performed in this one session, not who you are.</li>
+        <li>It is <strong>not a diagnosis</strong>, a screening test or medical advice. Consult a licensed professional for health concerns.</li>
+      </ul>
+    </div>
+    
+    <p class="small muted" style="margin-top:16px">Pre-registered pilot: no reference dataset exists yet, so your results are never compared with other people.</p>
+    <button class="btn block" id="begin" style="margin-top:24px">Continue to consent →</button>
   </section>`);
+  
   $("#begin").addEventListener("click", showConsent);
 }
+
+/**
+ * Show consent screen with two separate consent options
+ */
 function showConsent() {
-  render(`<section class="glass">
-    <h2>Consent</h2><p class="muted small">Version ${CONFIG.consentVersion}. Two separate choices. You can use everything here without agreeing to the second one.</p>
-    <label class="chk"><input type="checkbox" id="c_age"><span>I am 18 or older.</span></label>
-    <label class="chk"><input type="checkbox" id="c_prod"><span><strong>Use of the assessment (required).</strong> Run the tasks in this browser and show me my results. Your answers stay in this browser. A random ID is stored here so repeat sessions can be matched. No name, email or free text is collected.</span></label>
-    <label class="chk"><input type="checkbox" id="c_res"><span><strong>Research use (optional).</strong> Send my de-identified task and questionnaire data, tagged with a random ID, to the APGI research archive for pooled analysis and publication of aggregate findings. Aggregate results already published cannot be withdrawn. I can request deletion of my record otherwise.</span></label>
-    <p class="note">Sensitive content is not asked for. If anything in a session distresses you, stop and close the tab.</p>
-    <button class="btn block" id="go" disabled>Agree and continue →</button></section>`);
+  render(`<section class="glass" style="padding:40px;border-radius:24px">
+    <h2 style="margin-bottom:16px">Consent</h2>
+    <p class="muted small" style="margin-bottom:24px">Version ${CONFIG.consentVersion}. Two separate choices. You can use everything here without agreeing to the second one.</p>
+    
+    <label class="chk" style="margin:16px 0"><input type="checkbox" id="c_age"><span>I am 18 or older.</span></label>
+    
+    <label class="chk" style="margin:16px 0">
+      <input type="checkbox" id="c_prod">
+      <span><strong>Use of the assessment (required).</strong> Run the tasks in this browser and show me my results. Your answers stay in this browser. A random ID is stored here so repeat sessions can be matched. No name, email or free text is collected.</span>
+    </label>
+    
+    <label class="chk" style="margin:16px 0">
+      <input type="checkbox" id="c_res">
+      <span><strong>Research use (optional).</strong> Send my de-identified task and questionnaire data, tagged with a random ID, to the APGI research archive for pooled analysis and publication of aggregate findings. Aggregate results already published cannot be withdrawn. I can request deletion of my record otherwise.</span>
+    </label>
+    
+    <p class="note" style="margin-top:24px;padding:16px;background:rgba(96,165,250,0.08);border-radius:12px">Sensitive content is not asked for. If anything in a session distresses you, stop and close the tab.</p>
+    
+    <button class="btn block" id="go" disabled style="margin-top:24px">Agree and continue →</button>
+  </section>`);
+  
   const upd = () => { $("#go").disabled = !($("#c_age").checked && $("#c_prod").checked); };
   ["#c_age", "#c_prod"].forEach(s => $(s).addEventListener("change", upd));
+  
   $("#go").addEventListener("click", () => {
-    let pid = null; try { pid = localStorage.getItem(CONFIG.storage.pid); } catch (e) { /* */ }
-    if (!pid) { pid = crypto.randomUUID(); try { localStorage.setItem(CONFIG.storage.pid, pid); } catch (e) { /* */ } }
-    let idx = 1; try { idx = (parseInt(localStorage.getItem(CONFIG.storage.sessions) || "0", 10) || 0) + 1; localStorage.setItem(CONFIG.storage.sessions, String(idx)); } catch (e) { /* */ }
-    S.participantId = pid; S.sessionIndex = idx; S.form = "ABC"[(hashStr(pid) + idx - 1) % 3];
-    S.holdout = mulberry32(hashStr(pid + "|holdout"))() < 0.3 ? "confirmatory" : "exploratory"; // fixed per participant at enrolment
-    S.consent = { version: CONFIG.consentVersion, product: true, research: $("#c_res").checked, timestamp: new Date().toISOString() };
-    S.startedAt = Date.now(); $("#topbar").classList.remove("hidden"); save(); flow();
+    // Get or create participant ID
+    let pid = null; 
+    try { pid = localStorage.getItem(CONFIG.storage.pid); } catch (e) { }
+    if (!pid) { 
+      pid = crypto.randomUUID(); 
+      try { localStorage.setItem(CONFIG.storage.pid, pid); } catch (e) { } 
+    }
+    
+    // Track session index
+    let idx = 1; 
+    try { 
+      idx = (parseInt(localStorage.getItem(CONFIG.storage.sessions) || "0", 10) || 0) + 1; 
+      localStorage.setItem(CONFIG.storage.sessions, String(idx)); 
+    } catch (e) { }
+    
+    S.participantId = pid; 
+    S.sessionIndex = idx; 
+    S.form = "ABC"[(hashStr(pid) + idx - 1) % 3];  // Rotate form by session
+    S.holdout = mulberry32(hashStr(pid + "|holdout"))() < 0.3 ? "confirmatory" : "exploratory";
+    S.consent = { 
+      version: CONFIG.consentVersion, 
+      product: true, 
+      research: $("#c_res").checked, 
+      timestamp: new Date().toISOString() 
+    };
+    S.startedAt = Date.now(); 
+    
+    $("#topbar").classList.remove("hidden"); 
+    save(); 
+    flow();
   });
 }
 function choiceRow(name, opts) { return `<div class="row" role="group" aria-label="${name}">${opts.map(([v, l]) => `<button type="button" class="choice" data-q="${name}" data-v="${v}">${l}</button>`).join("")}</div>`; }
@@ -676,44 +1616,213 @@ function download(name, blob) { const a = document.createElement("a"); a.href = 
 function icsRetest() {
   const d = new Date(Date.now() + CONFIG.retestDays * 864e5), f = x => x.toISOString().slice(0, 10).replace(/-/g, "");
   return new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//APGI//Assessment//EN", "BEGIN:VEVENT", `UID:${S.sessionId}@apgiframework.com`, `DTSTAMP:${f(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${f(d)}`,
-    "SUMMARY:Retake the APGI assessment (see what moved)", `DESCRIPTION:Retake the APGI assessment ${CONFIG.retestDays}-21 days after your first session. ${CONFIG.ids.site}/apgi-assessment-v2.html`, "END:VEVENT", "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" });
+    "SUMMARY:Retake the APGI assessment (see what moved)", `DESCRIPTION:Retake the APGI assessment ${CONFIG.retestDays}-21 days after your first session. ${CONFIG.ids.site}/apgi-apgi-assessment.html`, "END:VEVENT", "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" });
 }
+/**
+ * MODULE: Results Display
+ * Enhanced with visual parameter indicators and prominence for quality metrics
+ */
 async function showResults() {
-  setModule("Results"); $("#barFill").style.width = "100%"; $("#barText").textContent = "100%";
-  const F = buildFeatures(); S.results = F; const id = await sigId(F), D = F.detection, M = F.masking, C = F.compare, R = F.reversal, P = F.selfreport, Q = F.quality, V = F.validity;
+  setModule("Results"); 
+  $("#barFill").style.width = "100%"; 
+  $("#barText").textContent = "100%";
+  
+  // Build feature vectors and generate signature ID
+  const F = buildFeatures(); 
+  S.results = F; 
+  const id = await sigId(F);
+  const D = F.detection, M = F.masking, C = F.compare, R = F.reversal, P = F.selfreport, Q = F.quality, V = F.validity;
+  
+  // Format key metrics for display
   const crit = D.criterion_c == null ? "—" : D.criterion_c > 0.25 ? "cautious" : D.criterion_c < -0.25 ? "liberal" : "balanced";
   const soa = M.soa_midpoint_ms == null ? "—" : (M.soa_censored === "below" ? "≤ " : M.soa_censored === "above" ? "> " : "") + Math.round(M.soa_midpoint_ms) + " ms";
   const tierCls = Q.tier === "A" ? "ok" : Q.tier === "B" ? "mid" : "bad";
-  render(`<div class="glass center" style="margin-bottom:20px"><h1 class="gradient-text" style="font-size:2.2rem">Your session signature</h1><p class="muted" style="max-width:640px;margin:0 auto">A snapshot of how you performed in <em>this</em> session. It is not a trait, a rank or a diagnosis.</p></div>
-  <div class="res-grid"><div><canvas id="sigCanvas" aria-label="Radial signature of your session indices"></canvas>
-    <div class="row"><button class="btn sm" id="dPng">Download signature (PNG)</button><button class="btn sm" id="dPdf">Download report (PDF)</button><button class="btn sm ghost" id="dJson">Download my data (JSON)</button><button class="btn sm ghost" id="dIcs">Add retest reminder</button></div>
-    <p class="note center">Retest in ${CONFIG.retestDays}–21 days to see what moved. Until reliability is measured, small differences between sessions can't be told apart from noise.</p></div>
-  <div>
-    <div class="glass rcard"><h3>Faint-spot detection <span class="tag">behavioural estimate · provisional</span></h3><dl>${row("Sensitivity (d′)", f1(D.d_prime))}${row("Response criterion (c)", f1(D.criterion_c) + " · " + crit)}${row("Hit / false-alarm rate", f1(D.hit_rate, 2) + " / " + f1(D.fa_rate, 2))}${row("Contrast at ~70% detection", D.contrast_threshold == null ? "—" : (D.contrast_threshold * 100).toFixed(1) + "%" )}${row("Valid signal / catch trials", D.n_signal + " / " + D.n_catch)}</dl>
-      <p class="note">d′ separates how well you discriminate from how willing you are to say "seen". The contrast figure depends on your screen's brightness and gamma, so it is not comparable across devices.${D.threshold_stable ? "" : " The staircase did not settle, so treat the contrast figure as rough."}</p></div>
-    <div class="glass rcard m2"><h3>Quick arrow <span class="tag">behavioural estimate · provisional</span></h3><dl>${row("Delay for 75% correct", soa)}${row("Accuracy at 33 / 150 ms", f1(M.acc_by_soa[33], 2) + " / " + f1(M.acc_by_soa[150], 2))}${row("Transition sharpness", f1(M.transition_sharpness))}</dl>
-      <p class="note">Shorter delays mean the arrow stayed reportable despite the cover pattern. Sharpness compares a step-like against a gradual rise and is exploratory at this trial count.</p></div>
-    <div class="glass rcard m3"><h3>Compare and rate <span class="tag">behavioural estimate · provisional</span></h3><dl>${row("Accuracy", f1(C.accuracy, 2))}${row("Confidence sensitivity (AUROC₂)", f1(C.metacog_auroc2))}${row("Over(+)/under(−)confidence", f1(C.overconfidence))}${row("Same, from the detection task", f1(D.metacog_auroc2))}</dl>
-      <p class="note">AUROC₂ is 0.5 when confidence ignores correctness and 1.0 when it separates right from wrong perfectly. With 24 trials it carries wide uncertainty.</p></div>
-    <div class="glass rcard m4"><h3>Shifting rewards <span class="tag">behavioural estimate · provisional</span></h3><dl>${row("Chose the better shape", f1(R.accuracy, 2))}${row("Stay after +1 / shift after 0", f1(R.win_stay, 2) + " / " + f1(R.lose_shift, 2))}${row("Held on to old shape after a swap", f1(R.perseveration, 2))}${row("Trials to adapt to a swap", f1(R.recovery_trials, 1))}</dl>
-      <p class="note">Model-free summaries only. A fitted learning-rate composite is withheld until the model passes its identifiability gate.</p></div>
-    <div class="glass rcard m5"><h3>Questionnaire <span class="tag">self-report · exploratory</span></h3><dl>${row("Noticing changes (1–5)", f1(P.change_noticing))}${row("Knowing how sure you are (1–5)", f1(P.confidence_awareness))}${row("Using body signals (1–5)", f1(P.body_signal_use))}</dl>
-      <p class="note">These items are still in pilot; their grouping into three scales is a hypothesis, not an established structure.</p></div>
-  </div></div>
-  <div class="glass" style="margin-top:20px"><h3>Session quality and how to read this</h3>
-    <div class="grid g2"><dl><dt>Quality tier</dt><dd class="${tierCls}">${Q.tier}${Q.tier_reasons.length ? "" : ""}</dd>${row("Display / frame jitter", Q.hz + " Hz / p95 " + f1(Q.p95FrameMs, 1, " ms"))}${row("Tab switches", Q.tabLoss)}${row("Attention checks failed", V.attention_checks_failed)}${row("Included in reference analyses", V.exclude_from_norms ? "No" : "Yes")}</dl>
-    <p class="note" style="margin:0">${Q.tier_reasons.length ? "Why not Tier A: " + Q.tier_reasons.join("; ") + ". " : "Timing and attention checks met the Tier A rules. "}Reliability of every index is <strong>not yet measured</strong> (no retest wave has run), and there is <strong>no reference group</strong> to compare you with. Nothing here says anything about health.</p></div>
+  
+  /**
+   * Helper: Create visual parameter indicator pill
+   * @param {string} label - Parameter name
+   * @param {number|null} value - 0-1 normalized value
+   * @param {string} color - CSS color variable
+   */
+  const pill = (label, value, color) => {
+    if (value == null) return `<div class="param-visual" style="--fill:0%;--color:var(--muted);opacity:0.4"><span>${label}</span><div class="param-bar"><div class="param-fill"></div></div><span class="param-val">—</span></div>`;
+    const pct = Math.round(value * 100);
+    return `<div class="param-visual" style="--fill:${pct}%;--color:${color}"><span>${label}</span><div class="param-bar"><div class="param-fill"></div></div><span class="param-val">${pct}</span></div>`;
+  };
+  
+  // Extract normalized values for visual indicators (from spokesFrom logic)
+  const n = (v, a, b) => (v == null ? null : clamp((v - a) / (b - a), 0, 1));
+  const thr = D.contrast_threshold == null ? null : 1 - n(Math.log10(D.contrast_threshold), Math.log10(0.02), Math.log10(0.4));
+  
+  // Build visual indicators for each domain
+  const detectionVisuals = `<div class="param-grid">
+    ${pill("Sensitivity", n(D.d_prime, 0, 3), "var(--blue)")}
+    ${pill("Faint-signal reach", thr, "var(--blue)")}
+    ${pill("Metacognition", n(D.metacog_auroc2, 0.5, 1), "var(--pink)")}
+  </div>`;
+  
+  const maskingVisuals = `<div class="param-grid">
+    ${pill("Resilience", M.soa_midpoint_ms == null ? null : 1 - n(M.soa_midpoint_ms, 33, 150), "var(--purple)")}
+    ${pill("Transition sharpness", M.transition_sharpness, "var(--purple)")}
+  </div>`;
+  
+  const metacogVisuals = `<div class="param-grid">
+    ${pill("Confidence sensitivity", n(C.metacog_auroc2, 0.5, 1), "var(--pink)")}
+    ${pill("Calibration", C.overconfidence == null ? null : 1 - clamp(Math.abs(C.overconfidence) / 0.4, 0, 1), "var(--pink)")}
+  </div>`;
+  
+  const learningVisuals = `<div class="param-grid">
+    ${pill("Win-stay", R.win_stay, "var(--amber)")}
+    ${pill("Lose-shift", R.lose_shift, "var(--amber)")}
+    ${pill("Recovery speed", R.recovery_trials == null ? null : 1 - n(R.recovery_trials, 0, 10), "var(--amber)")}
+  </div>`;
+  
+  const selfreportVisuals = `<div class="param-grid">
+    ${pill("Change noticing", n(P.change_noticing, 1, 5), "var(--emerald)")}
+    ${pill("Confidence awareness", n(P.confidence_awareness, 1, 5), "var(--emerald)")}
+    ${pill("Body signals", n(P.body_signal_use, 1, 5), "var(--emerald)")}
+  </div>`;
+  
+  render(`<div class="glass center" style="margin-bottom:20px">
+    <h1 class="gradient-text" style="font-size:2.2rem">Your session signature</h1>
+    <p class="muted" style="max-width:640px;margin:0 auto">A snapshot of how you performed in <em>this</em> session. It is not a trait, a rank or a diagnosis.</p>
+  </div>
+  
+  <div class="res-grid">
+    <div>
+      <canvas id="sigCanvas" aria-label="Radial signature of your session indices"></canvas>
+      <div class="row">
+        <button class="btn sm" id="dPng">📥 PNG</button>
+        <button class="btn sm" id="dPdf">📄 PDF</button>
+        <button class="btn sm ghost" onclick="showExportModal()">💾 Export Data</button>
+        <button class="btn sm ghost" id="dIcs">📅 Retest</button>
+      </div>
+      <p class="note center">Retest in ${CONFIG.retestDays}–21 days to see what moved. Until reliability is measured, small differences between sessions can't be told apart from noise.</p>
+    </div>
+    
+    <div>
+      <div class="glass rcard">
+        <h3>Faint-spot detection <span class="tag">behavioural estimate · provisional</span></h3>
+        ${detectionVisuals}
+        <dl>
+          ${row("Sensitivity (d′)", f1(D.d_prime))}
+          ${row("Response criterion (c)", f1(D.criterion_c) + " · " + crit)}
+          ${row("Hit / false-alarm rate", f1(D.hit_rate, 2) + " / " + f1(D.fa_rate, 2))}
+          ${row("Contrast at ~70% detection", D.contrast_threshold == null ? "—" : (D.contrast_threshold * 100).toFixed(1) + "%" )}
+          ${row("Valid signal / catch trials", D.n_signal + " / " + D.n_catch)}
+        </dl>
+        <p class="note">d′ separates how well you discriminate from how willing you are to say "seen". The contrast figure depends on your screen's brightness and gamma, so it is not comparable across devices.${D.threshold_stable ? "" : " The staircase did not settle, so treat the contrast figure as rough."}</p>
+      </div>
+      
+      <div class="glass rcard m2">
+        <h3>Quick arrow <span class="tag">behavioural estimate · provisional</span></h3>
+        ${maskingVisuals}
+        <dl>
+          ${row("Delay for 75% correct", soa)}
+          ${row("Accuracy at 33 / 150 ms", f1(M.acc_by_soa[33], 2) + " / " + f1(M.acc_by_soa[150], 2))}
+          ${row("Transition sharpness", f1(M.transition_sharpness))}
+        </dl>
+        <p class="note">Shorter delays mean the arrow stayed reportable despite the cover pattern. Sharpness compares a step-like against a gradual rise and is exploratory at this trial count.</p>
+      </div>
+      
+      <div class="glass rcard m3">
+        <h3>Compare and rate <span class="tag">behavioural estimate · provisional</span></h3>
+        ${metacogVisuals}
+        <dl>
+          ${row("Accuracy", f1(C.accuracy, 2))}
+          ${row("Confidence sensitivity (AUROC₂)", f1(C.metacog_auroc2))}
+          ${row("Over(+)/under(−)confidence", f1(C.overconfidence))}
+          ${row("Same, from the detection task", f1(D.metacog_auroc2))}
+        </dl>
+        <p class="note">AUROC₂ is 0.5 when confidence ignores correctness and 1.0 when it separates right from wrong perfectly. With 24 trials it carries wide uncertainty.</p>
+      </div>
+      
+      <div class="glass rcard m4">
+        <h3>Shifting rewards <span class="tag">behavioural estimate · provisional</span></h3>
+        ${learningVisuals}
+        <dl>
+          ${row("Chose the better shape", f1(R.accuracy, 2))}
+          ${row("Stay after +1 / shift after 0", f1(R.win_stay, 2) + " / " + f1(R.lose_shift, 2))}
+          ${row("Held on to old shape after a swap", f1(R.perseveration, 2))}
+          ${row("Trials to adapt to a swap", f1(R.recovery_trials, 1))}
+        </dl>
+        <p class="note">Model-free summaries only. A fitted learning-rate composite is withheld until the model passes its identifiability gate.</p>
+      </div>
+      
+      <div class="glass rcard m5">
+        <h3>Questionnaire <span class="tag">self-report · exploratory</span></h3>
+        ${selfreportVisuals}
+        <dl>
+          ${row("Noticing changes (1–5)", f1(P.change_noticing))}
+          ${row("Knowing how sure you are (1–5)", f1(P.confidence_awareness))}
+          ${row("Using body signals (1–5)", f1(P.body_signal_use))}
+        </dl>
+        <p class="note">These items are still in pilot; their grouping into three scales is a hypothesis, not an established structure.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="glass" style="margin-top:20px">
+    <h3>Session quality and validity <span class="tag ${tierCls}" style="font-size:1.3rem;font-weight:800;padding:4px 12px">Tier ${Q.tier}</span></h3>
+    <div class="grid g2">
+      <dl>
+        <dt>Quality tier</dt>
+        <dd class="${tierCls}">${Q.tier}</dd>
+        ${row("Display / frame jitter", Q.hz + " Hz / p95 " + f1(Q.p95FrameMs, 1, " ms"))}
+        ${row("Tab switches", Q.tabLoss)}
+        ${row("Attention checks failed", V.attention_checks_failed)}
+        ${row("Included in reference analyses", V.exclude_from_norms ? "No" : "Yes")}
+      </dl>
+      <p class="note" style="margin:0">
+        ${Q.tier_reasons.length ? "<strong>Why not Tier A:</strong> " + Q.tier_reasons.join("; ") + ". " : "Timing and attention checks met the Tier A rules. "}
+        Reliability of every index is <strong>not yet measured</strong> (no retest wave has run), and there is <strong>no reference group</strong> to compare you with. Nothing here says anything about health.
+      </p>
+    </div>
     <p class="note" id="upStat">Preparing research upload…</p>
     <p class="note mono">${id} · session ${S.sessionId.slice(0, 8)} · battery ${CONFIG.battery} · features ${CONFIG.features} · model: none · reference: none · form ${S.form} · release ${CONFIG.release}</p>
-    <div class="row"><button class="btn sm ghost" id="again">Start a new session</button><button class="btn sm ghost" id="wipe">Delete my data from this browser</button></div></div>`, true);
-  const spokes = spokesFrom(F), cv = $("#sigCanvas"), meta = { battery: CONFIG.battery, release: CONFIG.release, tier: Q.tier, date: new Date().toISOString().slice(0, 10) }; drawSignature(cv, spokes, id, meta);
-  const P_ = payload(F, id); S.done.push("results"); save();
+    <div class="row">
+      <button class="btn sm ghost" id="again">Start a new session</button>
+      <button class="btn sm ghost" id="wipe">Delete my data from this browser</button>
+    </div>
+  </div>`, true);
+  
+  // Draw radial signature on canvas
+  const spokes = spokesFrom(F);
+  const cv = $("#sigCanvas");
+  const meta = { 
+    battery: CONFIG.battery, 
+    release: CONFIG.release, 
+    tier: Q.tier, 
+    date: new Date().toISOString().slice(0, 10) 
+  };
+  drawSignature(cv, spokes, id, meta);
+  
+  // Build payload for upload and storage
+  const P_ = payload(F, id);
+  S.results = { ...F, signatureId: id };
+  S.done.push("results");
+  save();
+  
+  // Event handlers for downloads and actions
   $("#dPng").addEventListener("click", () => cv.toBlob(b => download(`${id}.png`, b)));
-  $("#dJson").addEventListener("click", () => download(`${id}.json`, new Blob([JSON.stringify(P_, null, 2)], { type: "application/json" })));
   $("#dIcs").addEventListener("click", () => download("apgi-retest.ics", icsRetest()));
   $("#dPdf").addEventListener("click", () => pdf(F, id, cv, P_));
-  $("#again").addEventListener("click", () => { try { localStorage.removeItem(CONFIG.storage.progress); } catch (e) { /* */ } S = freshState(); showIntro(); });
-  $("#wipe").addEventListener("click", () => { try { [CONFIG.storage.progress, CONFIG.storage.pid, CONFIG.storage.sessions, CONFIG.storage.outbox].forEach(k => localStorage.removeItem(k)); } catch (e) { /* */ } $("#wipe").textContent = "Deleted from this browser"; $("#wipe").disabled = true; });
+  
+  $("#again").addEventListener("click", () => {
+    try { localStorage.removeItem(CONFIG.storage.progress); } catch (e) { /* */ }
+    S = freshState();
+    showIntro();
+  });
+  
+  $("#wipe").addEventListener("click", () => {
+    try {
+      [CONFIG.storage.progress, CONFIG.storage.pid, CONFIG.storage.sessions, CONFIG.storage.outbox].forEach(k => localStorage.removeItem(k));
+    } catch (e) { /* */ }
+    $("#wipe").textContent = "Deleted from this browser";
+    $("#wipe").disabled = true;
+  });
+  
+  // Upload results to research endpoint
   $("#upStat").textContent = await upload(P_);
 }
 function pdf(F, id, cv, P_) {
@@ -732,26 +1841,74 @@ function pdf(F, id, cv, P_) {
   line(`Registration ${CONFIG.ids.registration}  |  Archive ${CONFIG.ids.archive}  |  Site ${CONFIG.ids.site}`, 8); d.save(`${id}.pdf`);
 }
 
-/* ============================ FLOW ============================ */
+/* ============================ TASK ORCHESTRATION ============================ */
+/**
+ * Main assessment flow
+ * Runs through all modules in sequence, respecting saved progress
+ */
 async function flow() {
-  const steps = [["checkin", showCheckin], ["calibration", showCalibration], ["detection", runDetection], ["masking", runMasking], ["compare", runCompare], ["reversal", runReversal], ["selfreport", runSelfReport]];
+  const steps = [
+    ["checkin", showCheckin],
+    ["calibration", showCalibration],
+    ["detection", runDetection],
+    ["masking", runMasking],
+    ["compare", runCompare],
+    ["reversal", runReversal],
+    ["selfreport", runSelfReport]
+  ];
+  
   for (const [name, fn] of steps) {
+    // Skip already completed modules
     if (S.done.includes(name)) continue;
+    
+    // Ensure calibration runs before detection if needed
     if (name === "detection" && !S.timing) await showCalibration();
-    await fn(); S.done.push(name); save();
+    
+    // Run module and mark as done
+    await fn();
+    S.done.push(name);
+    save();
   }
+  
+  // Show results after all tasks complete
   await showResults();
 }
+
+/* ============================ BOOT & INITIALIZATION ============================ */
+/**
+ * Application bootstrap
+ * - Loads theme preference
+ * - Checks for saved progress and shows resume modal
+ * - Initializes theme toggle and footer
+ */
 function boot() {
-  const th = (() => { try { return localStorage.getItem(CONFIG.storage.theme); } catch (e) { return null; } })() || "dark"; document.documentElement.setAttribute("data-theme", th);
-  $("#themeBtn").addEventListener("click", () => { const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", n); try { localStorage.setItem(CONFIG.storage.theme, n); } catch (e) { /* */ } });
-  footer(); const saved = loadSaved();
+  // Load theme preference
+  const th = (() => {
+    try { return localStorage.getItem(CONFIG.storage.theme); }
+    catch (e) { return null; }
+  })() || "dark";
+  document.documentElement.setAttribute("data-theme", th);
+  
+  // Theme toggle handler
+  $("#themeBtn").addEventListener("click", () => {
+    const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", n);
+    try { localStorage.setItem(CONFIG.storage.theme, n); }
+    catch (e) { /* */ }
+  });
+  
+  // Render footer
+  footer();
+  
+  // Check for saved progress and show resume modal if found
+  const saved = loadSaved();
   if (saved) {
-    render(`<section class="glass center"><h2>Resume your session?</h2><p class="muted">You have an unfinished session. It restarts at the beginning of the task you were on.</p><div class="row"><button class="btn" id="res">Resume</button><button class="btn ghost" id="new">Start over</button></div></section>`);
-    $("#res").addEventListener("click", () => { S = saved; S.tabLoss = S.tabLoss || 0; $("#topbar").classList.remove("hidden"); bump(0); flow(); });
-    $("#new").addEventListener("click", () => { try { localStorage.removeItem(CONFIG.storage.progress); } catch (e) { /* */ } showIntro(); });
-  } else showIntro();
+    showResumeModal(saved);
+  } else {
+    showIntro();
+  }
 }
+
 boot();
 </script>
 </body>

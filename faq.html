@@ -1,20 +1,69 @@
 <!doctype html>
-<html lang="en">
+<html data-mode="light" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ — APGI Framework</title>
-<meta name="description" content="Frequently asked questions about APGI, its research status, the assessment, the book and the API.">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Frequently asked questions about APGI, its research status, repositories, the assessment, and the API." name="description"/>
 <link rel="canonical" href="https://www.apgiframework.com/faq.html">
 <meta property="og:title" content="FAQ — APGI Framework">
 <meta property="og:description" content="Frequently asked questions about APGI, its research status, the assessment, the book and the API.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.apgiframework.com/faq.html">
 <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png">
-<link rel="icon" href="/favicon.ico">
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/information-pages.css">
 <link rel="stylesheet" href="/assets/css/site-enhancements.css">
-<script src="/assets/js/site-enhancements.js" defer></script>
+<style>
+/* APGI Utilitarian — canonical values */
+:root {
+  color-scheme: light;
+  --color-industrial-gray:#e5e7eb; --color-steel-panel:#d1d5db;
+  --color-charcoal-dark:#1f2937; --color-pure-black:#000000;
+  --color-hazard-amber:#f59e0b; --color-text:#1f2937;
+  --color-widget-util:#ffffff; --color-border-control:#4b5563;
+  --color-surface-inset:#d1d5db; --color-surface-control:#e5e7eb;
+  --color-text-muted:#4b5563; --color-dock-util:#1f2937;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --font-size-body:.75rem; --line-height-body:1.1rem;
+  --font-size-section-label:.75rem; --line-height-section-label:1rem;
+  --font-size-detail:11px; --font-size-micro:10px;
+  --space-4:1rem; --space-6:1.5rem; --space-8:2rem;
+  --radius-card:2px; --radius-control:2px;
+  --shadow-widget:3px 3px 0px #1f2937;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { font-size:100%; scroll-behavior:smooth; }
+body { margin:0; min-height:100vh; color:var(--color-text); font:400 var(--font-size-body)/var(--line-height-body) var(--font-mono); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%231f2937' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%); }
+.container { width:min(1200px,calc(100% - 48px)); margin-inline:auto; }
+.hero { padding-block:var(--space-8); }
+.hero h1 { max-width:26ch; }
+hgroup p { font-size:1rem; line-height:1.6; max-width:65ch; }
+h1 { font-size:2rem; margin-top:0; text-transform:uppercase; font-weight:700; letter-spacing:.05em; }
+h2 { font-size:1.5rem; text-transform:uppercase; font-weight:700; letter-spacing:.05em; margin-top:1.6em; margin-bottom:.65em; }
+p { max-width:72ch; margin:0 0 var(--space-4); line-height:1.6; font-size:1rem; }
+a { color:var(--color-charcoal-dark); text-decoration:underline; text-underline-offset:.23em; }
+a:hover { text-decoration-thickness:2px; }
+small, .muted { color:var(--color-text-muted); font-size:var(--font-size-detail); }
+.eyebrow { font-size:var(--font-size-detail); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--color-text-muted); margin-bottom:.5rem; }
+.updated { font-size:var(--font-size-detail); color:var(--color-text-muted); margin-bottom:var(--space-6); }
+details { margin:var(--space-4) 0; padding:var(--space-4); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); background:var(--color-widget-util); }
+summary { cursor:pointer; min-height:32px; font-weight:700; text-transform:uppercase; line-height:1.5; letter-spacing:.05em; }
+summary:focus-visible { outline:2px solid var(--color-charcoal-dark); outline-offset:4px; }
+details[open]>summary { margin-bottom:var(--space-4); }
+details p:last-child { margin-bottom:0; }
+details p { font-size:var(--font-size-body); }
+.card { background:var(--color-surface-inset); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-4); margin-top:var(--space-6); }
+.card>:first-child { margin-top:0; }
+.card>:last-child { margin-bottom:0; }
+main>section { border-top:1.5px solid var(--color-border-control); padding-top:var(--space-6); margin-top:var(--space-6); }
+@media(max-width:768px) {
+  .container { width:calc(100% - 32px); }
+  h1 { font-size:1.5rem; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -23,7 +72,7 @@
 <img src="/assets/images/apgi-logo.png" alt="APGI Framework" width="155">
 </a>
 <nav aria-label="Primary">
-<a href="/faq.html">About</a>
+<a href="/about.html">About</a>
 <a href="/papers-index.html">Research</a>
 <a href="https://api.apgiframework.com/docs">API docs</a>
 <a href="/faq.html" aria-current="page">FAQ</a>
@@ -31,10 +80,13 @@
 </nav>
 </header>
 <main id="main" tabindex="-1">
+<div class="container">
 <p class="eyebrow">APGI Framework</p>
 <h1>Frequently asked questions</h1>
-<p class="updated">Last updated: <time datetime="2026-10-30">30 October 2026</time></p>
-<div class="se-faq">
+<p class="updated">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+
+<section>
+<h2>General</h2>
 <details><summary>What does APGI stand for?</summary>
 <p>Allostatic Precision-Gated Ignition. It is a proposed computational model of consciousness ignition, precision-gated attention and allostatic regulation.</p>
 </details>
@@ -56,7 +108,54 @@
 <details><summary>How do I report an error or ask a question?</summary>
 <p>Use the <a href="/contact.html">contact page</a> for research questions, corrections or collaboration enquiries. Accessibility problems can be reported through the route on the <a href="/accessibility.html">accessibility statement</a>.</p>
 </details>
+</section>
+
+<section>
+<h2>Repositories</h2>
+<details><summary>Which APGI repository should I start with?</summary>
+<p>For the research papers, start at the <a href="/papers-index.html">research index</a>. For the model's companion code, see APGI Framework. For a Python implementation, see APGI Implementation. The <a href="/about.html#project-repositories">repository guide</a> summarizes the other software and research tools.</p>
+</details>
+<details><summary>Do the validation repository's results show that APGI has been validated?</summary>
+<p>No. The APGI Validation Framework says its bundled datasets are synthetic and support method testing only. Those results do not confirm or falsify registered predictions using empirical human data.</p>
+</details>
+<details><summary>Are the APGI apps clinical tools?</summary>
+<p>No. The APGI Appendix is a reference and learning tool, not a clinical decision aid. APGI Explorer results are described as exploratory and unvalidated; they are not a diagnosis or a measure of established cognitive or psychological traits.</p>
+</details>
+<details><summary>Are all features in the software repositories available and verified?</summary>
+<p>Not necessarily. Some repositories distinguish implemented or verified features from planned ones. Check the relevant README and release notes for current status before relying on a feature.</p>
+</details>
+</section>
+
+<section>
+<h2>APGI-Lean and Formal Verification</h2>
+<details><summary>What is APGI-Lean?</summary>
+<p>APGI-Lean is a verification repository for the APGI mathematical specification. It contains machine-checked Lean proofs, numerical tests, and records connecting requirements to theorems and tests.</p>
+</details>
+<details><summary>What does a Lean proof establish?</summary>
+<p>A proof establishes that a conclusion follows from definitions and assumptions encoded in the specification. Some APGI results are conditional on additional assumptions, which are documented alongside the results. A proof does not establish that those definitions or assumptions accurately describe the brain.</p>
+</details>
+<details><summary>Do the tests validate APGI empirically?</summary>
+<p>No. Numerical tests—including tests using synthetic data—check properties of implementations and verification methods. They are not evidence that APGI describes brain processes or that its registered empirical hypotheses are confirmed.</p>
+</details>
+</section>
+
 </div>
+</main>
+
+<footer class="site-footer">
+<div class="container row">
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:1rem">
+<a href="/about.html">About</a>
+<a href="/faq.html" aria-current="page">FAQ</a>
+<a href="/privacy-policy.html">Privacy Policy</a>
+<a href="/terms-of-service.html">Terms</a>
+<a href="/cookie-policy.html">Cookie Policy</a>
+<a href="/accessibility.html">Accessibility</a>
+</nav>
+<p>© 2026 APGI Framework</p>
+</div>
+</footer>
+
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -88,51 +187,46 @@
   },
   {
    "@type": "Question",
-   "name": "Where can I read the research?",
+   "name": "Which APGI repository should I start with?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Start with the research papers, then see the empirical protocol reference."
+    "text": "For the research papers, start at the research index. For the model's companion code, see APGI Framework. For a Python implementation, see APGI Implementation. The repository guide summarizes the other software and research tools."
    }
   },
   {
    "@type": "Question",
-   "name": "Where is the API documentation?",
+   "name": "Do the validation repository's results show that APGI has been validated?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The canonical documentation is at api.apgiframework.com/docs. The protocol reference on this site describes experiments, not API behaviour."
+    "text": "No. The APGI Validation Framework says its bundled datasets are synthetic and support method testing only. Those results do not confirm or falsify registered predictions using empirical human data."
    }
   },
   {
    "@type": "Question",
-   "name": "How do I get the book?",
+   "name": "What is APGI-Lean?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The book page lists the direct EPUB download and audiobook via Gumroad. Retail-store listings are marked coming soon. See the About page for the author."
+    "text": "APGI-Lean is a verification repository for the APGI mathematical specification. It contains machine-checked Lean proofs, numerical tests, and records connecting requirements to theorems and tests."
    }
   },
   {
    "@type": "Question",
-   "name": "How do I report an error or ask a question?",
+   "name": "What does a Lean proof establish?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Use the contact page for research questions, corrections or collaboration enquiries. Accessibility problems can be reported through the route on the accessibility statement."
+    "text": "A proof establishes that a conclusion follows from definitions and assumptions encoded in the specification. Some APGI results are conditional on additional assumptions, which are documented alongside the results. A proof does not establish that those definitions or assumptions accurately describe the brain."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do the tests validate APGI empirically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Numerical tests—including tests using synthetic data—check properties of implementations and verification methods. They are not evidence that APGI describes brain processes or that its registered empirical hypotheses are confirmed."
    }
   }
  ]
 }
 </script>
-</main>
-</main>
-<footer>
-<nav aria-label="Footer">
-<a href="/about.html">About</a>
-<a href="/faq.html" aria-current="page">FAQ</a>
-<a href="/privacy-policy.html">Privacy Policy</a>
-<a href="/terms-of-service.html">Terms</a>
-<a href="/cookie-policy.html">Cookie Policy</a>
-<a href="/accessibility.html">Accessibility</a>
-</nav>
-<p>© 2026 APGI Framework</p>
-</footer>
 </body>
 </html>

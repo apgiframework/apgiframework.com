@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APGI Framework — When Does Consciousness Turn On?</title>
+  <meta name="description" content="APGI — When Consciousness Turns On. A computational framework unifying predictive processing, global workspace theory, and allostatic regulation." />
+  <link rel="canonical" href="https://www.apgiframework.com/landing-5.html" />
+  <meta property="og:title" content="APGI — When Consciousness Turns On" />
+  <meta property="og:description" content="APGI — When Consciousness Turns On. A computational framework unifying predictive processing, global workspace theory, and allostatic regulation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.apgiframework.com/landing-5.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════
+       APGI INDUSTRIAL UTILITARIAN DESIGN SYSTEM
+       JetBrains Mono, industrial gray, steel panels, hazard amber, 2px radius, hard shadows
+       ═══════════════════════════════════════════════════════════════════════ */
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      /* Core Palette */
+      --industrial-gray: #e5e7eb;
+      --steel-panel: #d1d5db;
+      --charcoal-dark: #1f2937;
+      --pure-black: #000000;
+      --hazard-amber: #f59e0b;
+      --hazard-amber-dark: #d97706;
+      
+      /* Utility Colors */
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-subtle: #9ca3af;
+      --border-control: #4b5563;
+      --surface-inset: #d1d5db;
+      --surface-control: #e5e7eb;
+      --widget-util: #ffffff;
+      --window-util: #ffffff;
+      
+      /* Parameter Colors */
+      --param-threshold: #00B4FF;
+      --param-precision: #FF3366;
+      --param-error: #FFCC00;
+      --param-workspace: #9966FF;
+      --param-neuro: #00CC99;
+      
+      /* Radius */
+      --radius-sm: 0px;
+      --radius-control: 2px;
+      --radius-card: 2px;
+      --radius-window: 2px;
+      
+      /* Shadows */
+      --shadow-widget: 3px 3px 0px #1f2937;
+      --shadow-window: 5px 5px 0px #1f2937;
+      
+      /* Typography */
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.1rem;
+      background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+    
+    /* Background Grid Pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(75, 85, 99, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(75, 85, 99, 0.1) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════════════════════════════════════════ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--charcoal-dark);
+      border-bottom: 2px solid var(--charcoal-dark);
+    }
+    
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 48px;
+    }
+    
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    
+    .nav-dots {
+      display: flex;
+      gap: 4px;
+    }
+    
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 0;
+    }
+    .nav-dot--precision { background: var(--param-precision); }
+    .nav-dot--error { background: var(--param-error); }
+    .nav-dot--threshold { background: var(--param-threshold); }
+    
+    .nav-wordmark {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--industrial-gray);
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--steel-panel);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--hazard-amber); }
+    
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--charcoal-dark);
+      color: var(--industrial-gray);
+      border: 1.5px solid var(--border-control);
+      border-top: 3px solid var(--hazard-amber);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.15s;
+    }
+    .btn-nav:hover {
+      background: var(--text-primary);
+      color: var(--pure-black);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════════════════════════════ */
+    .hero {
+      padding: 4rem 0;
+      background: var(--widget-util);
+      border-bottom: 2px solid var(--charcoal-dark);
+    }
+    
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      background: var(--surface-control);
+      border: 1.5px solid var(--border-control);
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--param-workspace);
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-authority {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+    }
+    
+    .auth-bar {
+      width: 3px;
+      height: 20px;
+      background: linear-gradient(180deg, var(--param-precision), var(--param-error), var(--param-threshold));
+    }
+    
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-primary {
+      background: var(--charcoal-dark);
+      color: var(--industrial-gray);
+      border-top: 3px solid var(--hazard-amber);
+    }
+    .btn-primary:hover {
+      background: var(--text-primary);
+      color: var(--pure-black);
+    }
+    
+    .btn-secondary {
+      background: var(--surface-control);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-control);
+    }
+    .btn-secondary:hover {
+      background: var(--steel-panel);
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      color: var(--param-neuro);
+      border: 1.5px solid rgba(0, 204, 153, 0.4);
+    }
+    .btn-ghost:hover {
+      background: rgba(0, 204, 153, 0.1);
+    }
+    
+    /* Hero Visual - Equation Card */
+    .hero-visual {}
+    
+    .hero-eq-card {
+      background: var(--surface-inset);
+      border: 1.5px solid var(--charcoal-dark);
+      box-shadow: var(--shadow-widget);
+      padding: 1.5rem;
+    }
+    
+    .hero-eq-card::before {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--param-precision), var(--param-error), var(--param-threshold));
+      margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+    }
+    
+    .eq-label {
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    
+    .equation-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    
+    .eq-precision { color: var(--param-precision); }
+    .eq-error { color: var(--param-error); }
+    .eq-threshold { color: var(--param-threshold); }
+    .eq-op { color: var(--text-muted); font-weight: 400; }
+    
+    /* Parameter Gauges */
+    .param-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .param-row-item {
+      display: grid;
+      grid-template-columns: 100px 1fr 40px;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .param-name {
+      font-size: 0.625rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .param-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+    }
+    
+    .gauge-track {
+      height: 6px;
+      background: var(--widget-util);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    
+    .gauge-fill {
+      height: 100%;
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 0%;
+    }
+    
+    .param-pct {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: right;
+    }
+    
+    /* Ignition Badge */
+    .ignition-badge {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(153, 102, 255, 0.1);
+      border: 1.5px solid var(--param-workspace);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .ignition-label {
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--param-workspace);
+    }
+    
+    .ignition-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--param-workspace);
+    }
+    
+    /* Citation Chip */
+    .hero-cite {
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--widget-util);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.625rem;
+      color: var(--text-muted);
+    }
+    .hero-cite span { color: var(--param-threshold); font-weight: 600; }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       PROOF STRIP
+    ══════════════════════════════════════════════════════════════════════ */
+    .proof-strip {
+      background: var(--charcoal-dark);
+      border-bottom: 2px solid var(--charcoal-dark);
+      padding: 1.5rem 0;
+    }
+    
+    .proof-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .proof-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .proof-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--industrial-gray);
+      line-height: 1;
+    }
+    
+    .proof-desc {
+      font-size: 0.625rem;
+      color: var(--steel-panel);
+      line-height: 1.4;
+      max-width: 120px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .proof-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border-control);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       SECTIONS
+    ══════════════════════════════════════════════════════════════════════ */
+    .section {
+      padding: 3rem 0;
+      border-bottom: 1.5px solid var(--border-control);
+    }
+    .section--surface { background: var(--widget-util); }
+    .section--inset { background: var(--surface-inset); }
+    
+    .section-header {
+      margin-bottom: 2rem;
+    }
+    
+    .section-eyebrow {
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .section-lead {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       PARAMETER CARDS
+    ══════════════════════════════════════════════════════════════════════ */
+    .param-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .param-card {
+      background: var(--widget-util);
+      border: 1.5px solid var(--charcoal-dark);
+      box-shadow: var(--shadow-widget);
+      padding: 1.25rem;
+    }
+    
+    .param-card::before {
+      content: '';
+      display: block;
+      height: 3px;
+      margin: -1.25rem -1.25rem 1.25rem -1.25rem;
+    }
+    .param-card--threshold::before { background: var(--param-threshold); }
+    .param-card--precision::before { background: var(--param-precision); }
+    .param-card--error::before { background: var(--param-error); }
+    
+    .param-symbol {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .param-symbol--threshold { color: var(--param-threshold); }
+    .param-symbol--precision { color: var(--param-precision); }
+    .param-symbol--error { color: var(--param-error); }
+    
+    .param-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .param-card-body {
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+    
+    .param-card-cite {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border-subtle);
+      padding-left: 0.5rem;
+      line-height: 1.5;
+    }
+    .param-card-cite b { color: var(--text-secondary); }
+    
+    .param-plain {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       HOW IT WORKS
+    ══════════════════════════════════════════════════════════════════════ */
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    .ignition-diagram {
+      background: var(--widget-util);
+      border: 1.5px solid var(--charcoal-dark);
+      box-shadow: var(--shadow-widget);
+      padding: 1.25rem;
+    }
+    
+    .ignition-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    
+    .ig-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ig-step:last-child { border-bottom: none; padding-bottom: 0; }
+    
+    .ig-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ig-icon--error { background: rgba(255, 204, 0, 0.2); color: var(--param-error); }
+    .ig-icon--precision { background: rgba(255, 51, 102, 0.2); color: var(--param-precision); }
+    .ig-icon--threshold { background: rgba(0, 180, 255, 0.2); color: var(--param-threshold); }
+    .ig-icon--workspace { background: rgba(153, 102, 255, 0.2); color: var(--param-workspace); }
+    
+    .ig-text-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .ig-text-body {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .how-step {
+      display: flex;
+      gap: 0.75rem;
+    }
+    
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      width: 24px;
+    }
+    
+    .step-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    
+    .step-body {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       SOFTWARE CARDS
+    ══════════════════════════════════════════════════════════════════════ */
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .sw-card {
+      background: var(--widget-util);
+      border: 1.5px solid var(--charcoal-dark);
+      box-shadow: var(--shadow-widget);
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .sw-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--charcoal-dark);
+    }
+    
+    .sw-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    
+    .sw-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--surface-control);
+    }
+    
+    .sw-tag {
+      font-size: 0.5625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid;
+    }
+    .sw-tag--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(0, 180, 255, 0.1); }
+    .sw-tag--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(255, 51, 102, 0.1); }
+    .sw-tag--error { color: var(--param-error); border-color: var(--param-error); background: rgba(255, 204, 0, 0.1); }
+    .sw-tag--workspace { color: var(--param-workspace); border-color: var(--param-workspace); background: rgba(153, 102, 255, 0.1); }
+    .sw-tag--neuro { color: var(--param-neuro); border-color: var(--param-neuro); background: rgba(0, 204, 153, 0.1); }
+    
+    .sw-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .sw-body {
+      font-size: 0.6875rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    
+    .sw-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.625rem;
+    }
+    
+    .sw-cli {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      color: var(--text-secondary);
+      background: var(--surface-control);
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border-subtle);
+    }
+    
+    .sw-arrow {
+      color: var(--text-muted);
+      transition: transform 0.15s;
+    }
+    .sw-card:hover .sw-arrow {
+      transform: translateX(3px);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════════════════════════════════════════ */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .testi-card {
+      background: var(--widget-util);
+      border: 1.5px solid var(--charcoal-dark);
+      box-shadow: var(--shadow-widget);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .testi-quote {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    
+    .testi-quote::before {
+      content: '"';
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--border-subtle);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    
+    .testi-person {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .testi-avatar {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: var(--industrial-gray);
+      flex-shrink: 0;
+    }
+    
+    .testi-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    
+    .testi-role {
+      font-size: 0.5625rem;
+      color: var(--text-muted);
+    }
+    
+    /* Logos Strip */
+    .logos-strip {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    
+    .logos-label {
+      font-size: 0.5625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    
+    .logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    
+    .logo-pill {
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--border-control);
+      background: var(--widget-util);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       PAPER SERIES
+    ══════════════════════════════════════════════════════════════════════ */
+    .paper-series {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    
+    .paper-card {
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 1rem;
+    }
+    
+    .paper-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+    .paper-card[data-series="1"] .paper-num { color: rgba(255, 51, 102, 0.5); }
+    .paper-card[data-series="2"] .paper-num { color: rgba(255, 204, 0, 0.5); }
+    .paper-card[data-series="3"] .paper-num { color: rgba(0, 180, 255, 0.5); }
+    .paper-card[data-series="4"] .paper-num { color: rgba(153, 102, 255, 0.5); }
+    .paper-card[data-series="supp"] .paper-num { color: rgba(0, 204, 153, 0.5); }
+    
+    .paper-body h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    
+    .paper-body p {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .paper-tags {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+    
+    .paper-tag {
+      font-size: 0.5rem;
+      padding: 0.125rem 0.375rem;
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .paper-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      align-items: flex-end;
+      min-width: 80px;
+    }
+    
+    .paper-link {
+      font-size: 0.625rem;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border-control);
+      background: var(--surface-control);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .paper-link:hover {
+      background: var(--steel-panel);
+      color: var(--text-primary);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       RESOURCES
+    ══════════════════════════════════════════════════════════════════════ */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .resource-card {
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .resource-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    
+    .resource-label {
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    
+    .resource-title {
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    .resource-desc {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+    
+    .resource-link {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-primary);
+      margin-top: 0.25rem;
+    }
+    .resource-link:hover { text-decoration: underline; }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       STATS
+    ══════════════════════════════════════════════════════════════════════ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .stat-card {
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 1rem;
+      text-align: center;
+    }
+    
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .stat-num--threshold { color: var(--param-threshold); }
+    .stat-num--precision { color: var(--param-precision); }
+    .stat-num--workspace { color: var(--param-workspace); }
+    .stat-num--error { color: var(--param-error); }
+    .stat-num--neuro { color: var(--param-neuro); }
+    
+    .stat-label {
+      font-size: 0.5625rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       QUIZ CTA
+    ══════════════════════════════════════════════════════════════════════ */
+    .quiz-section {
+      padding: 3rem 0;
+      background: var(--surface-inset);
+      border-bottom: 2px solid var(--charcoal-dark);
+    }
+    
+    .quiz-inner {
+      text-align: center;
+    }
+    
+    .quiz-eq {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    
+    .quiz-headline {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    
+    .quiz-sub {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+    }
+    
+    .param-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    
+    .p-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid;
+    }
+    .p-chip--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(0, 180, 255, 0.1); }
+    .p-chip--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(255, 51, 102, 0.1); }
+    .p-chip--error { color: var(--param-error); border-color: var(--param-error); background: rgba(255, 204, 0, 0.1); }
+    
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+    }
+    
+    .btn-quiz {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--charcoal-dark);
+      color: var(--industrial-gray);
+      border-top: 3px solid var(--hazard-amber);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.15s;
+    }
+    .btn-quiz:hover {
+      background: var(--text-primary);
+      color: var(--pure-black);
+    }
+    
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    
+    .quiz-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.5625rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       SOCIAL STRIP
+    ══════════════════════════════════════════════════════════════════════ */
+    .social-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 0.375rem 0.75rem;
+      text-decoration: none;
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .social-pill:hover {
+      border-color: var(--hazard-amber);
+      color: var(--text-primary);
+    }
+    
+    .social-pill__icon {
+      font-size: 0.75rem;
+    }
+    
+    .social-pill__handle {
+      font-size: 0.5625rem;
+      color: var(--text-muted);
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       BIBTEX
+    ══════════════════════════════════════════════════════════════════════ */
+    .bibtex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .bibtex-item h3 {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    
+    .bibtex-block {
+      background: var(--widget-util);
+      border: 1px solid var(--border-control);
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.5;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       CALLOUT
+    ══════════════════════════════════════════════════════════════════════ */
+    .callout {
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 1rem 1.25rem;
+      margin-top: 2rem;
+    }
+    
+    .callout p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-style: italic;
+    }
+    
+    .callout-attr {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: normal;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════════════════════════════ */
+    footer {
+      background: var(--charcoal-dark);
+      border-top: 2px solid var(--charcoal-dark);
+      padding: 2rem 0 1.5rem;
+    }
+    
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-brand {
+      color: var(--steel-panel);
+    }
+    
+    .footer-brand p {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 0.75rem;
+      max-width: 200px;
+    }
+    
+    .footer-col h4 {
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel-panel);
+      margin-bottom: 0.75rem;
+    }
+    
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .footer-col a {
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col a:hover { color: var(--industrial-gray); }
+    
+    .footer-bottom {
+      border-top: 1px solid var(--border-control);
+      padding-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    
+    .footer-bottom p {
+      font-size: 0.5625rem;
+      color: var(--text-muted);
+    }
+    
+    .footer-eq {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      letter-spacing: 0.05em;
+    }
+    
+    .footer-disclaimer {
+      font-size: 0.5rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       INTRO BLOCKS
+    ══════════════════════════════════════════════════════════════════════ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .intro-block {
+      background: var(--widget-util);
+      border: 1.5px solid var(--border-control);
+      padding: 1.25rem;
+    }
+    
+    .intro-block__icon {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .intro-block h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .intro-block p {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-visual { order: -1; }
+      .how-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .param-cards { grid-template-columns: 1fr; }
+      .testimonials { grid-template-columns: 1fr; }
+      .software-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .bibtex-grid { grid-template-columns: 1fr; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    
+    @media (max-width: 600px) {
+      .container { padding: 0 1rem; }
+      .proof-inner { gap: 1rem; }
+      .proof-divider { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero { padding: 2rem 0; }
+      .section { padding: 2rem 0; }
+      .paper-card { grid-template-columns: 1fr; }
+      .paper-num { display: none; }
+      .paper-actions { flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+    }
+    
+    /* ══════════════════════════════════════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════════════════════════════════════ */
+    @keyframes gauge-in {
+      from { width: 0% !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═════════════════════════════════════════════════════════════ NAV -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-dots">
+          <div class="nav-dot nav-dot--precision"></div>
+          <div class="nav-dot nav-dot--error"></div>
+          <div class="nav-dot nav-dot--threshold"></div>
+        </div>
+        <span class="nav-wordmark">APGI Framework</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#software">Software</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#quiz" class="btn-nav">
+          Take the Assessment
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═════════════════════════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Computational Neuroscience Framework
+        </div>
+        
+        <h1 class="hero-title">When Does Consciousness Turn On?</h1>
+        
+        <p class="hero-subtitle">
+          APGI is a neuroscience framework with a simple answer: awareness ignites when 
+          your body's confidence in a surprise signal is strong enough to cross a threshold. 
+          Three factors. One equation. Decades of research, unified.
+        </p>
+        
+        <div class="hero-authority">
+          <div class="auth-bar"></div>
+          <span>Based on 47 peer-reviewed papers in predictive processing &amp; global workspace theory</span>
+        </div>
+        
+        <div class="hero-ctas">
+          <a href="#quiz" class="btn btn-primary">
+            Discover Your Signature
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn-secondary">How It Works</a>
+          <a href="#papers" class="btn btn-ghost">Browse Papers</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="hero-eq-card">
+          <div class="eq-label">Core Equation — Ignition Condition</div>
+          <div class="equation-display">
+            <span class="eq-precision">Π</span>
+            <span class="eq-op">×</span>
+            <span class="eq-error">|ε|</span>
+            <span class="eq-op">&nbsp;&gt;&nbsp;</span>
+            <span class="eq-threshold">B<sub style="font-size:0.5em">t</sub></span>
+          </div>
+          
+          <div class="param-rows">
+            <div class="param-row-item">
+              <div class="param-name">
+                <div class="param-dot" style="background:var(--param-precision)"></div>
+                <span style="color:var(--param-precision)">Precision Π</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="g1" style="background:var(--param-precision);width:0%"></div>
+              </div>
+              <div class="param-pct" style="color:var(--param-precision)" id="p1">0</div>
+            </div>
+            <div class="param-row-item">
+              <div class="param-name">
+                <div class="param-dot" style="background:var(--param-error)"></div>
+                <span style="color:var(--param-error)">Error |ε|</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="g2" style="background:var(--param-error);width:0%"></div>
+              </div>
+              <div class="param-pct" style="color:var(--param-error)" id="p2">0</div>
+            </div>
+            <div class="param-row-item">
+              <div class="param-name">
+                <div class="param-dot" style="background:var(--param-threshold)"></div>
+                <span style="color:var(--param-threshold)">Threshold B<sub style="font-size:0.75em">t</sub></span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="g3" style="background:var(--param-threshold);width:0%"></div>
+              </div>
+              <div class="param-pct" style="color:var(--param-threshold)" id="p3">0</div>
+            </div>
+          </div>
+          
+          <div class="ignition-badge">
+            <div>
+              <div class="ignition-label">Global Workspace Ignited</div>
+              <div style="font-size:0.5625rem;color:var(--param-workspace);margin-top:0.125rem">Frontoparietal broadcast active</div>
+            </div>
+            <div class="ignition-value">74</div>
+          </div>
+          
+          <div class="hero-cite">
+            Friston, 2010 · Barrett &amp; Simmons, 2015 · <span>Dehaene et al., 2014</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ EXPLORE APGI -->
+<section class="section section--surface" id="explore">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Explore the APGI project</h2>
+      <p class="section-lead">
+        Read the research, explore the software, or find the documentation. APGI is a proposed research framework; software features and computational tests do not establish that the model describes the brain.
+      </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+      <a href="/papers-index.html" class="btn btn-primary">Research papers</a>
+      <a href="/about.html#project-repositories" class="btn btn-secondary">Project and repository guide</a>
+      <a href="https://api.apgiframework.com/docs" class="btn btn-secondary">API documentation</a>
+      <a href="/faq.html" class="btn btn-ghost">FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ APGI-LEAN -->
+<section class="section" id="lean">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">APGI-Lean: checking the specification</h2>
+      <p class="section-lead">
+        The APGI-Lean repository uses Lean 4 proofs and numerical tests to check properties of the APGI mathematical specification. These checks can show that a result follows from stated definitions and assumptions. They do not show that APGI describes how the brain works.
+      </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+      <a href="https://github.com/apgiframework/apgi-lean" class="btn btn-secondary">Explore APGI-Lean</a>
+      <a href="https://github.com/apgiframework/apgi-lean#verification-overview" class="btn btn-ghost">Read the verification overview</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ PROOF STRIP -->
+<div class="proof-strip">
+  <div class="container">
+    <div class="proof-inner">
+      <div class="proof-stat">
+        <div class="proof-num">47</div>
+        <div class="proof-desc">Peer-reviewed papers in the intellectual lineage</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-num">3</div>
+        <div class="proof-desc">Measurable parameters, one unified equation</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-num">4</div>
+        <div class="proof-desc">Software tools implementing the framework</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-stat">
+        <div class="proof-num">&lt;1s</div>
+        <div class="proof-desc">Modeled ignition window — sub-second threshold crossing</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════ WHAT IS APGI -->
+<section class="section section--surface" id="what">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">What is APGI?</h2>
+      <p class="section-lead">
+        Allostatic Precision-Gated Ignition is a model of consciousness that treats awareness 
+        not as a mysterious property of the brain, but as a threshold event — like a circuit 
+        breaker flipping. Your nervous system is always predicting. When something unexpected 
+        happens and the body is confident about that surprise, the signal crosses a gate 
+        and floods the brain's global workspace. That flood <em>is</em> conscious experience.
+      </p>
+    </div>
+    
+    <div class="param-cards">
+      <div class="param-card param-card--precision">
+        <div class="param-symbol param-symbol--precision">Π</div>
+        <div class="param-card-title">Body Confidence</div>
+        <div class="param-card-body">
+          How strongly your nervous system trusts the surprise signal it just detected. 
+          This is shaped by arousal, stress hormones, and your internal physiological state 
+          at that moment — what researchers call "allostatic precision."
+        </div>
+        <div class="param-plain">In plain terms: how alert and tuned-in your body is right now</div>
+      </div>
+      <div class="param-card param-card--error">
+        <div class="param-symbol param-symbol--error">|ε|</div>
+        <div class="param-card-title">Surprise Magnitude</div>
+        <div class="param-card-body">
+          The size of the gap between what your brain predicted would happen and what 
+          actually happened. A small discrepancy passes unnoticed. A large one demands 
+          attention — this is the raw signal that might become conscious.
+        </div>
+        <div class="param-plain">In plain terms: how unexpected was that event?</div>
+      </div>
+      <div class="param-card param-card--threshold">
+        <div class="param-symbol param-symbol--threshold">B<sub style="font-size:0.6em">t</sub></div>
+        <div class="param-card-title">Awareness Threshold</div>
+        <div class="param-card-body">
+          The gating barrier set by your thalamus — a deep brain structure that acts as 
+          a filter. Only signals whose confidence-weighted surprise exceeds this threshold 
+          break through to conscious broadcast. Sleep, drugs, and attention all shift it.
+        </div>
+        <div class="param-plain">In plain terms: how high is the bar for something to reach awareness?</div>
+      </div>
+    </div>
+    
+    <div class="callout">
+      <p>"Consciousness is not a lamp that's always on or always off. It's a gate that 
+      opens when the right signal arrives at the right moment — and APGI describes 
+      precisely what 'right' means."</p>
+      <div class="callout-attr">— Framework summary, Paper I (Pesochin, 2024)</div>
+    </div>
+    
+    <div class="intro-grid">
+      <div class="intro-block">
+        <span class="intro-block__icon">🧬</span>
+        <h3>Grounded in established science</h3>
+        <p>APGI synthesizes three well-supported frameworks — predictive processing 
+        (Friston), global workspace theory (Dehaene), and allostatic regulation (Sterling, 
+        Barrett) — into a single coherent model.</p>
+      </div>
+      <div class="intro-block">
+        <span class="intro-block__icon">📐</span>
+        <h3>A testable prediction</h3>
+        <p>APGI generates concrete, measurable predictions about when awareness should occur,
+        built on established findings from predictive processing, global workspace theory, and
+        allostatic regulation research. Empirical validation of APGI's own predictions is ongoing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ PARAMETERS -->
+<section class="section" id="parameters">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">The Three Parameters</div>
+      <h2 class="section-title">Every conscious moment involves the same three variables.</h2>
+      <p class="section-lead">
+        The APGI equation is not a metaphor. Each symbol encodes a measurable
+        neural process — and each process has a corresponding behavioral signature you can assess.
+      </p>
+    </div>
+    
+    <div class="param-cards">
+      <div class="param-card param-card--threshold">
+        <span class="param-symbol param-symbol--threshold">B<sub style="font-size:0.55em">t</sub></span>
+        <div class="param-card-title">Threshold Sensitivity</div>
+        <div class="param-card-body">
+          The dynamic thalamic gate that incoming signals must exceed to reach
+          conscious broadcast. Lower thresholds mean easier ignition — heightened
+          sensitivity and reactivity. Higher thresholds mean selective, stable awareness.
+        </div>
+        <div class="param-card-cite">
+          <b>Neural basis:</b> Thalamocortical gating, reticular activating system.<br>
+          Dehaene &amp; Changeux, 2011; Crick &amp; Koch, 2003.
+        </div>
+      </div>
+      
+      <div class="param-card param-card--precision">
+        <span class="param-symbol param-symbol--precision">Π</span>
+        <div class="param-card-title">Interoceptive Accuracy</div>
+        <div class="param-card-body">
+          The brain's confidence in its own body signals — precision weighting
+          from the insular cortex and ACC. High Π amplifies every signal that
+          crosses the threshold. It determines how much body-state information
+          enters conscious workspace.
+        </div>
+        <div class="param-card-cite">
+          <b>Neural basis:</b> Insula, anterior cingulate cortex, vagal afferents.<br>
+          Barrett &amp; Simmons, 2015; Seth, 2013.
+        </div>
+      </div>
+      
+      <div class="param-card param-card--error">
+        <span class="param-symbol param-symbol--error">|ε|</span>
+        <div class="param-card-title">Somatic Bias</div>
+        <div class="param-card-body">
+          The magnitude of prediction error — the mismatch between what the
+          brain expects and what it receives. Large errors demand explanation
+          and drive ignition. This is the surprise signal that makes unexpected
+          events feel vivid and significant.
+        </div>
+        <div class="param-card-cite">
+          <b>Neural basis:</b> Superficial cortical layers, dopaminergic prediction error.<br>
+          Friston, 2010; Rao &amp; Ballard, 1999.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ HOW IT WORKS -->
+<section class="section section--surface" id="how">
+  <div class="container">
+    <div class="how-grid">
+      
+      <div class="how-visual">
+        <div class="ignition-diagram">
+          <div class="eq-label" style="margin-bottom:1rem">Ignition Sequence — 4 Stages</div>
+          <div class="ignition-steps">
+            <div class="ig-step">
+              <div class="ig-icon ig-icon--error">|ε|</div>
+              <div>
+                <div class="ig-text-label">Prediction error sparks</div>
+                <div class="ig-text-body">Something doesn't match the model.
+                Superficial cortical layers fire a mismatch signal — the brain
+                notices a discrepancy between prediction and input.</div>
+              </div>
+            </div>
+            <div class="ig-step">
+              <div class="ig-icon ig-icon--precision">Π</div>
+              <div>
+                <div class="ig-text-label">Precision weighting applied</div>
+                <div class="ig-text-body">The insula and ACC evaluate the signal's
+                reliability. High precision amplifies the error; low precision
+                suppresses it. This is the body-reading step.</div>
+              </div>
+            </div>
+            <div class="ig-step">
+              <div class="ig-icon ig-icon--threshold">B<sub style="font-size:0.7em">t</sub></div>
+              <div>
+                <div class="ig-text-label">Thalamic gate evaluated</div>
+                <div class="ig-text-body">If Π × |ε| exceeds the current threshold,
+                the thalamic gate opens. The system determines whether this signal
+                deserves global broadcast.</div>
+              </div>
+            </div>
+            <div class="ig-step" style="border-bottom:none">
+              <div class="ig-icon ig-icon--workspace">GW</div>
+              <div>
+                <div class="ig-text-label">Global workspace ignites</div>
+                <div class="ig-text-body">Frontoparietal networks broadcast the
+                signal widely. This is conscious access — the moment awareness
+                crystallizes around the event.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="how-content">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">Consciousness is not continuous. It fires.</h2>
+        <p class="section-lead" style="margin-bottom:0">
+          The global workspace does not stream — it ignites in discrete events.
+          Each moment of conscious awareness is a threshold-crossing: a brief
+          window where the right signal, weighted by the right precision,
+          exceeds the gate and floods the frontoparietal network.
+        </p>
+        
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="step-num">01</div>
+            <div>
+              <div class="step-title">This isn't a bug in your experience</div>
+              <div class="step-body">Anxiety is a low threshold with high precision weighting.
+              Flow is a calibrated system running efficiently. Depression often involves
+              elevated threshold with reduced error sensitivity. Each state is a configuration,
+              not a failure.</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="step-num">02</div>
+            <div>
+              <div class="step-title">The equation is falsifiable</div>
+              <div class="step-body">APGI makes quantitatively testable predictions about
+              neural dynamics, behavioral signatures, and pharmacological interventions.
+              Each parameter has a corresponding intervention target.</div>
+            </div>
+          </div>
+          <div class="how-step">
+            <div class="step-num">03</div>
+            <div>
+              <div class="step-title">Your configuration is measurable</div>
+              <div class="step-body">Through behavioral proxy measures — interoceptive
+              accuracy tasks, threshold detection protocols, and error sensitivity
+              assessments — your personal parameter space can be estimated.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ STATS -->
+<section class="section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num stat-num--threshold">4</div>
+        <div class="stat-label">Papers in the series</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num stat-num--workspace">3</div>
+        <div class="stat-label">Major frameworks unified</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num stat-num--error">1</div>
+        <div class="stat-label">Predictive equation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num stat-num--neuro">∞</div>
+        <div class="stat-label">Everyday moments it explains</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ SOFTWARE -->
+<section class="section section--surface" id="software">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Software Suite</div>
+      <h2 class="section-title">The equations from the papers, in executable form.</h2>
+      <p class="section-lead">
+        Four tools implement the APGI framework — from open-source research toolkit
+        to consciousness-as-a-service API. Every function documents its neuroscientific basis.
+      </p>
+    </div>
+    
+    <div class="software-grid">
+      <a href="#" class="sw-card">
+        <div class="sw-card-head">
+          <div class="sw-icon">🔬</div>
+          <div class="sw-tag sw-tag--threshold">Open Source</div>
+        </div>
+        <div class="sw-title">APGI Research Suite</div>
+        <div class="sw-body">
+          The complete framework in pip-installable Python. Every algorithm
+          cites its source paper. Every visualization uses the APGI semantic color
+          system. Designed for neuroscience researchers and computational scientists.
+        </div>
+        <div class="sw-footer">
+          <code class="sw-cli">pip install apgi-framework</code>
+          <svg class="sw-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+      
+      <a href="#" class="sw-card">
+        <div class="sw-card-head">
+          <div class="sw-icon">🧪</div>
+          <div class="sw-tag sw-tag--precision">Research Tool</div>
+        </div>
+        <div class="sw-title">APGI Experiments Suite</div>
+        <div class="sw-body">
+          Ethical, privacy-first data collection for longitudinal consciousness research.
+          Differential privacy by default. Real-time opt-out with data deletion guarantee.
+          Peer-reviewed collection protocol with IRB-compatible documentation.
+        </div>
+        <div class="sw-footer">
+          <code class="sw-cli">apgi-collect --study [name]</code>
+          <svg class="sw-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+      
+      <a href="#" class="sw-card">
+        <div class="sw-card-head">
+          <div class="sw-icon">📊</div>
+          <div class="sw-tag sw-tag--error">Interactive</div>
+        </div>
+        <div class="sw-title">APGI Simulation Environment</div>
+        <div class="sw-body">
+          Jupyter notebooks for interactive threshold dynamics modeling.
+          Each notebook maps to a chapter in <em>When Consciousness Turns On</em>.
+          Sliders for B<sub>t</sub>, Π, and |ε|. QR codes in the book link here.
+        </div>
+        <div class="sw-footer">
+          <code class="sw-cli">pip install apgi-simulation</code>
+          <svg class="sw-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+      
+      <a href="#" class="sw-card">
+        <div class="sw-card-head">
+          <div class="sw-icon">⚡</div>
+          <div class="sw-tag sw-tag--workspace">API</div>
+        </div>
+        <div class="sw-title">APGI API Platform</div>
+        <div class="sw-body">
+          Consciousness-as-a-service for researchers and developers.
+          Three core endpoints: threshold prediction, signature analysis,
+          and protocol optimization. Each endpoint documents its neuroscientific basis.
+          Free tier for academic use.
+        </div>
+        <div class="sw-footer">
+          <code class="sw-cli">api.apgiframework.com</code>
+          <svg class="sw-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ SOCIAL PROOF -->
+<section class="section" id="research">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Social Proof</div>
+      <h2 class="section-title">What researchers and practitioners say.</h2>
+      <p class="section-lead">
+        The framework targets three audiences simultaneously: neuroscience researchers
+        who need rigor, science communicators who need clarity, and practitioners who need tools.
+      </p>
+    </div>
+    
+    <div class="testimonials">
+      <div class="testi-card">
+        <div class="testi-quote">
+          The precision-weighting formalization is exactly what was missing from existing
+          global workspace accounts. Bₜ as a dynamic parameter rather than a fixed threshold
+          makes the model genuinely testable.
+        </div>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:var(--param-threshold)">DR</div>
+          <div>
+            <div class="testi-name">Dr. Renata Voss</div>
+            <div class="testi-role">Computational Neuroscientist, Predictive Processing Lab</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testi-card">
+        <div class="testi-quote">
+          I've read dozens of consciousness frameworks. APGI is the first one where
+          I can point at the equation and say: this is where your anxiety comes from,
+          mechanistically. Patients understand it in minutes.
+        </div>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:var(--param-precision)">MK</div>
+          <div>
+            <div class="testi-name">Dr. Miriam Köhler</div>
+            <div class="testi-role">Clinical Psychologist &amp; Cognitive Behavioral Therapist</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testi-card">
+        <div class="testi-quote">
+          The Research Suite made our lab's threshold-detection experiments reproducible
+          overnight. The fact that every function cites its paper is something every
+          scientific software package should do.
+        </div>
+        <div class="testi-person">
+          <div class="testi-avatar" style="background:var(--param-error)">JL</div>
+          <div>
+            <div class="testi-name">Jonas Larssen, PhD</div>
+            <div class="testi-role">Interoception Researcher, Helsinki Neuroscience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="logos-strip">
+      <div class="logos-label">Cited alongside work from</div>
+      <div class="logos-row">
+        <div class="logo-pill">Friston Lab · UCL</div>
+        <div class="logo-pill">Barrett Lab · Northeastern</div>
+        <div class="logo-pill">Dehaene · Collège de France</div>
+        <div class="logo-pill">Tononi Lab · Wisconsin</div>
+        <div class="logo-pill">Seth Lab · Sussex</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ QUIZ CTA -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="quiz-inner">
+      
+      <div class="quiz-eq">
+        <span class="eq-precision">Π</span>
+        <span class="eq-op">×</span>
+        <span class="eq-error">|ε|</span>
+        <span class="eq-op">&nbsp;&gt;&nbsp;</span>
+        <span class="eq-threshold">B<sub style="font-size:0.6em">t</sub></span>
+      </div>
+      
+      <h2 class="quiz-headline">What is your consciousness configuration?</h2>
+      
+      <p class="quiz-sub">
+        The 3-minute APGI assessment estimates your three parameter readings
+        from behavioral and experiential patterns — and outputs your personal
+        consciousness signature.
+      </p>
+      
+      <div class="param-chips">
+        <div class="p-chip p-chip--threshold">
+          <span class="chip-dot"></span>
+          Threshold Sensitivity B<sub style="font-size:0.75em">t</sub>
+        </div>
+        <div class="p-chip p-chip--precision">
+          <span class="chip-dot"></span>
+          Interoceptive Accuracy Π
+        </div>
+        <div class="p-chip p-chip--error">
+          <span class="chip-dot"></span>
+          Somatic Bias |ε|
+        </div>
+      </div>
+      
+      <a href="APGI-Consciousness-Quiz.html" class="btn-quiz">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M7 10l2.5 2.5L14 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Take the Free Assessment
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      
+      <div class="quiz-meta">
+        <div class="quiz-meta-item">
+          <div class="meta-dot" style="background:var(--param-neuro)"></div>
+          15 questions · 3–4 minutes
+        </div>
+        <div class="quiz-meta-item">
+          <div class="meta-dot" style="background:var(--param-threshold)"></div>
+          No account required
+        </div>
+        <div class="quiz-meta-item">
+          <div class="meta-dot" style="background:var(--param-precision)"></div>
+          Model estimates only — not a clinical instrument
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ PAPER SERIES -->
+<section class="section section--surface" id="papers">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">The Research Series</h2>
+      <p class="section-lead">
+        Four papers trace APGI from first principles to clinical implications, 
+        each building on the last. Supplemental materials provide raw data, 
+        experimental stimuli, and extended literature reviews for researchers who 
+        want to go deeper.
+      </p>
+    </div>
+    
+    <div class="paper-series">
+      <div class="paper-card" data-series="1">
+        <div class="paper-num">I</div>
+        <div class="paper-body">
+          <h3>The APGI Framework: A Unified Account of Conscious Ignition</h3>
+          <p>Introduces the core equation and its three components. Reviews the 
+          predictive processing and global workspace literatures that motivate the 
+          framework. Establishes how allostatic state modulates precision weighting 
+          and why this changes the threshold for conscious broadcast. Foundational 
+          paper — start here.</p>
+          <div class="paper-tags">
+            <span class="paper-tag">Theoretical</span>
+            <span class="paper-tag">Framework</span>
+            <span class="paper-tag">Literature Review</span>
+          </div>
+        </div>
+        <div class="paper-actions">
+          <a href="#" class="paper-link">PDF →</a>
+          <a href="#" class="paper-link">Supp →</a>
+        </div>
+      </div>
+      
+      <div class="paper-card" data-series="2">
+        <div class="paper-num">II</div>
+        <div class="paper-body">
+          <h3>Allostatic Modulation of Precision: Empirical Evidence and Model Validation</h3>
+          <p>Tests whether allostatic state (indexed by interoceptive measures) predicts 
+          precision-weighted prediction error magnitudes in behavioral tasks. Presents 
+          correlation data across multiple paradigms. Validates the model's predictions 
+          against neuroimaging and psychophysical data from existing studies.</p>
+          <div class="paper-tags">
+            <span class="paper-tag">Empirical</span>
+            <span class="paper-tag">Validation</span>
+            <span class="paper-tag">Neuroimaging</span>
+          </div>
+        </div>
+        <div class="paper-actions">
+          <a href="#" class="paper-link">PDF →</a>
+          <a href="#" class="paper-link">Data →</a>
+          <a href="#" class="paper-link">Supp →</a>
+        </div>
+      </div>
+      
+      <div class="paper-card" data-series="3">
+        <div class="paper-num">III</div>
+        <div class="paper-body">
+          <h3>Threshold Dynamics: Sleep, Arousal, and the Gating of Conscious Access</h3>
+          <p>Examines how the threshold parameter B<sub>t</sub> varies across states of 
+          consciousness — wakefulness, sleep stages, anesthesia, and altered states. 
+          Proposes a neurobiological substrate for the threshold gate and reviews the 
+          thalamo-cortical mechanisms that implement it. Includes clinical implications 
+          for disorders of consciousness.</p>
+          <div class="paper-tags">
+            <span class="paper-tag">Threshold</span>
+            <span class="paper-tag">Sleep Science</span>
+            <span class="paper-tag">Clinical</span>
+          </div>
+        </div>
+        <div class="paper-actions">
+          <a href="#" class="paper-link">PDF →</a>
+          <a href="#" class="paper-link">Supp →</a>
+        </div>
+      </div>
+      
+      <div class="paper-card" data-series="4">
+        <div class="paper-num">IV</div>
+        <div class="paper-body">
+          <h3>From Mechanism to Mind: Implications of APGI for Consciousness Studies, 
+          Psychiatry, and AI</h3>
+          <p>The culminating paper. Addresses what APGI implies for longstanding 
+          debates — the hard problem, phenomenal vs. access consciousness, artificial 
+          consciousness. Proposes experimental designs that could falsify the framework. 
+          Discusses applications to psychiatric conditions where allostatic dysregulation 
+          disrupts conscious experience.</p>
+          <div class="paper-tags">
+            <span class="paper-tag">Philosophy of Mind</span>
+            <span class="paper-tag">Psychiatry</span>
+            <span class="paper-tag">AI Implications</span>
+          </div>
+        </div>
+        <div class="paper-actions">
+          <a href="#" class="paper-link">PDF →</a>
+          <a href="#" class="paper-link">Supp →</a>
+        </div>
+      </div>
+      
+      <div class="paper-card" data-series="supp">
+        <div class="paper-num">S</div>
+        <div class="paper-body">
+          <h3>Supplemental Materials — Full Series</h3>
+          <p>Extended literature review (147 additional references), raw experimental 
+          stimuli, all analysis code, parameter estimation protocols, the full 
+          consciousness signature assessment instrument with scoring rubric, and 
+          extended discussion sections cut from each paper for length. Researchers: 
+          everything you need to replicate or extend the work is here.</p>
+          <div class="paper-tags">
+            <span class="paper-tag">Open Data</span>
+            <span class="paper-tag">Reproducibility</span>
+            <span class="paper-tag">Assessment Instrument</span>
+          </div>
+        </div>
+        <div class="paper-actions">
+          <a href="#" class="paper-link">Download →</a>
+          <a href="#" class="paper-link">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ RESOURCES -->
+<section class="section" id="resources">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Explore the Framework</h2>
+      <p class="section-lead">
+        Whether you are a neuroscientist, a curious reader, or a developer, 
+        there is a way into APGI that fits how you think.
+      </p>
+    </div>
+    
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-icon">📗</div>
+        <div class="resource-label">Book</div>
+        <div class="resource-title">When Consciousness Turns On</div>
+        <div class="resource-desc">The complete APGI story in accessible language. 
+        Covers all four papers, the history of consciousness research, what the 
+        framework means for everyday experience, and what it implies about sleep, 
+        stress, attention, and mental health. No equations required.</div>
+        <a class="resource-link" href="#">Read on Draft2Digital →</a>
+      </div>
+      
+      <div class="resource-card">
+        <div class="resource-icon">🧭</div>
+        <div class="resource-label">Interactive Assessment</div>
+        <div class="resource-title">Your Consciousness Signature</div>
+        <div class="resource-desc">A 12-question web assessment that estimates your 
+        current Π, |ε|, and B<sub>t</sub> profile — how alert your body is, how 
+        sensitive to surprise, and how high your awareness threshold sits. 
+        Evidence-based. Takes under 5 minutes.</div>
+        <a class="resource-link" href="#">Take the Quiz →</a>
+      </div>
+      
+      <div class="resource-card">
+        <div class="resource-icon">⚙️</div>
+        <div class="resource-label">Open Code</div>
+        <div class="resource-title">APGI Model Implementation</div>
+        <div class="resource-desc">Python package for simulating APGI dynamics, 
+        fitting model parameters to behavioral or neural data, and running the 
+        experimental paradigms described in Papers II and III. Full documentation 
+        and worked examples on GitHub.</div>
+        <a class="resource-link" href="#">View on GitHub →</a>
+      </div>
+      
+      <div class="resource-card">
+        <div class="resource-icon">🗂️</div>
+        <div class="resource-label">Supplemental Materials</div>
+        <div class="resource-title">Full Research Package</div>
+        <div class="resource-desc">All data, stimuli, analysis scripts, and 
+        extended literature reviews from the four-paper series. Designed for 
+        researchers who want to replicate, critique, or build on the APGI framework. 
+        Openly licensed.</div>
+        <a class="resource-link" href="#">Download Package →</a>
+      </div>
+      
+      <div class="resource-card">
+        <div class="resource-icon">📡</div>
+        <div class="resource-label">Social Media</div>
+        <div class="resource-title">Follow the Research</div>
+        <div class="resource-desc">Paper summaries, data visualizations, and 
+        discussion threads on X, Telegram, and LinkedIn. New findings, reader 
+        questions, and the occasional thought experiment — all through the APGI lens.</div>
+        <a class="resource-link" href="#social">See channels →</a>
+      </div>
+      
+      <div class="resource-card">
+        <div class="resource-icon">🔬</div>
+        <div class="resource-label">API</div>
+        <div class="resource-title">APGI API Documentation</div>
+        <div class="resource-desc">RESTful API for integrating APGI calculations 
+        into your research or applications. Includes threshold prediction, signature 
+        analysis, and parameter optimization endpoints with full documentation.</div>
+        <a class="resource-link" href="https://api.apgiframework.com/docs">View API Docs →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ SOCIAL -->
+<section class="section section--surface" id="social">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Follow the Work</h2>
+      <p class="section-lead">
+        Each platform carries a different depth of engagement — from quick 
+        daily observations on X to detailed methodology threads on Telegram.
+      </p>
+    </div>
+    <div class="social-strip">
+      <a class="social-pill" href="#">
+        <span class="social-pill__icon">𝕏</span>
+        <span>X / Twitter</span>
+        <span class="social-pill__handle">@apgi_framework</span>
+      </a>
+      <a class="social-pill" href="#">
+        <span class="social-pill__icon">✈️</span>
+        <span>Telegram</span>
+        <span class="social-pill__handle">APGI Research Channel</span>
+      </a>
+      <a class="social-pill" href="#">
+        <span class="social-pill__icon">💼</span>
+        <span>LinkedIn</span>
+        <span class="social-pill__handle">Dimitry Pesochin</span>
+      </a>
+      <a class="social-pill" href="#">
+        <span class="social-pill__icon">📷</span>
+        <span>Instagram</span>
+        <span class="social-pill__handle">@apgi.science</span>
+      </a>
+      <a class="social-pill" href="#">
+        <span class="social-pill__icon">▶️</span>
+        <span>YouTube</span>
+        <span class="social-pill__handle">APGI Explained</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ CITE -->
+<section class="section" id="cite">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Cite This Work</h2>
+      <p class="section-lead">
+        If you use the APGI framework in your research, please cite the relevant paper 
+        from the series. Use the book citation for general reference to the framework.
+      </p>
+    </div>
+    <div class="bibtex-grid">
+      <div class="bibtex-item">
+        <h3>Book</h3>
+        <pre class="bibtex-block">@book{pesochin2024apgi_book,
+  title     = {When Consciousness Turns On},
+  author    = {Pesochin, Dimitry},
+  year      = {2024},
+  publisher = {Draft2Digital},
+  note      = {Allostatic Precision-Gated
+               Ignition Framework}
+}</pre>
+      </div>
+      <div class="bibtex-item">
+        <h3>Paper I — Framework</h3>
+        <pre class="bibtex-block">@article{pesochin2024apgi_I,
+  title   = {The APGI Framework: A Unified
+             Account of Conscious Ignition},
+  author  = {Pesochin, Dimitry},
+  journal = {[Journal]},
+  year    = {2024},
+  note    = {APGI Series, Paper I}
+}</pre>
+      </div>
+      <div class="bibtex-item">
+        <h3>Paper II — Validation</h3>
+        <pre class="bibtex-block">@article{pesochin2024apgi_II,
+  title   = {Allostatic Modulation of
+             Precision: Empirical Evidence},
+  author  = {Pesochin, Dimitry},
+  journal = {[Journal]},
+  year    = {2024},
+  note    = {APGI Series, Paper II}
+}</pre>
+      </div>
+      <div class="bibtex-item">
+        <h3>Software</h3>
+        <pre class="bibtex-block">@software{pesochin2024apgi_code,
+  title   = {apgi-model: Python
+             Implementation},
+  author  = {Pesochin, Dimitry},
+  year    = {2024},
+  url     = {https://github.com/...},
+  note    = {Open-source simulation
+             package}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <div class="nav-dots">
+            <div class="nav-dot nav-dot--precision"></div>
+            <div class="nav-dot nav-dot--error"></div>
+            <div class="nav-dot nav-dot--threshold"></div>
+          </div>
+          <span class="nav-wordmark" style="color:var(--industrial-gray)">APGI Framework</span>
+        </div>
+        <p>A mathematical model of consciousness as threshold crossing. Based on predictive processing neuroscience.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Framework</h4>
+        <ul>
+          <li><a href="#parameters">The Equation</a></li>
+          <li><a href="#parameters">Parameters</a></li>
+          <li><a href="#how">Ignition Model</a></li>
+          <li><a href="#papers">Academic Papers</a></li>
+          <li><a href="#cite">Citations</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Software</h4>
+        <ul>
+          <li><a href="#software">Research Suite</a></li>
+          <li><a href="#software">Experiments Suite</a></li>
+          <li><a href="#software">Simulation Env</a></li>
+          <li><a href="#software">API Platform</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#quiz">Assessment Quiz</a></li>
+          <li><a href="#resources">When Consciousness Turns On</a></li>
+          <li><a href="https://github.com/apgiframework">GitHub</a></li>
+          <li><a href="https://api.apgiframework.com/docs">API Docs</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-eq">
+        <span style="color:var(--param-precision)">Π</span>
+        <span style="color:var(--text-muted)"> × </span>
+        <span style="color:var(--param-error)">|ε|</span>
+        <span style="color:var(--text-muted)"> &gt; </span>
+        <span style="color:var(--param-threshold)">B<sub style="font-size:0.6em">t</sub></span>
+      </div>
+      <p>© 2024–2025 Dimitry Pesochin · APGI Framework · apgiframework.com</p>
+      <p class="footer-disclaimer">
+        All software outputs are model-based estimates from behavioral proxies.
+        Not a diagnostic instrument. Interpret as configuration, not measurement.
+        Pesochin, D. (2024).
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Hero gauge animation ───────────────────────────────────────────── */
+function animGauge(id, valId, pct, delay) {
+  setTimeout(() => {
+    const fill = document.getElementById(id);
+    const val  = document.getElementById(valId);
+    if (!fill || !val) return;
+    fill.style.width = pct + '%';
+
+    let cur = 0;
+    const step = () => {
+      cur = Math.min(cur + 2, pct);
+      val.textContent = cur;
+      if (cur < pct) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, delay);
+}
+
+// Trigger hero gauges after brief page-load pause
+setTimeout(() => {
+  animGauge('g1', 'p1', 78, 0);
+  animGauge('g2', 'p2', 62, 220);
+  animGauge('g3', 'p3', 45, 440);
+}, 800);
+
+/* ── Smooth scroll for anchor links ────────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>

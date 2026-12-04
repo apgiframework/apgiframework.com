@@ -1,20 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html data-mode="light" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About APGI — APGI Framework</title>
-<meta name="description" content="Learn about Allostatic Precision-Gated Ignition, its research scope, author and public research resources.">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Learn about Allostatic Precision-Gated Ignition, its research scope, author, public research resources, and project repositories." name="description"/>
 <link rel="canonical" href="https://www.apgiframework.com/about.html">
 <meta property="og:title" content="About APGI — APGI Framework">
 <meta property="og:description" content="Learn about Allostatic Precision-Gated Ignition, its research scope, author and public research resources.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.apgiframework.com/about.html">
 <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png">
-<link rel="icon" href="/favicon.ico">
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/information-pages.css">
-<link rel="stylesheet" href="/assets/css/site-enhancements.css" />
-<script src="/assets/js/site-enhancements.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site-enhancements.css"/>
+<style>
+/* APGI Utilitarian — canonical values */
+:root {
+  color-scheme: light;
+  --color-industrial-gray:#e5e7eb; --color-steel-panel:#d1d5db;
+  --color-charcoal-dark:#1f2937; --color-pure-black:#000000;
+  --color-hazard-amber:#f59e0b; --color-text:#1f2937;
+  --color-widget-util:#ffffff; --color-border-control:#4b5563;
+  --color-surface-inset:#d1d5db; --color-surface-control:#e5e7eb;
+  --color-text-muted:#4b5563; --color-dock-util:#1f2937;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --font-size-body:.75rem; --line-height-body:1.1rem;
+  --font-size-section-label:.75rem; --line-height-section-label:1rem;
+  --font-size-detail:11px; --font-size-micro:10px;
+  --space-4:1rem; --space-6:1.5rem; --space-8:2rem;
+  --radius-card:2px; --radius-control:2px;
+  --shadow-widget:3px 3px 0px #1f2937;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { font-size:100%; scroll-behavior:smooth; scroll-padding-top:24px; }
+body { margin:0; min-height:100vh; color:var(--color-text); font:400 var(--font-size-body)/var(--line-height-body) var(--font-mono); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%231f2937' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%); }
+.container { width:min(1200px,calc(100% - 48px)); margin-inline:auto; }
+.hero { padding-block:var(--space-8); }
+.hero h1 { max-width:26ch; }
+hgroup p { font-size:1rem; line-height:1.6; max-width:65ch; }
+h1 { font-size:2rem; margin-top:0; text-transform:uppercase; font-weight:700; letter-spacing:.05em; }
+h2 { font-size:1.5rem; text-transform:uppercase; font-weight:700; letter-spacing:.05em; margin-top:1.6em; margin-bottom:.65em; }
+h3 { font-size:1rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-top:1.4em; margin-bottom:.5em; }
+p { max-width:72ch; margin:0 0 var(--space-4); line-height:1.6; font-size:1rem; }
+a { color:var(--color-charcoal-dark); text-decoration:underline; text-underline-offset:.23em; }
+a:hover { text-decoration-thickness:2px; }
+small, .muted { color:var(--color-text-muted); font-size:var(--font-size-detail); }
+ul, ol { margin:0 0 var(--space-4); padding-left:1.5rem; }
+li { margin-bottom:.25rem; line-height:1.6; }
+.card { background:var(--color-surface-inset); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-4); margin-top:var(--space-6); }
+.widget { background:var(--color-widget-util); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-4); box-shadow:var(--shadow-widget); margin-top:var(--space-6); }
+.card>:first-child, .widget>:first-child { margin-top:0; }
+.card>:last-child, .widget>:last-child { margin-bottom:0; }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-6); }
+.instrument-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-6); }
+.span-5 { grid-column:span 5; min-width:0; }
+.span-7 { grid-column:span 7; min-width:0; }
+.disclaimer { font-size:var(--font-size-detail); color:var(--color-text-muted); line-height:1.6; padding:var(--space-4); border-radius:var(--radius-control); border-left:3px solid var(--color-hazard-amber); background:var(--color-surface-inset); }
+.section-label { font-size:var(--font-size-section-label); line-height:var(--line-height-section-label); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.button, .primary { display:inline-flex; justify-content:center; align-items:center; gap:.5rem; min-height:44px; padding:.375rem .75rem; border:1.5px solid var(--color-border-control); border-radius:var(--radius-control); background:var(--color-surface-control); color:var(--color-text); cursor:pointer; font-weight:700; font-family:var(--font-mono); line-height:1.4; text-decoration:none; }
+.button:hover, .primary:hover { background:#9ca3af; }
+.button.primary { color:#ffffff; background:var(--color-charcoal-dark); border-top:3px solid var(--color-hazard-amber); }
+.button.primary:hover { background:var(--color-pure-black); }
+.eyebrow { font-size:var(--font-size-detail); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--color-text-muted); margin-bottom:.5rem; }
+.updated { font-size:var(--font-size-detail); color:var(--color-text-muted); margin-bottom:var(--space-6); }
+main>section { border-top:1.5px solid var(--color-border-control); padding-top:var(--space-6); margin-top:var(--space-6); }
+@media(max-width:768px) {
+  .container { width:calc(100% - 32px); }
+  .grid, .instrument-grid { grid-template-columns:minmax(0,1fr); }
+  .span-5, .span-7 { grid-column:1; }
+  h1 { font-size:1.5rem; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,34 +91,70 @@
 </nav>
 </header>
 <main id="main" tabindex="-1">
+<div class="container">
 <p class="eyebrow">APGI Framework</p>
 <h1>About APGI</h1>
-<p class="lede">A theoretical framework. A testable research programme.</p>
-<p class="updated">Last updated: <time datetime="2026-10-30">30 October 2026</time>
-</p>
+<p style="font-size:1.25rem;max-width:60ch">A theoretical framework. A testable research programme.</p>
+<p class="updated">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+
 <section>
 <h2>What APGI explores</h2>
 <p>Allostatic Precision-Gated Ignition (APGI) is a proposed computational model of consciousness ignition, precision-gated attention and allostatic regulation. It explores how prediction, attention and bodily regulation might contribute to what reaches conscious access.</p>
 <p>The framework is a research proposal. Its mechanisms and measurement claims require empirical testing; publication of a manuscript or protocol does not establish validation.</p>
 </section>
+
 <section>
 <h2>Read the theory. Examine the tests.</h2>
 <p>Start with the <a href="/papers-index.html">research papers</a>, then examine the <a href="/apgi_protocol_reference.html">empirical protocols</a> and <a href="/how-to-falsify-apgi.html">falsification criteria</a>. These resources describe the proposed model and the conditions under which its claims should be revised or rejected.</p>
 <p>For software integration, use the <a href="https://api.apgiframework.com/docs">canonical API documentation</a>. Research protocols describe experiments; API documentation describes the service contract.</p>
 </section>
+
 <section>
 <h2>Author and public record</h2>
 <p>The research is authored by Dimitry Pesochin. Public identifiers and materials are available through <a href="https://orcid.org/0009-0005-0328-2896">ORCID</a>, the <a href="https://osf.io/t5hcq">OSF project</a>, the <a href="https://osf.io/yk29g">research registration</a> and the <a href="https://doi.org/10.5281/zenodo.21632264">archived v1.0 release</a>. Source repositories are available on <a href="https://github.com/apgiframework">GitHub</a>.</p>
 <p>A research registration is a record of a study plan. It does not establish ethics approval for every pilot or validate an assessment.</p>
 </section>
+
 <section>
 <h2>Scope and questions</h2>
 <p>This site presents research and educational material. It does not provide a clinical diagnosis or treatment recommendation. Assessment outputs should not be used to make medical decisions.</p>
 <p>For research questions, corrections or collaboration enquiries, see the <a href="/contact.html">contact page</a>.</p>
 </section>
+
+<section id="project-repositories">
+<h2>Project repositories</h2>
+<p>The APGI project has separate repositories for research papers, model code, software tools, and the API. Each serves a different purpose; a feature implemented in software is not, by itself, an empirical finding.</p>
+<ul>
+<li><strong>APGI Framework</strong> — Companion code for the paper series, including figure reproduction and protocol materials.</li>
+<li><strong>APGI Implementation</strong> — A Python implementation of APGI dynamics and optional computational extensions. Its implementation features describe software behavior, not established biological mechanisms.</li>
+<li><strong>APGI Validation Framework</strong> — Code for reproducing computational validation methods and falsification tests. The repository states that its bundled data are synthetic and cannot confirm or falsify registered predictions.</li>
+<li><strong>APGI System</strong> — A research and testing platform. Its README distinguishes verified features from planned features; check that status before relying on a capability.</li>
+<li><strong>APGI Research</strong> — A desktop research toolkit for running paradigm simulations, inspecting model dynamics, and reviewing proposed experiment-parameter changes. Simulated results and internal checks do not establish clinical validity or regulatory certification.</li>
+<li><strong>APGI Appendix</strong> — A macOS reference and learning app. It is not a clinical decision aid.</li>
+<li><strong>APGI Explorer</strong> — A macOS self-report app for reflecting on cognitive and emotional processing styles. Its results are exploratory, unvalidated, and not a diagnosis.</li>
+<li><strong>APGI System API</strong> — The service repository for the APGI API. See the <a href="https://api.apgiframework.com/docs">API documentation</a> for its interface and current usage information.</li>
+</ul>
+<p class="muted">For installation, platform requirements, service availability, and release details, consult the relevant repository or its documentation. Repository contents and feature status can change over time.</p>
+</section>
+
+<section id="formal-verification">
+<h2>Formal verification: what it shows</h2>
+<p>APGI-Lean checks mathematical properties of the APGI specification against its registered definitions. Lean proofs cover properties such as bounds, monotonicity, invariance, and conditional results. Some results depend on explicit assumptions; those conditions are part of what a proof establishes.</p>
+<p>The repository also tests numerical implementations of those results, including high-precision reference values, timestep refinement, and parameter recovery using synthetic data. These checks help find inconsistencies in the specification and its implementations.</p>
+<div class="disclaimer">
+<strong>Important:</strong> Formal proofs and software tests do not establish that the model describes the brain, validate an assessment, or confirm an empirical hypothesis. Those questions require empirical research. The repository separates proved, tested, assumed, and empirical claims in its verification overview, traceability matrix, and assumption inventory.
+</div>
+<div class="row" style="margin-top:var(--space-4)">
+<a class="button" href="https://github.com/apgiframework/apgi-lean">Explore APGI-Lean</a>
+<a class="button" href="https://github.com/apgiframework/apgi-lean#verification-overview">Verification overview</a>
+</div>
+</section>
+
+</div>
 </main>
-<footer>
-<nav aria-label="Footer">
+<footer class="site-footer">
+<div class="container row">
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:1rem">
 <a href="/about.html" aria-current="page">About</a>
 <a href="/privacy-policy.html">Privacy Policy</a>
 <a href="/terms-of-service.html">Terms</a>
@@ -66,6 +162,7 @@
 <a href="/accessibility.html">Accessibility</a>
 </nav>
 <p>© 2026 APGI Framework</p>
+</div>
 </footer>
 </body>
 </html>

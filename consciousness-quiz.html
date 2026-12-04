@@ -1,1029 +1,440 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- APGI Consciousness Signature Assessment — Industrial Utilitarian Style
+     Combines 5 screens (intro, 3 quiz sections, results) into one scrollable page.
+     Follows DESIGN.md: JetBrains Mono, industrial gray, steel panels, charcoal controls, amber accents. -->
+<html data-mode="light" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APGI Consciousness Signature Assessment</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ── Reset & Base ─────────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Estimate your APGI consciousness configuration from behavioral and experiential patterns. 3 parameters · 15 questions · model-based estimates." name="description"/>
+<meta content="#e5e7eb" name="theme-color"/>
+<title>Consciousness Signature Assessment · APGI Framework</title>
+<link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<style id="apgi-styles">
+/* APGI Utilitarian — canonical values from DESIGN.md */
 :root {
-  /* Light Neural Glow palette */
-  --bg:          #F7F9FC;
-  --surface:     #FFFFFF;
-  --surface-2:   #F0F4FA;
-  --border:      #DDE3EE;
-  --border-soft: #EBF0F8;
-
-  --ink:         #0E1729;
-  --ink-2:       #2D3A52;
-  --ink-3:       #5C6B87;
-  --ink-4:       #8A96AC;
-
-  /* Semantic parameter colors — print-stable */
-  --blue:        #005A8E;
-  --blue-mid:    #0077BB;
-  --blue-light:  #E6F3FB;
-  --blue-glow:   rgba(0, 90, 142, 0.12);
-
-  --red:         #A3002E;
-  --red-mid:     #CC0038;
-  --red-light:   #FCEEF2;
-  --red-glow:    rgba(163, 0, 46, 0.10);
-
-  --amber:       #8A6400;
-  --amber-mid:   #B38200;
-  --amber-light: #FEF8E6;
-  --amber-glow:  rgba(138, 100, 0, 0.10);
-
-  --purple:      #4B1FA8;
-  --purple-light:#F0EBFF;
-  --purple-glow: rgba(75, 31, 168, 0.12);
-
-  --green:       #006644;
-  --green-light: #E6F5EF;
-
-  /* Typography */
-  --font-display: 'Crimson Pro', Georgia, serif;
-  --font-body:    'Inter', system-ui, sans-serif;
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--ink);
-  min-height: 100vh;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── Layout ──────────────────────────────────────────────────────────────── */
-.shell {
-  max-width: 740px;
-  margin: 0 auto;
-  padding: 0 24px 80px;
-}
-
-/* ── Header ──────────────────────────────────────────────────────────────── */
-.site-header {
-  padding: 40px 0 0;
-  text-align: center;
-  position: relative;
-}
-
-.logo-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.logo-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-.logo-dot:nth-child(1) { background: var(--red);   animation-delay: 0s; }
-.logo-dot:nth-child(2) { background: var(--amber);  animation-delay: 0.3s; }
-.logo-dot:nth-child(3) { background: var(--blue);   animation-delay: 0.6s; }
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50%       { opacity: 1;    transform: scale(1.15); }
-}
-
-.logo-word {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  color: var(--ink-3);
-  text-transform: uppercase;
-}
-
-.hero-equation {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 6vw, 44px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  margin-bottom: 16px;
-}
-
-.eq-pi    { color: var(--red); }
-.eq-eps   { color: var(--amber); }
-.eq-bt    { color: var(--blue); }
-.eq-op    { color: var(--ink-3); font-weight: 400; }
-
-.hero-subtitle {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-style: italic;
-  color: var(--ink-2);
-  margin-bottom: 8px;
-}
-
-.hero-meta {
-  font-size: 13px;
-  color: var(--ink-4);
-  margin-bottom: 40px;
-}
-
-.divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-  margin: 0 -24px 40px;
-}
-
-/* ── Progress ──────────────────────────────────────────────────────────── */
-.progress-wrap {
-  margin-bottom: 36px;
-}
-
-.progress-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--ink-4);
-  margin-bottom: 8px;
-}
-
-.progress-track {
-  height: 3px;
-  background: var(--border-soft);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--red), var(--amber), var(--blue));
-  transition: width 0.5s var(--ease-out);
-  width: 0%;
-}
-
-.section-indicator {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.sec-pip {
-  flex: 1;
-  height: 3px;
-  border-radius: 99px;
-  background: var(--border-soft);
-  transition: background 0.4s ease;
-}
-.sec-pip.active  { background: var(--amber); }
-.sec-pip.done    { background: var(--green); }
-
-/* ── Section badge ───────────────────────────────────────────────────── */
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  border: 1px solid;
-}
-
-.badge-blue   { color: var(--blue);  background: var(--blue-light);  border-color: rgba(0,90,142,0.2); }
-.badge-red    { color: var(--red);   background: var(--red-light);   border-color: rgba(163,0,46,0.2); }
-.badge-amber  { color: var(--amber); background: var(--amber-light); border-color: rgba(138,100,0,0.2); }
-
-.badge-pip {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: pulse-dot 1.8s ease-in-out infinite;
-}
-
-/* ── Question card ───────────────────────────────────────────────────── */
-.question-block {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px 28px 24px;
-  margin-bottom: 16px;
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), border-color 0.2s;
-}
-
-.question-block.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.question-block.answered {
-  border-color: var(--border-soft);
-  background: #FAFBFD;
-}
-
-.q-number {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: 10px;
-}
-
-.q-text {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-  margin-bottom: 22px;
-}
-
-/* ── Likert scale ────────────────────────────────────────────────────── */
-.likert {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.likert-option { display: none; }
-
-.likert-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.likert-btn {
-  width: 100%;
-  aspect-ratio: 1;
-  max-width: 52px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink-3);
-  transition: all 0.18s var(--ease-spring);
-  position: relative;
-  overflow: hidden;
-}
-
-.likert-btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.18s;
-  border-radius: inherit;
-}
-
-.likert-label:hover .likert-btn {
-  border-color: currentColor;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px var(--shadow-color, rgba(0,0,0,0.08));
-}
-
-.likert-text {
-  font-size: 10px;
-  color: var(--ink-4);
-  text-align: center;
-  line-height: 1.3;
-  max-width: 56px;
-}
-
-/* Selected state per section */
-.section-threshold .likert-option:checked + .likert-label .likert-btn {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: white;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 4px 16px var(--blue-glow), 0 2px 6px rgba(0,90,142,0.25);
-}
-
-.section-interoceptive .likert-option:checked + .likert-label .likert-btn {
-  background: var(--red);
-  border-color: var(--red);
-  color: white;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 4px 16px var(--red-glow), 0 2px 6px rgba(163,0,46,0.25);
-}
-
-.section-somatic .likert-option:checked + .likert-label .likert-btn {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: white;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 4px 16px var(--amber-glow), 0 2px 6px rgba(138,100,0,0.25);
-}
-
-/* ── CTA Button ──────────────────────────────────────────────────────── */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  border-radius: 10px;
-  border: none;
-  background: var(--ink);
-  color: white;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s, background 0.18s;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(14,23,41,0.18);
-  background: var(--ink-2);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-.btn-primary:disabled {
-  background: var(--border);
-  color: var(--ink-4);
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 24px;
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: transparent;
-  color: var(--ink-2);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-
-.btn-secondary:hover {
-  border-color: var(--ink-3);
-  background: var(--surface-2);
-}
-
-.btn-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 32px;
-  flex-wrap: wrap;
-}
-
-.answer-count {
-  font-size: 13px;
-  color: var(--ink-4);
-  margin-left: auto;
-}
-
-/* ── Screens ─────────────────────────────────────────────────────────── */
-.screen { display: none; }
-.screen.active { display: block; }
-
-/* ── Intro screen ────────────────────────────────────────────────────── */
-.intro-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 36px;
-  margin-bottom: 24px;
-}
-
-.intro-card h2 {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.intro-card p {
-  font-size: 15px;
-  color: var(--ink-2);
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
-
-.param-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 24px 0;
-  padding: 20px;
-  background: var(--surface-2);
-  border-radius: 10px;
-}
-
-.param-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.param-chip {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.param-label {
-  font-size: 13px;
-  font-weight: 600;
-  flex-shrink: 0;
-  min-width: 80px;
-}
-
-.param-desc {
-  font-size: 13px;
-  color: var(--ink-3);
-}
-
-.disclaimer {
-  font-size: 12px;
-  color: var(--ink-4);
-  line-height: 1.6;
-  padding: 14px 16px;
-  border-radius: 8px;
-  border-left: 3px solid var(--border);
-  background: var(--surface-2);
-}
-
-/* ── Results screen ──────────────────────────────────────────────────── */
-.results-header {
-  text-align: center;
-  padding: 48px 0 36px;
-}
-
-.results-header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 7vw, 48px);
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 8px;
-  line-height: 1.15;
-}
-
-.results-header .subtitle {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-style: italic;
-  color: var(--ink-3);
-  margin-bottom: 32px;
-}
-
-/* Ignition score card */
-.ignition-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 36px;
-  margin-bottom: 20px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.ignition-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--red), var(--amber), var(--blue));
-}
-
-.ignition-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: 16px;
-}
-
-.ignition-equation {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 5vw, 32px);
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.2;
-}
-
-.ignition-score {
-  font-family: var(--font-display);
-  font-size: clamp(52px, 12vw, 80px);
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 8px;
-  position: relative;
-  display: inline-block;
-}
-
-.ignition-score.ignited    { color: var(--purple); }
-.ignition-score.near       { color: var(--amber-mid); }
-.ignition-score.subthreshold { color: var(--ink-3); }
-
-.ignition-status {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.ignition-status.ignited      { color: var(--purple); }
-.ignition-status.near         { color: var(--amber-mid); }
-.ignition-status.subthreshold { color: var(--ink-3); }
-
-.ignition-desc {
-  font-size: 14px;
-  color: var(--ink-3);
-  max-width: 420px;
-  margin: 12px auto 0;
-  line-height: 1.6;
-}
-
-/* Gauge card */
-.gauge-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 28px 32px;
-  margin-bottom: 20px;
-}
-
-.gauge-card-title {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: 24px;
-}
-
-.param-gauge {
-  margin-bottom: 22px;
-}
-
-.param-gauge:last-child { margin-bottom: 0; }
-
-.gauge-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.gauge-name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.gauge-symbol {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-style: italic;
-  color: var(--ink-3);
-  margin-left: 6px;
-}
-
-.gauge-value {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.gauge-track {
-  height: 8px;
-  background: var(--surface-2);
-  border-radius: 99px;
-  overflow: hidden;
-  margin-bottom: 6px;
-  border: 1px solid var(--border-soft);
-}
-
-.gauge-fill {
-  height: 100%;
-  border-radius: 99px;
-  width: 0%;
-  transition: width 1.2s var(--ease-out);
-}
-
-.gauge-subscript {
-  font-size: 12px;
-  color: var(--ink-4);
-  display: flex;
-  justify-content: space-between;
-}
-
-/* Config type card */
-.config-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 28px 32px;
-  margin-bottom: 20px;
-}
-
-.config-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--purple);
-  background: var(--purple-light);
-  border-radius: 6px;
-  padding: 4px 10px;
-  margin-bottom: 12px;
-}
-
-.config-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-
-.config-body {
-  font-size: 14px;
-  color: var(--ink-2);
-  line-height: 1.7;
-  margin-bottom: 16px;
-}
-
-.config-insights {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.insight-row {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 13px;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
-.insight-icon {
-  font-size: 14px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* Mini equation display */
-.mini-eq {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* Spider / radar SVG */
-.radar-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 28px 32px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.radar-title {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: 20px;
-  text-align: left;
-}
-
-#radarSvg {
-  max-width: 280px;
-  width: 100%;
-}
-
-/* Citation line */
-.citation {
-  font-size: 12px;
-  color: var(--ink-4);
-  text-align: center;
-  margin-top: 32px;
-  line-height: 1.7;
-}
-
-.citation a {
-  color: var(--blue);
-  text-decoration: none;
-}
-
-/* ── Animations ──────────────────────────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ignition-flash {
-  0%   { opacity: 0; transform: scale(0.7); }
-  60%  { opacity: 1; transform: scale(1.08); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes score-count {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.animate-in {
-  animation: fadeUp 0.55s var(--ease-out) both;
-}
-
-/* ── Validation message ──────────────────────────────────────────────── */
-.validation-msg {
-  font-size: 13px;
-  color: var(--red);
-  margin-top: 10px;
-  display: none;
-}
-
-/* ── Responsive ──────────────────────────────────────────────────────── */
-@media (max-width: 560px) {
-  .shell { padding: 0 16px 60px; }
-  .intro-card, .gauge-card, .ignition-card, .config-card, .radar-card { padding: 22px 20px; }
-  .likert-btn { font-size: 13px; }
-  .likert-text { display: none; }
+  color-scheme: light;
+  --color-industrial-gray:#e5e7eb; --color-steel-panel:#d1d5db;
+  --color-charcoal-dark:#1f2937; --color-pure-black:#000000;
+  --color-hazard-amber:#f59e0b; --color-text:#1f2937;
+  --color-menu-util:#e5e7eb; --color-dropdown-util:#ffffff;
+  --color-widget-util:#ffffff; --color-widget-hover:#f9fafb;
+  --color-dock-util:#1f2937; --color-window-util:#ffffff;
+  --color-select-surface:#e5e7eb; --color-border-subtle:#9ca3af;
+  --color-border-control:#4b5563; --color-surface-inset:#d1d5db;
+  --color-surface-control:#e5e7eb; --color-surface-control-hover:#9ca3af;
+  --color-text-muted:#4b5563; --color-text-placeholder:#6b7280;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --font-size-body:.75rem; --line-height-body:1.1rem;
+  --font-size-widget-value:1.875rem; --line-height-widget-value:2.25rem;
+  --font-size-section-label:.75rem; --line-height-section-label:1rem;
+  --font-size-detail:11px; --font-size-micro:10px;
+  --space-05:.125rem; --space-1:.25rem; --space-15:.375rem;
+  --space-2:.5rem; --space-25:.625rem; --space-3:.75rem;
+  --space-4:1rem; --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem;
+  --radius-sm:0px; --radius-control:2px; --radius-card:2px;
+  --radius-window:2px; --radius-widget:2px; --radius-pill:0px;
+  --shadow-dropdown:3px 3px 0px #1f2937;
+  --shadow-widget:3px 3px 0px #1f2937;
+  --shadow-dock:3px 3px 0px #1f2937;
+  --shadow-window:5px 5px 0px #1f2937;
+  --panel:var(--color-steel-panel); --body:var(--color-text);
+  --border:var(--color-border-control); --link:var(--color-charcoal-dark);
+  --sans:var(--font-mono); --radius:var(--radius-card); --ink:var(--color-text);
+  /* Parameter colors for the assessment */
+  --param-threshold:#005A8E; --param-interoceptive:#A3002E; --param-somatic:#8A6400;
+  --param-ignited:#4B1FA8;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { font-size:100%; scroll-behavior:smooth; scroll-padding-top:24px; scrollbar-color:var(--color-border-control) var(--color-industrial-gray); }
+body { margin:0; min-height:100vh; color:var(--color-text); font:400 var(--font-size-body)/var(--line-height-body) var(--font-mono); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%231f2937' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%); }
+[hidden] { display:none !important; }
+::selection { background:var(--color-charcoal-dark); color:#ffffff; }
+:focus-visible { outline:2px solid var(--color-charcoal-dark); outline-offset:4px; }
+:where(h1,h2,h3,h4,h5,h6) { color:var(--color-charcoal-dark); font-family:var(--font-mono); font-weight:700; line-height:1.35; letter-spacing:.05em; margin:1.6em 0 .65em; text-wrap:balance; }
+h1 { font-size:2rem; margin-top:0; text-transform:uppercase; }
+h2 { font-size:1.5rem; text-transform:uppercase; }
+h3 { font-size:1.25rem; } h4 { font-size:1rem; } h5 { font-size:.875rem; } h6 { font-size:.75rem; }
+p { max-width:72ch; margin:0 0 var(--space-4); }
+a { color:var(--color-charcoal-dark); text-decoration:underline; text-underline-offset:.23em; }
+a:hover { text-decoration-thickness:2px; }
+small { font-size:var(--font-size-detail); line-height:1.5; }
+:where(small,figcaption,caption,.muted,.text-muted) { color:var(--color-text-muted); }
+strong,b { font-weight:700; } em,i,cite,dfn { font-style:italic; }
+mark { color:var(--color-charcoal-dark); background:var(--color-hazard-amber); padding:.1em .25em; }
+.container { width:min(1200px,calc(100% - 48px)); margin-inline:auto; }
+.stack>*+* { margin-top:var(--space-4); }
+.row,.flex { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-6); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.instrument-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-6); }
+.span-5 { grid-column:span 5; min-width:0; } .span-7 { grid-column:span 7; min-width:0; }
+.card,.panel { background:var(--color-surface-inset); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-3); }
+.widget { background:var(--color-widget-util); border:1.5px solid var(--color-border-control); border-radius:var(--radius-widget); padding:var(--space-4); box-shadow:var(--shadow-widget); }
+.widget:hover { background:var(--color-widget-hover); }
+.window { background:var(--color-window-util); border:2px solid var(--color-charcoal-dark); border-radius:var(--radius-window); box-shadow:var(--shadow-window); }
+.panel>:first-child,.card>:first-child,.widget>:first-child { margin-top:0; }
+.panel>:last-child,.card>:last-child,.widget>:last-child { margin-bottom:0; }
+.widget-value { display:block; font-size:var(--font-size-widget-value); line-height:var(--line-height-widget-value); font-weight:700; letter-spacing:-.02em; }
+.section-label { font-size:var(--font-size-section-label); line-height:var(--line-height-section-label); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.detail { font-size:var(--font-size-detail); } .micro { font-size:var(--font-size-micro); }
+.reading { font-size:1rem; line-height:1.6; }
+.skip-link { position:absolute; top:8px; left:8px; transform:translateY(-200%); padding:12px; background:#ffffff; color:var(--color-charcoal-dark); z-index:99; }
+.skip-link:focus { transform:none; }
+.site-header { background:var(--color-menu-util); border-bottom:2px solid var(--color-charcoal-dark); }
+.site-header .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-6); padding-block:var(--space-4); }
+.brand { display:inline-flex; align-items:center; gap:var(--space-3); font-weight:700; color:var(--color-charcoal-dark); text-decoration:none; }
+.brand img { width:36px; height:36px; object-fit:contain; }
+.site-header nav { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.site-header nav a { display:inline-flex; align-items:center; min-height:44px; }
+.hero { padding-block:var(--space-8); } .hero h1 { max-width:26ch; }
+hgroup p { font-size:1rem; line-height:1.6; max-width:65ch; } .hero .row { margin-top:var(--space-6); }
+.index-nav { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-6); padding-block:var(--space-4); border-block:1.5px solid var(--color-border-control); }
+.index-nav a { display:inline-flex; align-items:center; min-height:32px; }
+main>section { border-top:1.5px solid var(--color-border-control); padding-block:var(--space-8); margin-top:var(--space-6); }
+main>section>header h2 { margin-top:0; } section>header p { margin-bottom:var(--space-6); }
+.site-footer { margin-top:var(--space-8); padding-block:var(--space-6); border-top:2px solid var(--color-charcoal-dark); background:var(--color-dock-util); color:#ffffff; }
+.site-footer .row { justify-content:space-between; } .site-footer p { margin:0; } .site-footer a,.site-footer small { color:#ffffff; }
+.site-footer :focus-visible { outline-color:#ffffff; }
+.tag { display:inline-block; background:var(--color-surface-control); border:1.5px solid var(--color-border-control); border-radius:var(--radius-pill); padding:var(--space-1) var(--space-2); }
+.tag.active { background:var(--color-charcoal-dark); color:#ffffff; }
+.tag-list { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+.status { border:1.5px solid var(--color-border-control); padding:var(--space-3); border-radius:var(--radius-card); margin-top:var(--space-4); background:var(--color-widget-util); }
+.status:empty { display:none; }
+:where(button,input,select,textarea) { font:inherit; color:var(--color-text); border-radius:var(--radius-control); }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]) { display:inline-flex; justify-content:center; align-items:center; gap:var(--space-2); min-height:44px; padding:var(--space-15) var(--space-3); border:1.5px solid var(--color-border-control); border-radius:var(--radius-control); background:var(--color-surface-control); color:var(--color-text); cursor:pointer; font-weight:700; font-family:var(--font-mono); line-height:1.4; text-decoration:none; }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]):hover { background:var(--color-surface-control-hover); }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]):active { transform:translate(1px,1px); }
+button.primary,.button.primary,input[type="submit"] { color:#ffffff; background:var(--color-charcoal-dark); border:1.5px solid var(--color-charcoal-dark); border-top:3px solid var(--color-hazard-amber); }
+button.primary:hover,.button.primary:hover,input[type="submit"]:hover { background:var(--color-pure-black); }
+:where(button,input,select,textarea):disabled { cursor:not-allowed; background:var(--color-steel-panel); color:var(--color-text-muted); transform:none; }
+label { display:block; font-size:var(--font-size-section-label); line-height:var(--line-height-section-label); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:var(--space-2); }
+:where(input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="image"],[type="hidden"],[type="button"],[type="reset"],[type="submit"]),select,textarea) { display:block; width:100%; min-width:0; min-height:44px; padding:var(--space-15) var(--space-3); border:1.5px solid var(--color-border-control); background:#ffffff; }
+input[type="checkbox"],input[type="radio"] { width:20px; height:20px; flex-shrink:0; accent-color:var(--color-charcoal-dark); }
+output { display:block; min-height:1.5em; font-variant-numeric:tabular-nums; }
+:where(progress,meter) { display:block; width:100%; height:20px; accent-color:var(--color-charcoal-dark); margin:var(--space-3) 0; border-radius:var(--radius-control); }
+progress::-webkit-progress-bar { background:var(--color-steel-panel); border:1px solid var(--color-border-control); border-radius:var(--radius-control); }
+progress::-webkit-progress-value { background:var(--color-hazard-amber); border-right:1.5px solid var(--color-charcoal-dark); }
+progress::-moz-progress-bar { background:var(--color-hazard-amber); border:1px solid var(--color-charcoal-dark); }
+@media(max-width:900px) { .grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:768px) {
+  .container { width:calc(100% - 32px); } .grid,.grid-3 { grid-template-columns:minmax(0,1fr); }
+  .instrument-grid { grid-template-columns:minmax(0,1fr); } .span-5,.span-7 { grid-column:1; }
+  input,select,textarea { font-size:1rem; } .hero { padding-block:var(--space-6); }
+  h1 { font-size:1.5rem; } h2 { font-size:1.25rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } button:active,.button:active { transform:none; } }
+@media print {
+  body { background:#ffffff; color:#000000; } .container { width:100%; }
+  .site-header,.index-nav,.skip-link,.no-print { display:none !important; }
+  .site-footer { background:#ffffff; color:#000000; }
+}
+/* Assessment-specific styles */
+.param-chip { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+.param-legend { display:flex; flex-direction:column; gap:var(--space-3); margin:var(--space-4) 0; padding:var(--space-4); background:var(--color-surface-inset); border-radius:var(--radius-card); border:1.5px solid var(--color-border-control); }
+.param-row { display:flex; align-items:flex-start; gap:var(--space-3); }
+.param-label { font-size:var(--font-size-body); font-weight:700; flex-shrink:0; min-width:100px; text-transform:uppercase; letter-spacing:.05em; }
+.param-desc { font-size:var(--font-size-detail); color:var(--color-text-muted); line-height:1.5; }
+.disclaimer { font-size:var(--font-size-detail); color:var(--color-text-muted); line-height:1.6; padding:var(--space-3); border-radius:var(--radius-control); border-left:3px solid var(--color-hazard-amber); background:var(--color-surface-inset); }
+.equation-display { font-family:var(--font-mono); font-size:1.5rem; font-weight:700; letter-spacing:.05em; }
+.eq-pi { color:var(--param-interoceptive); }
+.eq-eps { color:var(--param-somatic); }
+.eq-bt { color:var(--param-threshold); }
+.eq-op { color:var(--color-text-muted); font-weight:400; }
+.progress-section { position:sticky; top:0; background:var(--color-industrial-gray); border-bottom:2px solid var(--color-charcoal-dark); padding:var(--space-3) 0; z-index:10; }
+.progress-track { height:6px; background:var(--color-steel-panel); border-radius:var(--radius-control); overflow:hidden; border:1px solid var(--color-border-control); }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--param-interoceptive),var(--param-somatic),var(--param-threshold)); transition:width 0.4s ease; width:0%; }
+.section-indicator { display:flex; gap:var(--space-2); margin-top:var(--space-2); }
+.sec-pip { flex:1; height:4px; border-radius:var(--radius-control); background:var(--color-steel-panel); border:1px solid var(--color-border-control); transition:background 0.3s ease; }
+.sec-pip.active { background:var(--color-hazard-amber); }
+.sec-pip.done { background:var(--param-threshold); }
+.question-card { background:var(--color-widget-util); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-4); margin-bottom:var(--space-4); box-shadow:var(--shadow-widget); transition:border-color 0.2s, background 0.2s; }
+.question-card.answered { border-color:var(--color-border-subtle); background:var(--color-widget-hover); }
+.question-card:focus-within { border-color:var(--color-charcoal-dark); }
+.q-header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:var(--space-2); }
+.q-number { font-size:var(--font-size-micro); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--color-text-muted); }
+.q-section { font-size:var(--font-size-micro); font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.q-text { font-size:var(--font-size-body); line-height:1.5; color:var(--color-text); margin-bottom:var(--space-4); }
+.likert { display:grid; grid-template-columns:repeat(5,1fr); gap:var(--space-2); }
+.likert-option { position:absolute; opacity:0; pointer-events:none; }
+.likert-label { display:flex; flex-direction:column; align-items:center; gap:var(--space-1); cursor:pointer; }
+.likert-btn { width:100%; min-height:44px; border:1.5px solid var(--color-border-control); background:var(--color-surface-control); display:flex; align-items:center; justify-content:center; font-size:var(--font-size-body); font-weight:700; color:var(--color-text); transition:all 0.15s ease; border-radius:var(--radius-control); }
+.likert-btn:hover { background:var(--color-surface-control-hover); border-color:var(--color-charcoal-dark); }
+.likert-option:checked+.likert-label .likert-btn { background:var(--color-charcoal-dark); border-color:var(--color-charcoal-dark); color:#ffffff; }
+.likert-option:focus-visible+.likert-label .likert-btn { outline:2px solid var(--color-hazard-amber); outline-offset:2px; }
+.likert-text { font-size:var(--font-size-micro); color:var(--color-text-muted); text-align:center; line-height:1.3; }
+.section-threshold .likert-option:checked+.likert-label .likert-btn { background:var(--param-threshold); border-color:var(--param-threshold); }
+.section-interoceptive .likert-option:checked+.likert-label .likert-btn { background:var(--param-interoceptive); border-color:var(--param-interoceptive); }
+.section-somatic .likert-option:checked+.likert-label .likert-btn { background:var(--param-somatic); border-color:var(--param-somatic); }
+.param-gauge { margin-bottom:var(--space-6); }
+.param-gauge:last-child { margin-bottom:0; }
+.gauge-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:var(--space-2); }
+.gauge-name { font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.gauge-value { font-size:var(--font-size-widget-value); font-weight:700; }
+.gauge-track { height:10px; background:var(--color-surface-inset); border-radius:var(--radius-control); overflow:hidden; margin-bottom:var(--space-2); border:1px solid var(--color-border-control); }
+.gauge-fill { height:100%; border-radius:var(--radius-control); width:0%; transition:width 1s ease; }
+.gauge-subscript { font-size:var(--font-size-micro); color:var(--color-text-muted); display:flex; justify-content:space-between; }
+.config-tag { display:inline-block; font-size:var(--font-size-micro); font-weight:700; letter-spacing:.1em; text-transform:uppercase; background:var(--color-surface-inset); border:1.5px solid var(--param-ignited); color:var(--param-ignited); border-radius:var(--radius-control); padding:var(--space-1) var(--space-2); margin-bottom:var(--space-3); }
+.config-title { font-size:1.25rem; margin-bottom:var(--space-3); }
+.config-body { font-size:var(--font-size-body); color:var(--color-text); line-height:1.7; margin-bottom:var(--space-4); }
+.config-insights { display:flex; flex-direction:column; gap:var(--space-2); }
+.insight-row { display:flex; gap:var(--space-2); align-items:flex-start; font-size:var(--font-size-detail); line-height:1.5; }
+.insight-icon { font-size:1rem; flex-shrink:0; }
+.ignition-card { text-align:center; position:relative; overflow:hidden; }
+.ignition-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--param-interoceptive),var(--param-somatic),var(--param-threshold)); }
+.ignition-score { font-size:clamp(3rem,10vw,5rem); font-weight:700; line-height:1; }
+.ignition-score.ignited { color:var(--param-ignited); }
+.ignition-score.near { color:var(--param-somatic); }
+.ignition-score.subthreshold { color:var(--color-text-muted); }
+.ignition-status { font-size:var(--font-size-section-label); font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-top:var(--space-2); }
+.ignition-status.ignited { color:var(--param-ignited); }
+.ignition-status.near { color:var(--param-somatic); }
+.ignition-status.subthreshold { color:var(--color-text-muted); }
+.ignition-desc { font-size:var(--font-size-detail); color:var(--color-text-muted); max-width:60ch; margin:var(--space-3) auto 0; line-height:1.6; }
+#radarSvg { max-width:280px; width:100%; }
+.citation { font-size:var(--font-size-micro); color:var(--color-text-muted); text-align:center; margin-top:var(--space-8); line-height:1.7; }
+.citation a { color:var(--color-charcoal-dark); }
+@media(max-width:560px) {
+  .likert-text { display:none; }
+  .likert-btn { font-size:var(--font-size-detail); }
 }
 </style>
 </head>
 <body>
 
-<div class="shell">
+<a class="skip-link" href="#quiz-section">Skip to assessment</a>
 
-  <!-- SITE HEADER (always visible) -->
-  <header class="site-header">
-    <div class="logo-mark">
-      <span class="logo-dot"></span>
-      <span class="logo-dot"></span>
-      <span class="logo-dot"></span>
-      <span class="logo-word">APGI Framework</span>
-    </div>
-    <div class="hero-equation">
-      <span class="eq-pi">Π</span>
-      <span class="eq-op"> × </span>
-      <span class="eq-eps">|ε|</span>
-      <span class="eq-op"> > </span>
-      <span class="eq-bt">B<sub style="font-size:0.6em">t</sub></span>
-    </div>
-    <p class="hero-subtitle">Consciousness Signature Assessment</p>
-    <p class="hero-meta">3 parameters · 15 questions · ~4 minutes</p>
-  </header>
+<header class="site-header">
+<div class="container bar">
+<a class="brand" href="#top">
+<img alt="" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" width="36"/>
+<span>[APGI]</span>
+</a>
+<nav aria-label="Primary navigation">
+<a href="#intro-section">Introduction</a>
+<a href="#quiz-section">Assessment</a>
+<a href="#results-section">Results</a>
+</nav>
+</div>
+</header>
 
-  <div class="divider"></div>
+<main class="container" id="main-content">
 
-  <!-- ═══════════════════════════════════════════════════════ INTRO SCREEN -->
-  <div id="screen-intro" class="screen active">
+<!-- INTRO SECTION -->
+<section id="intro-section" aria-labelledby="intro-title">
+<header>
+<h1 id="intro-title">Consciousness Signature Assessment</h1>
+<p class="equation-display">
+<span class="eq-pi">Π</span>
+<span class="eq-op"> × </span>
+<span class="eq-eps">|ε|</span>
+<span class="eq-op"> > </span>
+<span class="eq-bt">B<sub style="font-size:0.6em">t</sub></span>
+</p>
+<p class="reading">Estimate your consciousness configuration from behavioral and experiential patterns. 3 parameters · 15 questions · model-based estimates.</p>
+</header>
 
-    <div class="intro-card animate-in">
-      <h2>What is your consciousness configuration?</h2>
-      <p>
-        The APGI framework models awareness as a threshold-crossing event. When precision-weighted
-        prediction errors (<span class="mini-eq"><span class="eq-pi">Π</span><span class="eq-op">×</span><span class="eq-eps">|ε|</span></span>)
-        exceed the dynamic thalamic gate (<span class="eq-bt" style="font-family:var(--font-display);font-weight:600;color:var(--blue)">B<sub style="font-size:0.7em">t</sub></span>),
-        global workspace ignition occurs and conscious access begins.
-      </p>
-      <p>
-        This assessment estimates your three primary parameters from behavioral and experiential
-        patterns. Results are <em>model-based estimates</em>, not clinical measurements.
-      </p>
+<div class="instrument-grid">
+<aside class="widget span-5">
+<h2>Parameters</h2>
+<div class="param-legend">
+<div class="param-row">
+<div class="param-chip" style="background:var(--param-threshold)"></div>
+<span class="param-label" style="color:var(--param-threshold)">Threshold</span>
+<span class="param-desc">How easily your thalamic gate opens (B<sub>t</sub>). Low threshold = heightened sensitivity.</span>
+</div>
+<div class="param-row">
+<div class="param-chip" style="background:var(--param-interoceptive)"></div>
+<span class="param-label" style="color:var(--param-interoceptive)">Interoceptive</span>
+<span class="param-desc">How accurately your brain reads body signals (Π). Higher = stronger precision weighting.</span>
+</div>
+<div class="param-row">
+<div class="param-chip" style="background:var(--param-somatic)"></div>
+<span class="param-label" style="color:var(--param-somatic)">Somatic Bias</span>
+<span class="param-desc">How much prediction error drives awareness (|ε|). Higher = more surprise-driven consciousness.</span>
+</div>
+</div>
+<span class="tag">5 questions per parameter</span>
+</aside>
 
-      <div class="param-legend">
-        <div class="param-row">
-          <div class="param-chip" style="background:var(--blue)"></div>
-          <span class="param-label" style="color:var(--blue)">Threshold</span>
-          <span class="param-desc">How easily your thalamic gate opens (B<sub>t</sub>). Low threshold = heightened sensitivity.</span>
-        </div>
-        <div class="param-row">
-          <div class="param-chip" style="background:var(--red)"></div>
-          <span class="param-label" style="color:var(--red)">Interoceptive</span>
-          <span class="param-desc">How accurately your brain reads body signals (Π). Higher = stronger precision weighting.</span>
-        </div>
-        <div class="param-row">
-          <div class="param-chip" style="background:var(--amber)"></div>
-          <span class="param-label" style="color:var(--amber)">Somatic Bias</span>
-          <span class="param-desc">How much prediction error drives your awareness (|ε|). Higher = more surprise-driven consciousness.</span>
-        </div>
-      </div>
+<div class="card span-7">
+<h2>Model Overview</h2>
+<p>The APGI framework models awareness as a threshold-crossing event. When precision-weighted prediction errors (<span class="eq-pi" style="font-weight:700">Π</span><span class="eq-op">×</span><span class="eq-eps" style="font-weight:700">|ε|</span>) exceed the dynamic thalamic gate (<span class="eq-bt" style="font-weight:700">B<sub style="font-size:0.8em">t</sub></span>), global workspace ignition occurs and conscious access begins.</p>
+<p>This assessment estimates your three primary parameters from self-report behavioral proxies. Results are <em>hypothesis-generating estimates</em>, not clinical measurements.</p>
+<div class="disclaimer">
+<strong>Model integrity notice:</strong> All outputs are derived from self-report behavioral proxies. This is not a diagnostic tool. Interpret as: configuration, not measurement.
+</div>
+<div class="row" style="margin-top:var(--space-4)">
+<a class="button primary" href="#quiz-section">Begin Assessment</a>
+</div>
+</div>
+</div>
+</section>
 
-      <div class="disclaimer">
-        <strong>Model integrity notice:</strong> All outputs are hypothesis-generating estimates derived from
-        self-report behavioral proxies. This is not a diagnostic tool. Interpret as:
-        configuration, not measurement.
-      </div>
-    </div>
+<!-- QUIZ SECTION -->
+<section id="quiz-section" aria-labelledby="quiz-title">
+<header>
+<h2 id="quiz-title">Assessment Questions</h2>
+<p>Answer all 15 questions. Each parameter section has 5 questions. Your progress is tracked above.</p>
+</header>
 
-    <div class="btn-row" style="justify-content:center; margin-top:0">
-      <button class="btn-primary" onclick="startQuiz()">
-        Begin Assessment
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
+<!-- Progress bar (sticky) -->
+<div class="progress-section" id="progressBar">
+<div class="row" style="justify-content:space-between;margin-bottom:var(--space-2)">
+<span class="section-label" id="progressLabel">0 of 15 answered</span>
+<span id="progressPct">0%</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="section-indicator">
+<div class="sec-pip" id="pip0" title="Threshold questions"></div>
+<div class="sec-pip" id="pip1" title="Interoceptive questions"></div>
+<div class="sec-pip" id="pip2" title="Somatic questions"></div>
+</div>
+</div>
 
-  </div><!-- /screen-intro -->
+<!-- Questions container -->
+<div id="questionsContainer"></div>
 
+<output aria-live="polite" class="status" id="validationMsg" style="display:none">
+Please answer all questions before viewing results.
+</output>
 
-  <!-- ═══════════════════════════════════════════════════════ QUIZ SCREEN -->
-  <div id="screen-quiz" class="screen">
+<div class="row" style="margin-top:var(--space-6)">
+<button class="primary" id="btnViewResults" onclick="checkAndShowResults()" disabled>
+View My Signature
+</button>
+<span id="answerCount" style="margin-left:auto;font-size:var(--font-size-detail);color:var(--color-text-muted)">0/15 answered</span>
+</div>
+</section>
 
-    <div class="progress-wrap">
-      <div class="progress-labels">
-        <span id="progressLabel">Question 1 of 15</span>
-        <span id="progressPct">0%</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="section-indicator">
-        <div class="sec-pip" id="pip0"></div>
-        <div class="sec-pip" id="pip1"></div>
-        <div class="sec-pip" id="pip2"></div>
-      </div>
-    </div>
+<!-- RESULTS SECTION -->
+<section id="results-section" aria-labelledby="results-title">
+<header>
+<h2 id="results-title">Your Consciousness Signature</h2>
+<p>System configuration complete. Your parameter estimates are below.</p>
+</header>
 
-    <div id="questionsContainer"></div>
+<!-- Ignition score -->
+<div class="widget ignition-card">
+<span class="section-label">APGI Ignition Score</span>
+<div class="equation-display" style="margin:var(--space-4) 0">
+<span class="eq-pi">Π</span>
+<span class="eq-op"> × </span>
+<span class="eq-eps">|ε|</span>
+<span id="ignitionOperator" class="eq-op"> ≈ </span>
+<span class="eq-bt">B<sub style="font-size:0.6em">t</sub></span>
+</div>
+<div class="ignition-score" id="ignitionScore">—</div>
+<div class="ignition-status" id="ignitionStatus">Calculating…</div>
+<p class="ignition-desc" id="ignitionDesc"></p>
+</div>
 
-    <div id="validationMsg" class="validation-msg">
-      Please answer all questions in this section before continuing.
-    </div>
+<!-- Parameter gauges -->
+<div class="grid">
+<div class="card">
+<h3 style="color:var(--param-threshold);margin-top:0">Threshold Sensitivity</h3>
+<p style="font-size:var(--font-size-detail);color:var(--color-text-muted)">B<sub>t</sub> — How easily your thalamic gate opens to signals.</p>
+<div class="param-gauge">
+<div class="gauge-header">
+<span class="gauge-name">Reading</span>
+<span class="gauge-value" style="color:var(--param-threshold)" id="valBt">0</span>
+</div>
+<div class="gauge-track">
+<div class="gauge-fill" id="fillBt" style="background:linear-gradient(90deg,#005A8E,#0099DD)"></div>
+</div>
+<div class="gauge-subscript">
+<span>Low sensitivity</span>
+<span>High sensitivity</span>
+</div>
+</div>
+</div>
 
-    <div class="btn-row">
-      <button class="btn-secondary" id="btnBack" onclick="prevSection()" style="display:none">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 12L3 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Back
-      </button>
-      <button class="btn-primary" id="btnNext" onclick="nextSection()">
-        Continue
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <span class="answer-count" id="answerCount"></span>
-    </div>
+<div class="card">
+<h3 style="color:var(--param-interoceptive);margin-top:0">Interoceptive Accuracy</h3>
+<p style="font-size:var(--font-size-detail);color:var(--color-text-muted)">Π — How precisely your brain reads body signals.</p>
+<div class="param-gauge">
+<div class="gauge-header">
+<span class="gauge-name">Reading</span>
+<span class="gauge-value" style="color:var(--param-interoceptive)" id="valPi">0</span>
+</div>
+<div class="gauge-track">
+<div class="gauge-fill" id="fillPi" style="background:linear-gradient(90deg,#A3002E,#E0004A)"></div>
+</div>
+<div class="gauge-subscript">
+<span>Low accuracy</span>
+<span>High accuracy</span>
+</div>
+</div>
+</div>
+</div>
 
-  </div><!-- /screen-quiz -->
+<div class="card" style="margin-top:var(--space-6)">
+<h3 style="color:var(--param-somatic);margin-top:0">Somatic Bias</h3>
+<p style="font-size:var(--font-size-detail);color:var(--color-text-muted)">|ε| — How much prediction error drives your awareness.</p>
+<div class="param-gauge">
+<div class="gauge-header">
+<span class="gauge-name">Reading</span>
+<span class="gauge-value" style="color:var(--param-somatic)" id="valEps">0</span>
+</div>
+<div class="gauge-track">
+<div class="gauge-fill" id="fillEps" style="background:linear-gradient(90deg,#8A6400,#C99200)"></div>
+</div>
+<div class="gauge-subscript">
+<span>Low error drive</span>
+<span>High error drive</span>
+</div>
+</div>
+</div>
 
+<!-- Radar chart -->
+<div class="widget" style="margin-top:var(--space-6)">
+<h3 style="margin-top:0">Signature Profile</h3>
+<svg id="radarSvg" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" aria-label="Radar chart showing your three parameter scores" role="img"></svg>
+</div>
 
-  <!-- ═══════════════════════════════════════════════════════ RESULTS SCREEN -->
-  <div id="screen-results" class="screen">
+<!-- Configuration type -->
+<div class="card" style="margin-top:var(--space-6)">
+<div class="config-tag">Configuration Type</div>
+<h3 class="config-title" id="configTitle">—</h3>
+<p class="config-body" id="configBody"></p>
+<div class="config-insights" id="configInsights"></div>
+</div>
 
-    <div class="results-header animate-in">
-      <h1>Your Consciousness<br>Signature</h1>
-      <p class="subtitle">System configuration complete</p>
-    </div>
+<div class="row" style="justify-content:center;margin-top:var(--space-6)">
+<button class="primary" onclick="restartQuiz()">
+Retake Assessment
+</button>
+</div>
 
-    <!-- Ignition score -->
-    <div class="ignition-card animate-in" style="animation-delay:0.1s">
-      <div class="ignition-label">APGI Ignition Score</div>
-      <div class="ignition-equation">
-        <span class="eq-pi">Π</span>
-        <span class="eq-op"> × </span>
-        <span class="eq-eps">|ε|</span>
-        <span class="eq-op"> </span>
-        <span id="ignitionOperator" style="color:var(--ink-3)">≈</span>
-        <span class="eq-op"> </span>
-        <span class="eq-bt">B<sub style="font-size:0.6em">t</sub></span>
-      </div>
-      <div class="ignition-score" id="ignitionScore">—</div>
-      <div class="ignition-status" id="ignitionStatus">Calculating…</div>
-      <p class="ignition-desc" id="ignitionDesc"></p>
-    </div>
+<p class="citation">
+Based on the APGI Framework — Pesochin, D. (2026).<br>
+<em>A Mathematical Model of Consciousness as Threshold Crossing.</em><br>
+Model estimates only. Not a clinical instrument.
+</p>
+</section>
 
-    <!-- Parameter gauges -->
-    <div class="gauge-card animate-in" style="animation-delay:0.2s">
-      <div class="gauge-card-title">Parameter Readings</div>
+</main>
 
-      <div class="param-gauge">
-        <div class="gauge-header">
-          <div>
-            <span class="gauge-name" style="color:var(--blue)">Threshold Sensitivity</span>
-            <span class="gauge-symbol">B<sub style="font-size:0.7em">t</sub></span>
-          </div>
-          <span class="gauge-value" style="color:var(--blue)" id="valBt">0</span>
-        </div>
-        <div class="gauge-track">
-          <div class="gauge-fill" id="fillBt" style="background:linear-gradient(90deg,#005A8E,#0099DD)"></div>
-        </div>
-        <div class="gauge-subscript">
-          <span>Low sensitivity</span>
-          <span>High sensitivity</span>
-        </div>
-      </div>
-
-      <div class="param-gauge">
-        <div class="gauge-header">
-          <div>
-            <span class="gauge-name" style="color:var(--red)">Interoceptive Accuracy</span>
-            <span class="gauge-symbol">Π</span>
-          </div>
-          <span class="gauge-value" style="color:var(--red)" id="valPi">0</span>
-        </div>
-        <div class="gauge-track">
-          <div class="gauge-fill" id="fillPi" style="background:linear-gradient(90deg,#A3002E,#E0004A)"></div>
-        </div>
-        <div class="gauge-subscript">
-          <span>Low accuracy</span>
-          <span>High accuracy</span>
-        </div>
-      </div>
-
-      <div class="param-gauge">
-        <div class="gauge-header">
-          <div>
-            <span class="gauge-name" style="color:var(--amber)">Somatic Bias</span>
-            <span class="gauge-symbol">|ε|</span>
-          </div>
-          <span class="gauge-value" style="color:var(--amber)" id="valEps">0</span>
-        </div>
-        <div class="gauge-track">
-          <div class="gauge-fill" id="fillEps" style="background:linear-gradient(90deg,#8A6400,#C99200)"></div>
-        </div>
-        <div class="gauge-subscript">
-          <span>Low error drive</span>
-          <span>High error drive</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Radar -->
-    <div class="radar-card animate-in" style="animation-delay:0.25s">
-      <div class="radar-title">Signature Profile</div>
-      <svg id="radarSvg" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" aria-label="Radar chart showing your three parameter scores"></svg>
-    </div>
-
-    <!-- Configuration type -->
-    <div class="config-card animate-in" style="animation-delay:0.3s">
-      <div class="config-tag">Configuration Type</div>
-      <div class="config-title" id="configTitle">—</div>
-      <div class="config-body" id="configBody"></div>
-      <div class="config-insights" id="configInsights"></div>
-    </div>
-
-    <div class="btn-row" style="justify-content:center; margin-top:32px">
-      <button class="btn-primary" onclick="restartQuiz()">
-        Retake Assessment
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 8A5.5 5.5 0 1 1 8 2.5c1.7 0 3.2.77 4.24 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 2l.5 2.5L10 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-
-    <p class="citation">
-      Based on the APGI Framework — Pesochin, D. (2026).<br>
-      <em>A Mathematical Model of Consciousness as Threshold Crossing.</em><br>
-      Model estimates only. Not a clinical instrument.
-    </p>
-
-  </div><!-- /screen-results -->
-
-</div><!-- /shell -->
+<footer class="site-footer">
+<div class="container row">
+<p>
+<strong>[APGI]</strong><br>
+<small>Industrial Utilitarian · Consciousness Signature Assessment</small>
+</p>
+<div class="row">
+<a href="#intro-section">Back to introduction</a>
+</div>
+</div>
+</footer>
 
 <script>
 /* ════════════════════════════════════════════════════════════════
-   APGI CONSCIOUSNESS QUIZ — ENGINE
+   APGI CONSCIOUSNESS QUIZ — ENGINE (Single Page)
    ════════════════════════════════════════════════════════════════ */
 
 const SECTIONS = [
@@ -1032,8 +443,7 @@ const SECTIONS = [
     param: 'bt',
     label: 'Threshold Sensitivity',
     symbol: 'Bₜ',
-    color: 'blue',
-    badgeClass: 'badge-blue',
+    color: 'var(--param-threshold)',
     sectionClass: 'section-threshold',
     intro: 'The thalamic gate — how easily signals cross into conscious awareness.',
     questions: [
@@ -1049,8 +459,7 @@ const SECTIONS = [
     param: 'pi',
     label: 'Interoceptive Accuracy',
     symbol: 'Π',
-    color: 'red',
-    badgeClass: 'badge-red',
+    color: 'var(--param-interoceptive)',
     sectionClass: 'section-interoceptive',
     intro: 'How precisely your brain reads and weights signals from inside your body.',
     questions: [
@@ -1066,8 +475,7 @@ const SECTIONS = [
     param: 'eps',
     label: 'Somatic Bias',
     symbol: '|ε|',
-    color: 'amber',
-    badgeClass: 'badge-amber',
+    color: 'var(--param-somatic)',
     sectionClass: 'section-somatic',
     intro: 'The prediction error signal — how much surprise and mismatch drive your awareness.',
     questions: [
@@ -1082,169 +490,116 @@ const SECTIONS = [
 
 const SCALE_LABELS = ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'];
 
-let currentSection = 0;
 let answers = { bt: [], pi: [], eps: [] };
 let scores  = { bt: 0, pi: 0, eps: 0 };
 
-/* ── Screens ──────────────────────────────────────────────────────────── */
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
+/* ── Initialize ───────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllQuestions();
+  updateProgress();
+});
 
-/* ── Start ────────────────────────────────────────────────────────────── */
-function startQuiz() {
-  currentSection = 0;
-  answers = { bt: [], pi: [], eps: [] };
-  renderSection();
-  showScreen('screen-quiz');
-}
-
-/* ── Render section ───────────────────────────────────────────────────── */
-function renderSection() {
-  const sec = SECTIONS[currentSection];
+/* ── Render all questions on one page ─────────────────────────────────── */
+function renderAllQuestions() {
   const container = document.getElementById('questionsContainer');
   container.innerHTML = '';
-
-  // Badge
-  const badge = document.createElement('div');
-  badge.className = `section-badge ${sec.badgeClass}`;
-  badge.innerHTML = `<span class="badge-pip"></span> ${sec.symbol} — ${sec.label}`;
-  container.appendChild(badge);
-
-  // Intro line
-  const intro = document.createElement('p');
-  intro.style.cssText = 'font-size:14px;color:var(--ink-3);margin-bottom:20px;line-height:1.6;';
-  intro.textContent = sec.intro;
-  container.appendChild(intro);
-
-  const param = sec.param;
-  const savedAnswers = answers[param];
-
-  sec.questions.forEach((qText, qi) => {
-    const globalIdx = currentSection * 5 + qi + 1;
-    const block = document.createElement('div');
-    block.className = `question-block ${sec.sectionClass}`;
-    block.id = `qblock-${qi}`;
-
-    const savedVal = savedAnswers[qi] !== undefined ? savedAnswers[qi] : null;
-
-    block.innerHTML = `
-      <div class="q-number">Q${globalIdx} / 15</div>
-      <div class="q-text">${qText}</div>
-      <div class="likert" role="radiogroup" aria-label="${qText}">
-        ${SCALE_LABELS.map((label, vi) => {
-          const val = vi + 1;
-          const checked = savedVal === val ? 'checked' : '';
-          return `
-            <input type="radio" class="likert-option"
-                   name="q_${sec.id}_${qi}" id="q_${sec.id}_${qi}_${vi}"
-                   value="${val}" ${checked}
-                   onchange="onAnswer('${param}', ${qi}, ${val})">
-            <label class="likert-label" for="q_${sec.id}_${qi}_${vi}">
-              <div class="likert-btn">${val}</div>
-              <span class="likert-text">${label}</span>
-            </label>`;
-        }).join('')}
-      </div>`;
-
-    if (savedVal !== null) block.classList.add('answered');
-    container.appendChild(block);
-
-    // Staggered reveal
-    setTimeout(() => block.classList.add('visible'), qi * 80 + 60);
+  
+  let globalIdx = 0;
+  
+  SECTIONS.forEach((sec, secIdx) => {
+    // Section header
+    const sectionHeader = document.createElement('div');
+    sectionHeader.className = 'card';
+    sectionHeader.style.marginBottom = 'var(--space-4)';
+    sectionHeader.innerHTML = `
+      <h3 style="color:${sec.color};margin-top:0">${sec.symbol} — ${sec.label}</h3>
+      <p style="font-size:var(--font-size-detail);color:var(--color-text-muted);margin-bottom:0">${sec.intro}</p>
+    `;
+    container.appendChild(sectionHeader);
+    
+    // Questions for this section
+    sec.questions.forEach((qText, qi) => {
+      globalIdx++;
+      const qCard = document.createElement('div');
+      qCard.className = `question-card ${sec.sectionClass}`;
+      qCard.id = `qblock-${sec.id}-${qi}`;
+      
+      const savedVal = answers[sec.param][qi] !== undefined ? answers[sec.param][qi] : null;
+      
+      qCard.innerHTML = `
+        <div class="q-header">
+          <span class="q-number">Q${globalIdx} / 15</span>
+          <span class="q-section" style="color:${sec.color}">${sec.symbol}</span>
+        </div>
+        <div class="q-text">${qText}</div>
+        <div class="likert" role="radiogroup" aria-label="${qText}">
+          ${SCALE_LABELS.map((label, vi) => {
+            const val = vi + 1;
+            const checked = savedVal === val ? 'checked' : '';
+            return `
+              <input type="radio" class="likert-option"
+                     name="q_${sec.id}_${qi}" id="q_${sec.id}_${qi}_${vi}"
+                     value="${val}" ${checked}
+                     onchange="onAnswer('${sec.param}', ${qi}, ${val})">
+              <label class="likert-label" for="q_${sec.id}_${qi}_${vi}">
+                <div class="likert-btn">${val}</div>
+                <span class="likert-text">${label}</span>
+              </label>`;
+          }).join('')}
+        </div>`;
+      
+      if (savedVal !== null) qCard.classList.add('answered');
+      container.appendChild(qCard);
+    });
   });
-
-  updateProgress();
-  updateNav();
-  document.getElementById('validationMsg').style.display = 'none';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ── Answer handler ───────────────────────────────────────────────────── */
 function onAnswer(param, qi, val) {
   answers[param][qi] = val;
-  const block = document.getElementById(`qblock-${qi}`);
-  if (block) block.classList.add('answered');
-  updateAnswerCount();
+  const card = document.getElementById(`qblock-${SECTIONS.find(s => s.param === param).id}-${qi}`);
+  if (card) card.classList.add('answered');
+  updateProgress();
 }
 
-/* ── Navigation ───────────────────────────────────────────────────────── */
-function nextSection() {
-  const sec = SECTIONS[currentSection];
-  const param = sec.param;
-  const answered = (answers[param] || []).filter(v => v !== undefined).length;
-
-  if (answered < 5) {
-    document.getElementById('validationMsg').style.display = 'block';
-    // Highlight unanswered
-    sec.questions.forEach((_, qi) => {
-      if (answers[param][qi] === undefined) {
-        const block = document.getElementById(`qblock-${qi}`);
-        if (block) {
-          block.style.borderColor = 'rgba(163,0,46,0.35)';
-          block.style.background = 'rgba(163,0,46,0.03)';
-          setTimeout(() => {
-            block.style.borderColor = '';
-            block.style.background = '';
-          }, 2000);
-        }
-      }
-    });
-    return;
-  }
-
-  document.getElementById('validationMsg').style.display = 'none';
-
-  if (currentSection < 2) {
-    currentSection++;
-    renderSection();
-  } else {
-    computeResults();
-    showScreen('screen-results');
-    renderResults();
-  }
-}
-
-function prevSection() {
-  if (currentSection > 0) {
-    currentSection--;
-    renderSection();
-  }
-}
-
-/* ── Progress ─────────────────────────────────────────────────────────── */
+/* ── Progress tracking ───────────────────────────────────────────────── */
 function updateProgress() {
   const answered = Object.values(answers).flat().filter(v => v !== undefined).length;
   const pct = Math.round((answered / 15) * 100);
+  
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressPct').textContent = pct + '%';
-  document.getElementById('progressLabel').textContent =
-    `Section ${currentSection + 1} of 3 — ${SECTIONS[currentSection].label}`;
-
-  [0,1,2].forEach(i => {
+  document.getElementById('progressLabel').textContent = `${answered} of 15 answered`;
+  document.getElementById('answerCount').textContent = `${answered}/15 answered`;
+  
+  // Section pips
+  SECTIONS.forEach((sec, i) => {
     const pip = document.getElementById('pip' + i);
-    if (i < currentSection) pip.className = 'sec-pip done';
-    else if (i === currentSection) pip.className = 'sec-pip active';
+    const secAnswered = (answers[sec.param] || []).filter(v => v !== undefined).length;
+    if (secAnswered === 5) pip.className = 'sec-pip done';
+    else if (secAnswered > 0) pip.className = 'sec-pip active';
     else pip.className = 'sec-pip';
   });
-
-  updateAnswerCount();
+  
+  // Enable/disable results button
+  document.getElementById('btnViewResults').disabled = answered < 15;
 }
 
-function updateAnswerCount() {
-  const sec = SECTIONS[currentSection];
-  const count = (answers[sec.param] || []).filter(v => v !== undefined).length;
-  document.getElementById('answerCount').textContent = `${count}/5 answered`;
-}
-
-function updateNav() {
-  document.getElementById('btnBack').style.display = currentSection > 0 ? '' : 'none';
-  const isLast = currentSection === 2;
-  const btnNext = document.getElementById('btnNext');
-  btnNext.innerHTML = isLast
-    ? 'View My Signature <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    : 'Continue <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* ── Check and show results ───────────────────────────────────────────── */
+function checkAndShowResults() {
+  const answered = Object.values(answers).flat().filter(v => v !== undefined).length;
+  if (answered < 15) {
+    document.getElementById('validationMsg').style.display = 'block';
+    document.getElementById('validationMsg').textContent = `Please answer all 15 questions. You have answered ${answered}.`;
+    return;
+  }
+  
+  document.getElementById('validationMsg').style.display = 'none';
+  computeResults();
+  renderResults();
+  
+  // Scroll to results
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
 }
 
 /* ── Compute scores ───────────────────────────────────────────────────── */
@@ -1256,13 +611,10 @@ function computeResults() {
   scores.pi  = toPercent(avg(answers.pi));
   scores.eps = toPercent(avg(answers.eps));
 
-  // Π × |ε| > Bₜ
-  // Normalize to 0–1, compute product, compare to threshold
   const piN  = scores.pi  / 100;
   const epsN = scores.eps / 100;
   const btN  = scores.bt  / 100;
 
-  // Ignition margin: (pi * eps) / bt — clamped & scaled to 0–100
   const rawIgnition = btN > 0 ? (piN * epsN) / btN : piN * epsN;
   scores.ignition   = Math.min(Math.round(rawIgnition * 100), 100);
   scores.ignited    = (piN * epsN) > btN;
@@ -1282,17 +634,14 @@ function renderResults() {
       setTimeout(() => {
         document.getElementById(fillId).style.width = score + '%';
         animateNumber(valId, score);
-      }, i * 180);
+      }, i * 150);
     });
-  }, 300);
+  }, 200);
 
   // Ignition score
   setTimeout(() => {
     const el = document.getElementById('ignitionScore');
-    el.style.animation = 'ignition-flash 0.7s var(--ease-spring) both';
-    animateNumber('ignitionScore', scores.ignition, () => {
-      el.textContent = scores.ignition;
-    });
+    animateNumber('ignitionScore', scores.ignition);
 
     const operator = document.getElementById('ignitionOperator');
     const status   = document.getElementById('ignitionStatus');
@@ -1302,45 +651,40 @@ function renderResults() {
       el.className = 'ignition-score ignited';
       status.className = 'ignition-status ignited';
       operator.textContent = '>';
-      operator.style.color = 'var(--purple)';
       status.textContent = 'Global Workspace Ignited';
       desc.textContent = 'Your precision-weighted prediction errors exceed your threshold gate. The system is broadcasting — conscious access is active and expansive.';
     } else if (scores.ignition >= 40) {
       el.className = 'ignition-score near';
       status.className = 'ignition-status near';
       operator.textContent = '≈';
-      operator.style.color = 'var(--amber-mid)';
       status.textContent = 'Near-Threshold State';
       desc.textContent = 'Your signal is approaching the gate. Conscious access is intermittent — the system fires selectively under sufficient error or precision.';
     } else {
       el.className = 'ignition-score subthreshold';
       status.className = 'ignition-status subthreshold';
       operator.textContent = '<';
-      operator.style.color = 'var(--ink-3)';
       status.textContent = 'Sub-Threshold Configuration';
       desc.textContent = 'Your threshold gate suppresses most signals before broadcast. The system is stable and selective — conscious access requires strong, unexpected input.';
     }
-  }, 600);
+  }, 400);
 
   // Radar
-  setTimeout(() => drawRadar(), 500);
+  setTimeout(() => drawRadar(), 300);
 
   // Config type
   renderConfigType();
 }
 
 /* ── Number animation ─────────────────────────────────────────────────── */
-function animateNumber(elId, target, cb) {
+function animateNumber(elId, target) {
   const el = document.getElementById(elId);
-  const duration = 900;
+  const duration = 800;
   const start = performance.now();
-  const from = 0;
   function step(now) {
     const t = Math.min((now - start) / duration, 1);
     const ease = 1 - Math.pow(1 - t, 3);
-    el.textContent = Math.round(from + (target - from) * ease);
+    el.textContent = Math.round(target * ease);
     if (t < 1) requestAnimationFrame(step);
-    else if (cb) cb();
   }
   requestAnimationFrame(step);
 }
@@ -1352,8 +696,6 @@ function drawRadar() {
   const labels = ['Threshold\nSensitivity', 'Interoceptive\nAccuracy', 'Somatic\nBias'];
   const colors  = ['#005A8E', '#A3002E', '#8A6400'];
   const vals    = [scores.bt / 100, scores.pi / 100, scores.eps / 100];
-
-  // 3 axes at 120° intervals, starting at top
   const angles = [-90, 30, 150].map(d => d * Math.PI / 180);
 
   function pt(r, i) {
@@ -1365,43 +707,30 @@ function drawRadar() {
   // Grid rings
   [0.25, 0.5, 0.75, 1].forEach(frac => {
     const pts = angles.map((_, i) => pt(R * frac, i));
-    html += `<polygon points="${pts.map(p => p.join(',')).join(' ')}"
-      fill="none" stroke="#DDE3EE" stroke-width="${frac === 1 ? 1.2 : 0.7}" opacity="0.8"/>`;
+    html += `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#9ca3af" stroke-width="${frac === 1 ? 1.2 : 0.7}" opacity="0.6"/>`;
   });
 
   // Axes
   angles.forEach((_, i) => {
     const [x, y] = pt(R, i);
-    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#DDE3EE" stroke-width="0.8"/>`;
+    html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#9ca3af" stroke-width="0.8"/>`;
   });
 
   // Data polygon
   const dataPts = vals.map((v, i) => pt(R * v, i));
-  html += `<polygon points="${dataPts.map(p => p.join(',')).join(' ')}"
-    fill="rgba(75,31,168,0.08)" stroke="#4B1FA8" stroke-width="1.8" stroke-linejoin="round"/>`;
+  html += `<polygon points="${dataPts.map(p => p.join(',')).join(' ')}" fill="rgba(75,31,168,0.15)" stroke="#4B1FA8" stroke-width="2" stroke-linejoin="round"/>`;
 
   // Data points
   dataPts.forEach(([x, y], i) => {
-    html += `<circle cx="${x}" cy="${y}" r="5" fill="${colors[i]}" stroke="white" stroke-width="1.5"/>`;
+    html += `<circle cx="${x}" cy="${y}" r="6" fill="${colors[i]}" stroke="#ffffff" stroke-width="2"/>`;
   });
 
   // Labels
   labels.forEach((label, i) => {
-    const [x, y] = pt(R + 22, i);
+    const [x, y] = pt(R + 24, i);
     const parts = label.split('\n');
     const anchor = x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle';
-    const dy0 = parts.length > 1 ? -7 : 0;
-    html += `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Inter,sans-serif"
-      font-size="10" font-weight="600" fill="${colors[i]}">
-      ${parts.map((p, j) => `<tspan x="${x}" dy="${j === 0 ? dy0 : 13}">${p}</tspan>`).join('')}
-    </text>`;
-  });
-
-  // Score labels at axis tips
-  vals.forEach((v, i) => {
-    const [x, y] = pt(R * v - 14, i);
-    html += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="Inter,sans-serif"
-      font-size="9" font-weight="700" fill="${colors[i]}">${Math.round(v * 100)}</text>`;
+    html += `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="${colors[i]}">${parts.map((p, j) => `<tspan x="${x}" dy="${j === 0 ? -7 : 13}">${p}</tspan>`).join('')}</text>`;
   });
 
   svg.innerHTML = html;
@@ -1470,7 +799,7 @@ const CONFIG_TYPES = [
     ],
   },
   {
-    test: () => true, // catch-all
+    test: () => true,
     title: 'Mixed Signature Configuration',
     body: 'Your parameters show a distinctive mixed profile — no single axis dominates. The system is context-sensitive, modulating threshold and precision dynamically depending on situational demands.',
     insights: [
@@ -1495,11 +824,12 @@ function renderConfigType() {
 
 /* ── Restart ──────────────────────────────────────────────────────────── */
 function restartQuiz() {
-  currentSection = 0;
   answers = { bt: [], pi: [], eps: [] };
   scores  = { bt: 0, pi: 0, eps: 0 };
-  showScreen('screen-intro');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderAllQuestions();
+  updateProgress();
+  document.getElementById('results-section').scrollIntoView({ behavior: 'instant' });
+  document.getElementById('intro-section').scrollIntoView({ behavior: 'smooth' });
 }
 </script>
 </body>

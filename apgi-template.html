@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<!-- APGI TEMPLATE — follows DESIGN.md
+     Copy this file or use Download clean starter.
+     Keep: metadata, #apgi-styles, and #apgi-core.
+     Replace: project metadata, navigation, sample content, and form handlers.
+     Remove: demo-only sections and #apgi-demo when building a project.
+     The specified palette is light; no dark-mode override or storage is required.
+     JetBrains Mono is loaded from Google Fonts; self-host for exact offline fonts. -->
+<html data-mode="light" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="A portable APGI project starter following DESIGN.md: JetBrains Mono, industrial gray, steel panels, charcoal controls, amber accents, and a responsive 12-column workspace." name="description"/>
+  <meta content="#e5e7eb" name="theme-color"/>
+  <title>
+   [APGI] · Project Template
+  </title>
+  <link href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" rel="icon" type="image/png"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+  <style id="apgi-styles">
+   /* APGI Utilitarian — canonical values from DESIGN.md.
+   Keep this block when copying the template. Layout helpers follow the element defaults.
+   The only gradient is the specified wallpaper; all component surfaces are solid. */
+:root {
+  color-scheme: light;
+  --color-industrial-gray:#e5e7eb; --color-steel-panel:#d1d5db;
+  --color-charcoal-dark:#1f2937; --color-pure-black:#000000;
+  --color-hazard-amber:#f59e0b; --color-text:#1f2937;
+  --color-menu-util:#e5e7eb; --color-dropdown-util:#ffffff;
+  --color-widget-util:#ffffff; --color-widget-hover:#f9fafb;
+  --color-dock-util:#1f2937; --color-window-util:#ffffff;
+  --color-select-surface:#e5e7eb; --color-border-subtle:#9ca3af;
+  --color-border-control:#4b5563; --color-surface-inset:#d1d5db;
+  --color-surface-control:#e5e7eb; --color-surface-control-hover:#9ca3af;
+  --color-text-muted:#4b5563; --color-text-placeholder:#6b7280;
+  /* Optional sphere accents; use only with named, labeled sphere content. */
+  --sphere-body:#1f2937; --sphere-mind:#374151; --sphere-actions:#d97706;
+  --sphere-relations:#dc2626; --sphere-meaning:#0284c7; --sphere-environment:#52525b;
+  --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --font-size-body:.75rem; --line-height-body:1.1rem;
+  --font-size-widget-value:1.875rem; --line-height-widget-value:2.25rem;
+  --font-size-section-label:.75rem; --line-height-section-label:1rem;
+  --font-size-detail:11px; --font-size-micro:10px;
+  --space-05:.125rem; --space-1:.25rem; --space-15:.375rem;
+  --space-2:.5rem; --space-25:.625rem; --space-3:.75rem;
+  --space-4:1rem; --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem;
+  --radius-sm:0px; --radius-control:2px; --radius-card:2px;
+  --radius-window:2px; --radius-widget:2px; --radius-pill:0px;
+  --shadow-dropdown:3px 3px 0px #1f2937;
+  --shadow-widget:3px 3px 0px #1f2937;
+  --shadow-dock:3px 3px 0px #1f2937;
+  --shadow-window:5px 5px 0px #1f2937;
+  /* Short aliases for drawing helpers; canonical public tokens remain above. */
+  --panel:var(--color-steel-panel); --body:var(--color-text);
+  --border:var(--color-border-control); --link:var(--color-charcoal-dark);
+  --sans:var(--font-mono); --radius:var(--radius-card); --ink:var(--color-text);
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { font-size:100%; scroll-behavior:smooth; scroll-padding-top:24px; scrollbar-color:var(--color-border-control) var(--color-industrial-gray); }
+body { margin:0; min-height:100vh; color:var(--color-text); font:400 var(--font-size-body)/var(--line-height-body) var(--font-mono); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0V24' fill='none' stroke='%231f2937' stroke-opacity='.1'/%3E%3C/svg%3E"),linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%); }
+[hidden] { display:none !important; }
+::selection { background:var(--color-charcoal-dark); color:#ffffff; }
+:focus-visible { outline:2px solid var(--color-charcoal-dark); outline-offset:4px; }
+:where(h1,h2,h3,h4,h5,h6) { color:var(--color-charcoal-dark); font-family:var(--font-mono); font-weight:700; line-height:1.35; letter-spacing:.05em; margin:1.6em 0 .65em; text-wrap:balance; }
+h1 { font-size:2rem; margin-top:0; text-transform:uppercase; }
+h2 { font-size:1.5rem; text-transform:uppercase; }
+h3 { font-size:1.25rem; } h4 { font-size:1rem; } h5 { font-size:.875rem; } h6 { font-size:.75rem; }
+p { max-width:72ch; margin:0 0 var(--space-4); }
+a { color:var(--color-charcoal-dark); text-decoration:underline; text-underline-offset:.23em; }
+a:hover { text-decoration-thickness:2px; }
+a[aria-current] { font-weight:700; text-decoration-thickness:2px; }
+small { font-size:var(--font-size-detail); line-height:1.5; }
+:where(small,figcaption,caption,.muted,.text-muted) { color:var(--color-text-muted); }
+strong,b { font-weight:700; } em,i,cite,dfn { font-style:italic; }
+mark { color:var(--color-charcoal-dark); background:var(--color-hazard-amber); padding:.1em .25em; }
+abbr[title] { text-decoration:underline dotted; text-underline-offset:.2em; }
+:where(code,kbd,samp,pre) { font-family:var(--font-mono); font-size:var(--font-size-detail); }
+code { padding:.1em .3em; background:var(--color-steel-panel); border-radius:var(--radius-control); overflow-wrap:anywhere; }
+pre { margin:var(--space-6) 0; padding:var(--space-4); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); background:var(--color-steel-panel); line-height:1.6; overflow:auto; tab-size:2; }
+pre code { background:none; padding:0; overflow-wrap:normal; }
+kbd { border:1.5px solid var(--color-border-control); border-radius:var(--radius-control); background:var(--color-widget-util); padding:.15em .4em; }
+s,del { text-decoration-thickness:2px; } ins { text-underline-offset:.2em; }
+sub,sup { font-size:.75em; line-height:0; } q { quotes:'“' '”' '‘' '’'; }
+blockquote { margin:var(--space-6) 0; padding:var(--space-4); border-block:1.5px solid var(--color-border-control); background:var(--color-steel-panel); }
+blockquote p:last-child { margin-bottom:0; } blockquote footer { font-size:var(--font-size-detail); margin-top:var(--space-3); }
+hr { border:0; border-top:1.5px solid var(--color-border-control); margin:var(--space-6) 0; }
+:where(ul,ol,menu) { padding-inline-start:var(--space-6); }
+li { margin-block:var(--space-2); } dt { font-weight:700; } dd { margin:.3rem 0 1rem; }
+address { font-style:normal; } ruby { ruby-position:over; } rt { font-size:.65em; }
+figure { margin:var(--space-6) 0; min-width:0; } figcaption { font-size:var(--font-size-micro); line-height:1.5; margin-top:var(--space-3); max-width:72ch; }
+:where(img,picture,video,audio,canvas,svg,iframe,object,embed) { max-width:100%; }
+img { height:auto; vertical-align:middle; } picture { display:block; } picture img { width:100%; }
+:where(video,canvas) { display:block; width:100%; border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); }
+:where(iframe,object,embed) { width:100%; height:180px; border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); background:var(--color-widget-util); }
+audio { display:block; width:100%; } math { font-family:var(--font-mono); font-size:1.6em; }
+.table-scroll { margin:var(--space-6) 0; overflow:auto; border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); background:var(--color-widget-util); }
+table { width:100%; border-collapse:collapse; font-size:var(--font-size-detail); font-variant-numeric:tabular-nums; }
+caption { text-align:start; padding:var(--space-3); }
+th,td { padding:var(--space-3); border-bottom:1px solid var(--color-border-subtle); text-align:start; vertical-align:top; }
+thead { background:var(--color-surface-control); border-top:3px solid var(--color-hazard-amber); border-bottom:1.5px solid var(--color-border-control); }
+th { font-weight:700; } thead th { text-transform:uppercase; }
+tbody tr:nth-child(even) { background:var(--color-industrial-gray); }
+tbody tr:hover { background:var(--color-surface-control-hover); }
+tfoot { background:var(--color-steel-panel); font-weight:700; } tfoot :where(th,td) { border-bottom:0; }
+.num,.text-right { text-align:end; }
+:where(button,input,select,textarea) { font:inherit; color:var(--color-text); border-radius:var(--radius-control); }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]) { display:inline-flex; justify-content:center; align-items:center; gap:var(--space-2); min-height:44px; padding:var(--space-15) var(--space-3); border:1.5px solid var(--color-border-control); border-radius:var(--radius-control); background:var(--color-surface-control); color:var(--color-text); cursor:pointer; font-weight:700; font-family:var(--font-mono); line-height:1.4; text-decoration:none; }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]):hover { background:var(--color-surface-control-hover); }
+:where(button,.button,input[type="button"],input[type="submit"],input[type="reset"]):active { transform:translate(1px,1px); }
+button.primary,.button.primary,input[type="submit"] { color:#ffffff; background:var(--color-charcoal-dark); border:1.5px solid var(--color-charcoal-dark); border-top:3px solid var(--color-hazard-amber); }
+button.primary:hover,.button.primary:hover,input[type="submit"]:hover { background:var(--color-pure-black); }
+button.quiet { background:transparent; color:var(--color-charcoal-dark); border-color:transparent; text-decoration:underline; }
+button.destructive { background:var(--color-surface-control); text-decoration:underline; text-underline-offset:3px; }
+:where(button,input,select,textarea):disabled { cursor:not-allowed; background:var(--color-steel-panel); color:var(--color-text-muted); transform:none; }
+button[aria-busy="true"] { cursor:progress; }
+form { margin:var(--space-6) 0; } fieldset { min-width:0; border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-4); margin:0 0 var(--space-6); }
+legend { font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding-inline:var(--space-2); }
+label { display:block; font-size:var(--font-size-section-label); line-height:var(--line-height-section-label); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:var(--space-2); }
+:where(input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="image"],[type="hidden"],[type="button"],[type="reset"],[type="submit"]),select,textarea) { display:block; width:100%; min-width:0; min-height:44px; padding:var(--space-15) var(--space-3); border:1.5px solid var(--color-border-control); background:#ffffff; caret-color:var(--color-charcoal-dark); }
+textarea { resize:vertical; min-height:120px; } select[multiple] { min-height:140px; }
+input::placeholder,textarea::placeholder { color:var(--color-text-placeholder); opacity:1; }
+input[readonly],textarea[readonly] { background:var(--color-surface-control); }
+/* Keep the specified amber ring with a contrasting neutral keyboard outline. */
+:where(input,select,textarea):focus-visible { border-color:var(--color-border-control); box-shadow:0 0 0 3px var(--color-hazard-amber); outline:2px solid var(--color-charcoal-dark); outline-offset:4px; }
+input[type="checkbox"],input[type="radio"] { width:20px; height:20px; flex-shrink:0; accent-color:var(--color-charcoal-dark); }
+input[type="range"] { width:100%; min-height:44px; accent-color:var(--color-charcoal-dark); }
+input[type="color"] { width:100%; min-height:44px; padding:4px; background:#ffffff; border:1.5px solid var(--color-border-control); }
+input[type="image"] { width:120px; height:44px; border-radius:var(--radius-control); }
+::file-selector-button { color:var(--color-text); background:var(--color-surface-control); border:1.5px solid var(--color-border-control); border-radius:var(--radius-control); font:inherit; padding:6px 10px; margin-inline-end:8px; cursor:pointer; }
+:where(input,textarea)[aria-invalid="true"] { border:2px solid var(--color-charcoal-dark); }
+.field { min-width:0; } .field small { display:block; margin-top:var(--space-2); }
+.choice { display:flex; align-items:center; min-height:44px; gap:var(--space-2); letter-spacing:0; text-transform:none; margin:0; font-weight:400; }
+output { display:block; min-height:1.5em; font-variant-numeric:tabular-nums; } output:empty { display:none; }
+:where(progress,meter) { display:block; width:100%; height:20px; accent-color:var(--color-charcoal-dark); margin:var(--space-3) 0; border-radius:var(--radius-control); }
+progress::-webkit-progress-bar { background:var(--color-steel-panel); border:1px solid var(--color-border-control); border-radius:var(--radius-control); }
+progress::-webkit-progress-value { background:var(--color-hazard-amber); border-right:1.5px solid var(--color-charcoal-dark); }
+progress::-moz-progress-bar { background:var(--color-hazard-amber); border:1px solid var(--color-charcoal-dark); }
+meter::-webkit-meter-bar { background:var(--color-steel-panel); border:1px solid var(--color-border-control); border-radius:2px; }
+meter::-webkit-meter-optimum-value,meter::-webkit-meter-suboptimum-value,meter::-webkit-meter-even-less-good-value { background:var(--color-charcoal-dark); }
+meter::-moz-meter-bar { background:var(--color-charcoal-dark); }
+details { margin:var(--space-4) 0; padding:var(--space-3); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); background:var(--color-steel-panel); }
+summary { cursor:pointer; min-height:32px; font-weight:700; text-transform:uppercase; line-height:1.5; }
+details[open]>summary { margin-bottom:var(--space-4); } details p:last-child { margin-bottom:0; }
+dialog,[popover] { color:var(--color-text); background:var(--color-window-util); border:2px solid var(--color-charcoal-dark); border-radius:var(--radius-window); padding:var(--space-6); width:min(600px,calc(100% - 40px)); max-height:85dvh; overflow:auto; box-shadow:var(--shadow-window); }
+[popover] { border-width:1.5px; box-shadow:var(--shadow-dropdown); }
+dialog::backdrop { background:rgb(31 41 55 / 80%); } dialog h2,[popover] h3 { margin-top:0; }
+.container { width:min(1200px,calc(100% - 48px)); margin-inline:auto; }
+.stack>*+* { margin-top:var(--space-4); }
+.row,.flex { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-6); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.instrument-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-6); }
+.span-5 { grid-column:span 5; min-width:0; } .span-7 { grid-column:span 7; min-width:0; }
+.card,.panel { background:var(--color-surface-inset); border:1.5px solid var(--color-border-control); border-radius:var(--radius-card); padding:var(--space-3); }
+.widget { background:var(--color-widget-util); border:1.5px solid var(--color-border-control); border-radius:var(--radius-widget); padding:var(--space-4); box-shadow:var(--shadow-widget); }
+.widget:hover { background:var(--color-widget-hover); }
+.window { background:var(--color-window-util); border:2px solid var(--color-charcoal-dark); border-radius:var(--radius-window); box-shadow:var(--shadow-window); }
+.dropdown { background:var(--color-dropdown-util); border:1.5px solid var(--color-charcoal-dark); border-radius:2px; box-shadow:var(--shadow-dropdown); }
+.dock { background:var(--color-dock-util); color:#ffffff; border:2px solid var(--color-charcoal-dark); box-shadow:var(--shadow-dock); }
+.panel>:first-child,.card>:first-child,.widget>:first-child { margin-top:0; }
+.panel>:last-child,.card>:last-child,.widget>:last-child { margin-bottom:0; }
+.mono,.text-mono { font-family:var(--font-mono); } .measure { max-width:72ch; }
+.widget-value { display:block; font-size:var(--font-size-widget-value); line-height:var(--line-height-widget-value); font-weight:700; letter-spacing:-.02em; }
+.section-label { font-size:var(--font-size-section-label); line-height:var(--line-height-section-label); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.detail { font-size:var(--font-size-detail); } .micro { font-size:var(--font-size-micro); }
+/* Opt-in reading size; the base interface metrics stay exactly as DESIGN.md. */
+.reading { font-size:1rem; line-height:1.6; }
+.skip-link { position:absolute; top:8px; left:8px; transform:translateY(-200%); padding:12px; background:#ffffff; color:var(--color-charcoal-dark); z-index:99; }
+.skip-link:focus { transform:none; }
+.site-header { background:var(--color-menu-util); border-bottom:2px solid var(--color-charcoal-dark); }
+.site-header .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-6); padding-block:var(--space-4); }
+.brand { display:inline-flex; align-items:center; gap:var(--space-3); font-weight:700; color:var(--color-charcoal-dark); text-decoration:none; }
+.brand img { width:36px; height:36px; object-fit:contain; }
+.site-header nav { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
+.site-header nav a { display:inline-flex; align-items:center; min-height:44px; }
+.hero { padding-block:var(--space-8); } .hero h1 { max-width:26ch; }
+hgroup p { font-size:1rem; line-height:1.6; max-width:65ch; } .hero .row { margin-top:var(--space-6); }
+.index-nav { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-6); padding-block:var(--space-4); border-block:1.5px solid var(--color-border-control); }
+.index-nav a { display:inline-flex; align-items:center; min-height:32px; }
+main>section { border-top:1.5px solid var(--color-border-control); padding-block:var(--space-8); margin-top:var(--space-6); }
+main>section>header h2 { margin-top:0; } section>header p { margin-bottom:var(--space-6); }
+.site-footer { margin-top:var(--space-8); padding-block:var(--space-6); border-top:2px solid var(--color-charcoal-dark); background:var(--color-dock-util); color:#ffffff; }
+.site-footer .row { justify-content:space-between; } .site-footer p { margin:0; } .site-footer a,.site-footer small { color:#ffffff; }
+.site-footer :focus-visible { outline-color:#ffffff; }
+.heading-samples :where(h1,h2,h3,h4,h5,h6) { margin-top:var(--space-4); }
+.swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:var(--space-6); margin:var(--space-6) 0; }
+.swatch { border-top:12px solid var(--sample); padding-top:var(--space-3); }
+.swatch code { display:block; background:none; padding:0; margin-top:var(--space-1); }
+.tag { display:inline-block; background:var(--color-surface-control); border:1.5px solid var(--color-border-control); border-radius:var(--radius-pill); padding:var(--space-1) var(--space-2); }
+.tag.active { background:var(--color-charcoal-dark); color:#ffffff; }
+.tag-list { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+.status { border:1.5px solid var(--color-border-control); padding:var(--space-3); border-radius:var(--radius-card); margin-top:var(--space-4); background:var(--color-widget-util); }
+.status:empty { display:none; }
+.empty-state { padding:var(--space-6); border:1.5px dashed var(--color-border-control); } .empty-state h3 { margin-top:0; }
+.element-group { border-bottom:1px solid var(--color-border-subtle); padding:var(--space-4) 0; }
+.element-group h3 { font-size:var(--font-size-body); line-height:1.5; margin:0 0 var(--space-3); }
+.test-media { min-width:0; } .test-media h3 { margin-top:0; }
+.media-note { font-size:var(--font-size-detail); color:var(--color-text-muted); }
+.workspace-panel { align-self:start; } .workspace-panel h2 { font-size:1rem; margin:0 0 var(--space-4); }
+@media(max-width:900px) { .grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:768px) {
+  .container { width:calc(100% - 32px); } .grid,.grid-3 { grid-template-columns:minmax(0,1fr); }
+  .instrument-grid { grid-template-columns:minmax(0,1fr); } .span-5,.span-7 { grid-column:1; }
+  input,select,textarea { font-size:1rem; } .hero { padding-block:var(--space-6); }
+  h1 { font-size:1.5rem; } h2 { font-size:1.25rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; animation:none !important; } button:active,.button:active { transform:none; } }
+@media(forced-colors:active) { button,.button,input,select,textarea,.card,.panel,.widget { border:1px solid ButtonText; } :focus-visible { outline-color:Highlight; } }
+@page { margin:16mm; }
+@media print {
+  body { background:#ffffff; color:#000000; } .container { width:100%; }
+  .site-header,.index-nav,.skip-link,.no-print,dialog,[popover] { display:none !important; }
+  .hero { padding-block:0 var(--space-4); } .grid,.instrument-grid { display:block; }
+  .instrument-grid>* { margin-bottom:var(--space-4); } .window,.widget,.dock,[popover] { box-shadow:none; }
+  .table-scroll,pre { overflow:visible; } pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  tr,figure,fieldset { break-inside:avoid; } thead { display:table-header-group; } h2,h3,h4 { break-after:avoid; }
+  .site-footer { background:#ffffff; color:#000000; } .site-footer a,.site-footer small { color:#000000; }
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+}
+
+.h1-sample{font-size:2rem;font-weight:700;line-height:1.35;letter-spacing:.05em;text-transform:uppercase;margin-top:1rem}
+  </style>
+ </head>
+ <body>
+  <a class="skip-link" href="#main-content">
+   Skip to content
+  </a>
+  <header class="site-header">
+   <div class="container bar">
+    <a class="brand" href="#top">
+     <img alt="" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" width="36"/>
+     <span>
+      [APGI]
+     </span>
+    </a>
+    <nav aria-label="Primary navigation">
+     <a href="#start">
+      Start here
+     </a>
+     <a href="#catalog">
+      Element index
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main class="container" id="main-content">
+   <header class="hero" id="top">
+    <hgroup>
+     <h1>
+      APGI project template
+     </h1>
+     <p>
+      Industrial web foundations for planning, reflection, and decisions. Copy a complete HTML pattern or download a clean project shell.
+     </p>
+    </hgroup>
+    <div class="row">
+     <a class="button primary" href="#start">
+      Use this template
+     </a>
+     <a href="#catalog">
+      Browse all elements
+     </a>
+    </div>
+   </header>
+   <nav aria-label="Element families" class="index-nav">
+    <a href="#identity">
+     Identity
+    </a>
+    <a href="#text">
+     Typography
+    </a>
+    <a href="#structure">
+     Structure
+    </a>
+    <a href="#buttons">
+     Buttons
+    </a>
+    <a href="#forms">
+     Forms
+    </a>
+    <a href="#table">
+     Tables
+    </a>
+    <a href="#media">
+     Media
+    </a>
+    <a href="#interactive">
+     Interaction
+    </a>
+    <a href="#components">
+     Components
+    </a>
+    <a href="#catalog">
+     All elements
+    </a>
+   </nav>
+   <!-- BEGIN DEMO SECTIONS: replace with your project content. -->
+   <section aria-labelledby="start-title" id="start">
+    <header>
+     <h2 id="start-title">
+      Start with the foundations.
+     </h2>
+     <p>
+      This template follows DESIGN.md: a steel-and-charcoal palette, amber action markers, JetBrains Mono, squared geometry, and native HTML.
+     </p>
+    </header>
+    <div class="instrument-grid">
+     <aside class="widget span-5 workspace-panel">
+      <h2>
+       Workspace summary
+      </h2>
+      <dl>
+       <dt>
+        Example open items
+       </dt>
+       <dd>
+        <data class="widget-value" value="12">
+         12
+        </data>
+       </dd>
+       <dt>
+        Design source
+       </dt>
+       <dd>
+        <code>
+         DESIGN.md
+        </code>
+       </dd>
+       <dt>
+        Layout
+       </dt>
+       <dd>
+        5 widget columns / 7 workspace columns
+        <br/>
+        24px gutters
+       </dd>
+      </dl>
+      <span class="tag active">
+       Illustrative content
+      </span>
+     </aside>
+     <div class="card span-7 workspace-panel">
+      <h2>
+       Start a project
+      </h2>
+      <ol>
+       <li>
+        Copy this file, or download a clean starter below.
+       </li>
+       <li>
+        Keep the metadata,
+        <code>
+         #apgi-styles
+        </code>
+        , and
+        <code>
+         #apgi-core
+        </code>
+        . Replace page content and navigation.
+       </li>
+       <li>
+        Use
+        <code>
+         .primary
+        </code>
+        for a charcoal action with the amber top stripe. Use the default button for secondary actions.
+       </li>
+       <li>
+        Connect real form handlers, data, and approved media. Remove the demo script and unused specimens before release.
+       </li>
+      </ol>
+      <div class="row">
+       <button class="primary no-print" hidden="" id="download-starter" type="button">
+        Download clean starter
+       </button>
+       <a href="#forms">
+        View form examples
+       </a>
+      </div>
+      <output aria-live="polite" id="download-status">
+      </output>
+      <p>
+       <small>
+        The starter has embedded CSS and demo assets. Google Fonts is optional; self-host licensed JetBrains Mono files if exact typography must work offline. Forms preview locally without saving or sending entries.
+       </small>
+      </p>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="identity-title" id="identity">
+    <header>
+     <h2 id="identity-title">
+      Industrial palette and component geometry.
+     </h2>
+     <p>
+      The source palette is functional: steel gray surfaces, charcoal ink, black contrast, and hazard amber. All controls and panels use 2px corners.
+     </p>
+    </header>
+    <div class="swatches">
+     <div class="swatch" style="--sample:#e5e7eb">
+      <strong>
+       Industrial gray
+      </strong>
+      <code>
+       #e5e7eb
+      </code>
+     </div>
+     <div class="swatch" style="--sample:#d1d5db">
+      <strong>
+       Steel panel
+      </strong>
+      <code>
+       #d1d5db
+      </code>
+     </div>
+     <div class="swatch" style="--sample:#1f2937">
+      <strong>
+       Charcoal dark
+      </strong>
+      <code>
+       #1f2937
+      </code>
+     </div>
+     <div class="swatch" style="--sample:#000000">
+      <strong>
+       Pure black
+      </strong>
+      <code>
+       #000000
+      </code>
+     </div>
+     <div class="swatch" style="--sample:#f59e0b">
+      <strong>
+       Hazard amber
+      </strong>
+      <code>
+       #f59e0b
+      </code>
+     </div>
+    </div>
+    <div class="grid">
+     <div>
+      <h3>
+       Compact typography
+      </h3>
+      <p>
+       JetBrains Mono throughout. Body: 12px / 17.6px. Metric: 30px / 36px, 700 weight, −.02em tracking. Short section labels: 12px / 16px, 700 weight, .05em tracking.
+      </p>
+      <p class="reading">
+       Use
+       <code>
+        .reading
+       </code>
+       as an explicit larger reading mode when a project needs sustained prose.
+      </p>
+     </div>
+     <div>
+      <h3>
+       Reusable surfaces
+      </h3>
+      <dl>
+       <dt>
+        Card
+       </dt>
+       <dd>
+        Steel fill, 12px padding, 1.5px control border.
+       </dd>
+       <dt>
+        Widget
+       </dt>
+       <dd>
+        White fill, 16px padding, 3px hard shadow.
+       </dd>
+       <dt>
+        Window
+       </dt>
+       <dd>
+        White fill, 2px charcoal frame, 5px hard shadow.
+       </dd>
+      </dl>
+     </div>
+    </div>
+    <p>
+     Links remain charcoal and underlined on hover. Amber is a marker or fill with charcoal text; it is not low-contrast text on light gray.
+    </p>
+    <div class="row">
+     <span class="tag">
+      Rectangular tag
+     </span>
+     <span class="tag active">
+      Active tag
+     </span>
+     <span class="section-label">
+      Operational label
+     </span>
+    </div>
+   </section>
+   <section aria-labelledby="text-title" id="text">
+    <header>
+     <h2 id="text-title">
+      Typography and inline semantics.
+     </h2>
+     <p>
+      Styles are applied directly to semantic elements, so useful defaults travel with your markup.
+     </p>
+    </header>
+    <div class="grid">
+     <div class="heading-samples">
+      <div class="h1-sample">
+       Heading one
+      </div>
+      <h2>
+       Heading two
+      </h2>
+      <h3>
+       Heading three
+      </h3>
+      <h4>
+       Heading four
+      </h4>
+      <h5>
+       Heading five
+      </h5>
+      <h6>
+       Heading six
+      </h6>
+      <p>
+       <small>
+        This is a type specimen. In a project, use one page-level H1 and a logical heading hierarchy.
+       </small>
+      </p>
+     </div>
+     <div>
+      <h3>
+       Body and emphasis
+      </h3>
+      <p>
+       A paragraph with
+       <strong>
+        important content
+       </strong>
+       ,
+       <em>
+        stressed emphasis
+       </em>
+       ,
+       <b>
+        an attention label
+       </b>
+       , and
+       <i lang="la">
+        in situ
+       </i>
+       terminology.
+      </p>
+      <p>
+       <a href="#forms">
+        A descriptive link to forms
+       </a>
+       ,
+       <abbr title="Accessible Rich Internet Applications">
+        ARIA
+       </abbr>
+       , a
+       <dfn>
+        token
+       </dfn>
+       (a named design value), and a
+       <cite>
+        Design specification
+       </cite>
+       title.
+      </p>
+      <p>
+       <mark>
+        A relevant passage
+       </mark>
+       ,
+       <s>
+        outdated information
+       </s>
+       ,
+       <u>
+        an annotated term
+       </u>
+       ,
+       <small>
+        a side comment
+       </small>
+       , H
+       <sub>
+        2
+       </sub>
+       O, and 10
+       <sup>
+        3
+       </sup>
+       .
+      </p>
+      <p>
+       <del datetime="2026-12-02">
+        Earlier wording
+       </del>
+       <ins datetime="2026-12-03">
+        Revised wording
+       </ins>
+       . Published
+       <time datetime="2026-12-03">
+        3 December 2026
+       </time>
+       ; record
+       <data value="APGI-001">
+        APGI-001
+       </data>
+       .
+      </p>
+      <p>
+       Inline code
+       <code>
+        threshold_value
+       </code>
+       , variable
+       <var>
+        x
+       </var>
+       , keyboard
+       <kbd>
+        ⌘
+       </kbd>
+       +
+       <kbd>
+        K
+       </kbd>
+       , and sample output
+       <samp>
+        Preview ready
+       </samp>
+       .
+      </p>
+      <p>
+       Inline quotation:
+       <q>
+        Use a clear label.
+       </q>
+       <span class="muted">
+        Generic spans inherit the surrounding style.
+       </span>
+      </p>
+      <p>
+       Direction isolation:
+       <bdi lang="ar">
+        مرحبا
+       </bdi>
+       . Explicit override:
+       <bdo dir="rtl">
+        APGI
+       </bdo>
+       . Ruby:
+       <ruby lang="ja">
+        漢
+        <rp>
+         (
+        </rp>
+        <rt>
+         かん
+        </rt>
+        <rp>
+         )
+        </rp>
+       </ruby>
+       .
+      </p>
+      <p>
+       Long identifier with optional break:
+       <code>
+        apgi_parameter_
+        <wbr/>
+        configuration
+       </code>
+       .
+      </p>
+     </div>
+    </div>
+    <blockquote>
+     <p>
+      Label every value. Preserve the context. Make the next action clear.
+     </p>
+     <footer>
+      Illustrative quotation for this template ·
+      <cite>
+       APGI layout specimen
+      </cite>
+     </footer>
+    </blockquote>
+    <hr/>
+    <pre><code>/* Shared token contract */
+.project-panel {
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}</code></pre>
+   </section>
+   <section aria-labelledby="structure-title" id="structure">
+    <header>
+     <h2 id="structure-title">
+      Structure, lists, and editorial content.
+     </h2>
+     <p>
+      Use native landmarks and content semantics before adding custom roles.
+     </p>
+    </header>
+    <div class="grid">
+     <article aria-labelledby="article-title">
+      <header>
+       <h3 id="article-title">
+        An independent article
+       </h3>
+       <p class="muted">
+        Article header ·
+        <time datetime="2026-12-03">
+         3 December 2026
+        </time>
+       </p>
+      </header>
+      <p>
+       Use
+       <code>
+        article
+       </code>
+       for content that makes sense independently. Use
+       <code>
+        section
+       </code>
+       for a related thematic group and
+       <code>
+        aside
+       </code>
+       for supporting information.
+      </p>
+      <ul>
+       <li>
+        A descriptive list item
+       </li>
+       <li>
+        Another item with a nested list
+        <ul>
+         <li>
+          Supporting detail
+         </li>
+        </ul>
+       </li>
+      </ul>
+      <ol>
+       <li>
+        Choose a project name.
+       </li>
+       <li>
+        Add your content.
+       </li>
+       <li>
+        Verify the result.
+       </li>
+      </ol>
+      <footer>
+       <small>
+        Article footer · example metadata
+       </small>
+      </footer>
+     </article>
+     <div>
+      <h3>
+       Description list
+      </h3>
+      <dl>
+       <dt>
+        Canvas
+       </dt>
+       <dd>
+        The primary page ground.
+       </dd>
+       <dt>
+        Panel
+       </dt>
+       <dd>
+        A grouped content surface.
+       </dd>
+       <dt>
+        Action ink
+       </dt>
+       <dd>
+        Charcoal controls with amber action markers.
+       </dd>
+      </dl>
+      <h3>
+       Contact block
+      </h3>
+      <address>
+       APGI project contact
+       <br/>
+       <a href="mailto:contact@example.com">
+        contact@example.com
+       </a>
+       <br/>
+       <small>
+        Replace this example address before publishing.
+       </small>
+      </address>
+     </div>
+    </div>
+    <h3>
+     Action menu
+    </h3>
+    <menu class="row" style="list-style:none;padding:0">
+     <li>
+      <a class="button" href="#table">
+       View table
+      </a>
+     </li>
+     <li>
+      <button data-print="" hidden="" type="button">
+       Print this page
+      </button>
+     </li>
+    </menu>
+   </section>
+   <section aria-labelledby="buttons-title" id="buttons">
+    <header>
+     <h2 id="buttons-title">
+      Buttons and feedback.
+     </h2>
+     <p>
+      Use verbs for actions, links for navigation, and explicit text for state.
+     </p>
+    </header>
+    <div class="row">
+     <button class="primary" data-message="Primary action previewed." type="button">
+      Primary action
+     </button>
+     <button data-message="Secondary action previewed." type="button">
+      Secondary action
+     </button>
+     <button class="quiet" data-message="Quiet action previewed." type="button">
+      Quiet action
+     </button>
+     <button class="destructive" hidden="" id="open-dialog" type="button">
+      Clear example draft…
+     </button>
+     <button hidden="" id="loading-demo" type="button">
+      Preview loading
+     </button>
+     <button disabled="" type="button">
+      Unavailable
+     </button>
+     <a class="button" href="#media">
+      Link styled as button
+     </a>
+    </div>
+    <output aria-live="polite" class="status" id="action-status">
+    </output>
+    <div class="grid" style="margin-top:1.5rem">
+     <div class="status">
+      <strong>
+       Information
+      </strong>
+      <p>
+       Your preview stays in this page.
+      </p>
+     </div>
+     <div class="status">
+      <strong>
+       Needs attention
+      </strong>
+      <p>
+       Add the required project name before submitting.
+      </p>
+     </div>
+    </div>
+    <div class="empty-state" style="margin-top:1.5rem">
+     <h3>
+      No records yet
+     </h3>
+     <p>
+      Start with a named project to add your first entry.
+     </p>
+     <a class="button" href="#project-name">
+      Enter a project name
+     </a>
+    </div>
+   </section>
+   <section aria-labelledby="forms-title" id="forms">
+    <header>
+     <h2 id="forms-title">
+      Forms and every input type.
+     </h2>
+     <p>
+      This local-only specimen covers all 22 standard input types. Date, time, week, month, and picker appearance depend on the browser.
+     </p>
+    </header>
+    <form id="example-form">
+     <input name="example-version" type="hidden" value="1"/>
+     <fieldset>
+      <legend>
+       Text, numbers, and dates
+      </legend>
+      <div class="grid grid-3">
+       <div class="field">
+        <label for="project-name">
+         Project name
+         <small style="display:inline">
+          (required)
+         </small>
+        </label>
+        <input autocomplete="organization" id="project-name" maxlength="80" name="project" placeholder="Research workspace" required="" type="text"/>
+       </div>
+       <div class="field">
+        <label for="email">
+         Email
+        </label>
+        <input autocomplete="email" id="email" name="email" placeholder="name@example.com" type="email"/>
+       </div>
+       <div class="field">
+        <label for="password">
+         Password specimen
+        </label>
+        <input autocomplete="new-password" id="password" name="password" placeholder="Use sample text only" type="password"/>
+       </div>
+       <div class="field">
+        <label for="field-search">
+         Search input
+        </label>
+        <input id="field-search" name="query" placeholder="Filter records" type="search"/>
+       </div>
+       <div class="field">
+        <label for="telephone">
+         Telephone
+        </label>
+        <input autocomplete="tel" id="telephone" name="telephone" placeholder="+1 555 010 0123" type="tel"/>
+       </div>
+       <div class="field">
+        <label for="website">
+         Website
+        </label>
+        <input id="website" name="website" placeholder="https://example.com" type="url"/>
+       </div>
+       <div class="field">
+        <label for="quantity">
+         Number
+        </label>
+        <input id="quantity" max="100" min="1" name="quantity" type="number" value="3"/>
+       </div>
+       <div class="field">
+        <label for="date">
+         Date
+        </label>
+        <input id="date" name="date" type="date" value="2026-12-03"/>
+       </div>
+       <div class="field">
+        <label for="time">
+         Time
+        </label>
+        <input id="time" name="time" type="time" value="09:30"/>
+       </div>
+       <div class="field">
+        <label for="datetime">
+         Local date and time
+        </label>
+        <input id="datetime" name="datetime" type="datetime-local" value="2026-12-03T09:30"/>
+       </div>
+       <div class="field">
+        <label for="month">
+         Month
+        </label>
+        <input id="month" name="month" type="month" value="2026-12"/>
+       </div>
+       <div class="field">
+        <label for="week">
+         Week
+        </label>
+        <input id="week" name="week" type="week" value="2026-W49"/>
+       </div>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>
+       Selection and rich fields
+      </legend>
+      <div class="grid">
+       <div class="field">
+        <label for="select">
+         Select
+        </label>
+        <select id="select" name="format">
+         <optgroup label="Editorial">
+          <option value="report">
+           Research report
+          </option>
+          <option value="article">
+           Article
+          </option>
+         </optgroup>
+         <optgroup label="Interface">
+          <option value="dashboard">
+           Dashboard
+          </option>
+         </optgroup>
+        </select>
+       </div>
+       <div class="field">
+        <label for="multi-select">
+         Multiple select
+        </label>
+        <select id="multi-select" multiple="" name="features" size="4">
+         <option>
+          Reading
+         </option>
+         <option>
+          Tables
+         </option>
+         <option>
+          Forms
+         </option>
+         <option>
+          Media
+         </option>
+        </select>
+        <small>
+         Use your system’s multiple-selection gesture.
+        </small>
+       </div>
+       <div class="field">
+        <label for="suggested">
+         Datalist suggestions
+        </label>
+        <input id="suggested" list="destinations" name="destination" placeholder="Choose or type a value"/>
+        <datalist id="destinations">
+         <option value="Research">
+         </option>
+         <option value="Education">
+         </option>
+         <option value="Documentation">
+         </option>
+        </datalist>
+       </div>
+       <div class="field">
+        <label for="file">
+         File
+        </label>
+        <input accept=".txt,.csv,.pdf" aria-describedby="file-hint" id="file" name="attachment" type="file"/>
+        <small id="file-hint">
+         File picker only. Nothing is uploaded.
+        </small>
+       </div>
+       <div class="field">
+        <label for="range">
+         Range ·
+         <output for="range" id="range-value" style="display:inline">
+          50
+         </output>
+        </label>
+        <input id="range" max="100" min="0" name="range" type="range" value="50"/>
+       </div>
+       <div class="field">
+        <label for="color">
+         Color picker
+        </label>
+        <input id="color" name="color" type="color" value="#f59e0b"/>
+       </div>
+       <fieldset class="field">
+        <legend>
+         Options
+        </legend>
+        <label class="choice">
+         <input checked="" name="include-summary" type="checkbox"/>
+         Include a summary
+        </label>
+        <label class="choice">
+         <input disabled="" type="checkbox"/>
+         Unavailable option
+        </label>
+       </fieldset>
+       <fieldset class="field">
+        <legend>
+         Density
+        </legend>
+        <label class="choice">
+         <input checked="" name="density" type="radio" value="comfortable"/>
+         Comfortable density
+        </label>
+        <label class="choice">
+         <input name="density" type="radio" value="compact"/>
+         Compact density
+        </label>
+       </fieldset>
+       <div class="field" style="grid-column:1/-1">
+        <label for="notes">
+         Textarea
+        </label>
+        <textarea id="notes" name="notes" placeholder="Add context for the reader."></textarea>
+       </div>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>
+       Validation, read-only, and disabled states
+      </legend>
+      <div class="grid">
+       <div class="field">
+        <label for="invalid-field">
+         Invalid example
+        </label>
+        <input aria-describedby="invalid-help" aria-invalid="true" id="invalid-field" value="AB"/>
+        <small id="invalid-help">
+         <strong>
+          Needs attention:
+         </strong>
+         Use at least three characters. This static specimen is not submitted.
+        </small>
+       </div>
+       <div class="field">
+        <label for="readonly">
+         Read-only
+        </label>
+        <input id="readonly" readonly="" value="APGI-001"/>
+       </div>
+       <div class="field">
+        <label for="disabled">
+         Disabled
+        </label>
+        <input disabled="" id="disabled" value="Unavailable field"/>
+       </div>
+      </div>
+      <fieldset disabled="" style="margin-top:1.5rem">
+       <legend>
+        Disabled group
+       </legend>
+       <label class="choice">
+        <input type="checkbox"/>
+        Group controls are unavailable
+       </label>
+      </fieldset>
+     </fieldset>
+     <fieldset disabled="" id="demo-actions">
+      <legend>
+       Input-based actions
+      </legend>
+      <div class="row">
+       <input type="submit" value="Preview project"/>
+       <input type="reset" value="Reset fields"/>
+       <input data-message="Input button activated." type="button" value="Input button"/>
+       <input alt="Preview project" height="44" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNDQiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxMTgiIGhlaWdodD0iNDIiIHJ4PSIyIiBmaWxsPSIjMWYyOTM3IiBzdHJva2U9IiMxZjI5MzciLz48cGF0aCBkPSJNMSAySDExOSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSI2MCIgeT0iMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIj5QUkVWSUVXPC90ZXh0Pjwvc3ZnPg==" type="image" width="120"/>
+      </div>
+      <p>
+       <small>
+        Also includes a hidden input in the form source. No credentials, files, or field values are sent to a server.
+       </small>
+      </p>
+     </fieldset>
+     <output aria-live="polite" class="status" id="form-status">
+     </output>
+    </form>
+    <div class="grid">
+     <div>
+      <label for="progress">
+       Determinate progress · 60%
+      </label>
+      <progress id="progress" max="100" value="60">
+       60%
+      </progress>
+      <label for="indeterminate">
+       Indeterminate progress specimen
+      </label>
+      <progress id="indeterminate">
+       In progress
+      </progress>
+     </div>
+     <div>
+      <label for="meter">
+       Meter · 0.72 of 1
+      </label>
+      <meter high="0.85" id="meter" low="0.25" max="1" min="0" optimum="0.7" value="0.72">
+       0.72
+      </meter>
+      <p class="muted">
+       Progress represents task completion. Meter represents a value in a known range.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="table-title" id="table">
+    <header>
+     <h2 id="table-title">
+      Tables that keep their meaning.
+     </h2>
+     <p>
+      Use captions, explicit header scopes, units, and a scrollable region for wide data.
+     </p>
+    </header>
+    <div aria-labelledby="table-caption" class="table-scroll" role="region" tabindex="0">
+     <table>
+      <caption id="table-caption">
+       Illustrative project inventory · counts are examples
+      </caption>
+      <colgroup>
+       <col/>
+       <col/>
+       <col style="width:20%"/>
+      </colgroup>
+      <thead>
+       <tr>
+        <th scope="col">
+         Component
+        </th>
+        <th scope="col">
+         State
+        </th>
+        <th class="num" scope="col">
+         Examples
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         Text styles
+        </th>
+        <td>
+         Available
+        </td>
+        <td class="num">
+         6
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Input types
+        </th>
+        <td>
+         Available
+        </td>
+        <td class="num">
+         22
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Appearance modes
+        </th>
+        <td>
+         Light steel
+        </td>
+        <td class="num">
+         1
+        </td>
+       </tr>
+      </tbody>
+      <tfoot>
+       <tr>
+        <th colspan="2" scope="row">
+         Illustrative total
+        </th>
+        <td class="num">
+         29
+        </td>
+       </tr>
+      </tfoot>
+     </table>
+    </div>
+   </section>
+   <section aria-labelledby="media-title" id="media">
+    <header>
+     <h2 id="media-title">
+      Images, media, embeds, and drawing.
+     </h2>
+     <p>
+      Embedded samples work without local asset folders. Replace them with production content and appropriate alternatives.
+     </p>
+    </header>
+    <figure>
+     <picture>
+      <source media="(max-width:600px)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNkMWQ1ZGIiLz48cGF0aCBkPSJNNDggNDhWMTkySDU5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGI1NTYzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDggMTY1TDE1NiAxNTBMMjY0IDE1OEwzNzIgMTAwTDQ4MCAxMTJMNTkyIDYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9IiNmNTllMGIiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSI0NCIgeT0iMTYxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTUyIiB5PSIxNDYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSIyNjAiIHk9IjE1NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjM2OCIgeT0iOTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSI0NzYiIHk9IjEwOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU4OCIgeT0iNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48L2c+PHRleHQgeD0iNjQiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMWYyOTM3Ij5JTExVU1RSQVRJVkUgT0JTRVJWQVRJT05TPC90ZXh0PjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0YjU1NjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjQ4IiB5PSIyMjIiPjE8L3RleHQ+PHRleHQgeD0iMTU2IiB5PSIyMjIiPjI8L3RleHQ+PHRleHQgeD0iMjY0IiB5PSIyMjIiPjM8L3RleHQ+PHRleHQgeD0iMzcyIiB5PSIyMjIiPjQ8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIyMjIiPjU8L3RleHQ+PHRleHQgeD0iNTkyIiB5PSIyMjIiPjY8L3RleHQ+PC9nPjwvc3ZnPg==" type="image/svg+xml"/>
+      <img alt="Illustrative observations rise overall across six samples, with two small declines." height="240" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNkMWQ1ZGIiLz48cGF0aCBkPSJNNDggNDhWMTkySDU5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGI1NTYzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDggMTY1TDE1NiAxNTBMMjY0IDE1OEwzNzIgMTAwTDQ4MCAxMTJMNTkyIDYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9IiNmNTllMGIiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSI0NCIgeT0iMTYxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTUyIiB5PSIxNDYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSIyNjAiIHk9IjE1NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjM2OCIgeT0iOTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSI0NzYiIHk9IjEwOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU4OCIgeT0iNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48L2c+PHRleHQgeD0iNjQiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMWYyOTM3Ij5JTExVU1RSQVRJVkUgT0JTRVJWQVRJT05TPC90ZXh0PjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0YjU1NjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjQ4IiB5PSIyMjIiPjE8L3RleHQ+PHRleHQgeD0iMTU2IiB5PSIyMjIiPjI8L3RleHQ+PHRleHQgeD0iMjY0IiB5PSIyMjIiPjM8L3RleHQ+PHRleHQgeD0iMzcyIiB5PSIyMjIiPjQ8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIyMjIiPjU8L3RleHQ+PHRleHQgeD0iNTkyIiB5PSIyMjIiPjY8L3RleHQ+PC9nPjwvc3ZnPg==" width="640"/>
+     </picture>
+     <figcaption>
+      Responsive picture and image with explicit dimensions and an accessible description. Sample data only.
+     </figcaption>
+    </figure>
+    <div class="grid">
+     <div class="test-media">
+      <h3>
+       Audio
+      </h3>
+      <audio controls="" preload="none">
+       <source src="data:audio/wav;base64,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" type="audio/wav"/>
+       Your browser does not support audio.
+      </audio>
+      <p class="media-note">
+       Audio description: a brief, quiet 440 Hz sample tone. Playback starts only when you press Play.
+      </p>
+     </div>
+     <div class="test-media">
+      <h3>
+       Video and captions
+      </h3>
+      <video aria-describedby="video-transcript" controls="" height="270" poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjcwIj48cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI3MCIgZmlsbD0iI2QxZDVkYiIvPjxwYXRoIGQ9Ik01MCA4Mkg0MzAiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTUwIDE1MkgyMzAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9zdmc+" preload="none" width="480">
+       <source src="data:video/webm;base64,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" type="video/webm"/>
+       <track default="" kind="captions" label="English" src="data:text/vtt;base64,V0VCVlRUCgowMDowMC4wMDAgLS0+IDAwOjAyLjAwMApTdGF0aWMgY2hhcmNvYWwgYW5kIGFtYmVyIHJ1bGVzIG9uIHN0ZWVsIGdyYXkuCg==" srclang="en"/>
+       Your browser does not support video.
+      </video>
+      <p class="media-note" id="video-transcript">
+       Transcript: two static charcoal and amber rules on a steel-gray ground, shown for two seconds. No speech or sound.
+      </p>
+     </div>
+    </div>
+    <div class="grid" style="margin-top:2rem">
+     <figure>
+      <svg aria-labelledby="vector-title vector-desc" height="130" role="img" viewbox="0 0 400 130" width="400">
+       <title id="vector-title">
+        Three-step process diagram
+       </title>
+       <desc id="vector-desc">
+        Read, compare, then document.
+       </desc>
+       <g fill="var(--panel)" stroke="var(--border)">
+        <rect height="65" rx="4" width="110" x="1" y="30">
+        </rect>
+        <rect height="65" rx="4" width="110" x="145" y="30">
+        </rect>
+        <rect height="65" rx="4" width="110" x="289" y="30">
+        </rect>
+       </g>
+       <path d="M111 62H145M255 62H289" stroke="var(--link)" stroke-width="2">
+       </path>
+       <g fill="var(--body)" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+        <text x="56" y="68">
+         Read
+        </text>
+        <text x="200" y="68">
+         Compare
+        </text>
+        <text x="344" y="68">
+         Document
+        </text>
+       </g>
+      </svg>
+      <figcaption>
+       Inline SVG inherits APGI tokens and has a title and description.
+      </figcaption>
+     </figure>
+     <figure>
+      <canvas aria-label="Illustrative bars: Read 40, Compare 65, Document 85 out of 100." height="180" id="sample-canvas" role="img" width="600">
+       Illustrative values: Read 40, Compare 65, Document 85 out of 100.
+      </canvas>
+      <figcaption>
+       Canvas with a textual alternative. The drawing uses the shared surface and ink tokens.
+      </figcaption>
+     </figure>
+    </div>
+    <h3>
+     MathML
+    </h3>
+    <p>
+     <math aria-label="Precision times prediction error magnitude exceeds threshold">
+      <mrow>
+       <mi style="color:var(--color-charcoal-dark)">
+        Π
+       </mi>
+       <mo>
+        ×
+       </mo>
+       <mo style="color:var(--color-charcoal-dark)">
+        |
+       </mo>
+       <mi style="color:var(--color-charcoal-dark)">
+        ε
+       </mi>
+       <mo style="color:var(--color-charcoal-dark)">
+        |
+       </mo>
+       <mo>
+        &gt;
+       </mo>
+       <msub style="color:var(--color-charcoal-dark)">
+        <mi>
+         B
+        </mi>
+        <mi>
+         t
+        </mi>
+       </msub>
+      </mrow>
+     </math>
+    </p>
+    <p class="muted">
+     Math uses a dedicated math font, with an accessible spoken label.
+    </p>
+    <h3>
+     Embedded document
+    </h3>
+    <iframe loading="lazy" sandbox="" srcdoc='&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font:12px/1.5 monospace;background:#d1d5db;color:#1f2937;padding:16px}h2{font:700 20px monospace}&lt;/style&gt;&lt;h2&gt;EMBEDDED DOCUMENT&lt;/h2&gt;&lt;p&gt;This sandboxed local document uses the same industrial palette.&lt;/p&gt;&lt;/html&gt;' title="Local APGI embedded document example">
+    </iframe>
+    <details>
+     <summary>
+      Object, embed, and image-map examples
+     </summary>
+     <div class="grid">
+      <div>
+       <p>
+        <code>
+         object
+        </code>
+        with fallback content
+       </p>
+       <object aria-label="Embedded illustrative observation chart" data="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNkMWQ1ZGIiLz48cGF0aCBkPSJNNDggNDhWMTkySDU5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGI1NTYzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDggMTY1TDE1NiAxNTBMMjY0IDE1OEwzNzIgMTAwTDQ4MCAxMTJMNTkyIDYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9IiNmNTllMGIiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSI0NCIgeT0iMTYxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTUyIiB5PSIxNDYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSIyNjAiIHk9IjE1NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjM2OCIgeT0iOTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSI0NzYiIHk9IjEwOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU4OCIgeT0iNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48L2c+PHRleHQgeD0iNjQiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMWYyOTM3Ij5JTExVU1RSQVRJVkUgT0JTRVJWQVRJT05TPC90ZXh0PjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0YjU1NjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjQ4IiB5PSIyMjIiPjE8L3RleHQ+PHRleHQgeD0iMTU2IiB5PSIyMjIiPjI8L3RleHQ+PHRleHQgeD0iMjY0IiB5PSIyMjIiPjM8L3RleHQ+PHRleHQgeD0iMzcyIiB5PSIyMjIiPjQ8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIyMjIiPjU8L3RleHQ+PHRleHQgeD0iNTkyIiB5PSIyMjIiPjY8L3RleHQ+PC9nPjwvc3ZnPg==" type="image/svg+xml">
+        <p>
+         Illustrative values rise across six observations.
+        </p>
+       </object>
+      </div>
+      <div>
+       <p>
+        <code>
+         embed
+        </code>
+        with a textual description
+       </p>
+       <embed src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNkMWQ1ZGIiLz48cGF0aCBkPSJNNDggNDhWMTkySDU5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGI1NTYzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDggMTY1TDE1NiAxNTBMMjY0IDE1OEwzNzIgMTAwTDQ4MCAxMTJMNTkyIDYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9IiNmNTllMGIiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSI0NCIgeT0iMTYxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTUyIiB5PSIxNDYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSIyNjAiIHk9IjE1NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjM2OCIgeT0iOTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSI0NzYiIHk9IjEwOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU4OCIgeT0iNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48L2c+PHRleHQgeD0iNjQiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMWYyOTM3Ij5JTExVU1RSQVRJVkUgT0JTRVJWQVRJT05TPC90ZXh0PjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0YjU1NjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjQ4IiB5PSIyMjIiPjE8L3RleHQ+PHRleHQgeD0iMTU2IiB5PSIyMjIiPjI8L3RleHQ+PHRleHQgeD0iMjY0IiB5PSIyMjIiPjM8L3RleHQ+PHRleHQgeD0iMzcyIiB5PSIyMjIiPjQ8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIyMjIiPjU8L3RleHQ+PHRleHQgeD0iNTkyIiB5PSIyMjIiPjY8L3RleHQ+PC9nPjwvc3ZnPg==" title="Embedded illustrative observation chart" type="image/svg+xml"/>
+       <p class="media-note">
+        Illustrative values rise overall across six sample observations.
+       </p>
+      </div>
+     </div>
+     <p>
+      Image map: the entire diagram links to the table. The adjacent text link provides the same destination.
+     </p>
+     <img alt="Illustrative observations rise overall across six samples, with two small declines." height="240" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNkMWQ1ZGIiLz48cGF0aCBkPSJNNDggNDhWMTkySDU5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGI1NTYzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDggMTY1TDE1NiAxNTBMMjY0IDE1OEwzNzIgMTAwTDQ4MCAxMTJMNTkyIDYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iNCIvPjxnIGZpbGw9IiNmNTllMGIiIHN0cm9rZT0iIzFmMjkzNyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSI0NCIgeT0iMTYxIiB3aWR0aD0iOCIgaGVpZ2h0PSI4Ii8+PHJlY3QgeD0iMTUyIiB5PSIxNDYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSIyNjAiIHk9IjE1NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjM2OCIgeT0iOTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48cmVjdCB4PSI0NzYiIHk9IjEwOCIgd2lkdGg9IjgiIGhlaWdodD0iOCIvPjxyZWN0IHg9IjU4OCIgeT0iNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiLz48L2c+PHRleHQgeD0iNjQiIHk9IjMwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMWYyOTM3Ij5JTExVU1RSQVRJVkUgT0JTRVJWQVRJT05TPC90ZXh0PjxnIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM0YjU1NjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjQ4IiB5PSIyMjIiPjE8L3RleHQ+PHRleHQgeD0iMTU2IiB5PSIyMjIiPjI8L3RleHQ+PHRleHQgeD0iMjY0IiB5PSIyMjIiPjM8L3RleHQ+PHRleHQgeD0iMzcyIiB5PSIyMjIiPjQ8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIyMjIiPjU8L3RleHQ+PHRleHQgeD0iNTkyIiB5PSIyMjIiPjY8L3RleHQ+PC9nPjwvc3ZnPg==" usemap="#sample-map" width="640"/>
+     <map name="sample-map">
+      <area alt="View the inventory table" href="#table" shape="default"/>
+     </map>
+     <p>
+      <a href="#table">
+       View the inventory table
+      </a>
+     </p>
+    </details>
+   </section>
+   <section aria-labelledby="interactive-title" id="interactive">
+    <header>
+     <h2 id="interactive-title">
+      Disclosure, dialog, search, and popover.
+     </h2>
+     <p>
+      Use native behavior where available; keep content accessible when JavaScript is disabled.
+     </p>
+    </header>
+    <details open="">
+     <summary>
+      Native details and summary
+     </summary>
+     <p>
+      This disclosure works without JavaScript. Use it for optional supporting information, not essential instructions that everybody needs.
+     </p>
+    </details>
+    <div class="row">
+     <button hidden="" id="popover-trigger" popovertarget="example-popover" type="button">
+      Show contextual note
+     </button>
+    </div>
+    <div id="example-popover" popover="">
+     <h3>
+      Contextual note
+     </h3>
+     <p>
+      Native popovers support light dismissal. A modal dialog is reserved for a task that needs focused attention.
+     </p>
+     <button popovertarget="example-popover" popovertargetaction="hide" type="button">
+      Close note
+     </button>
+    </div>
+    <dialog aria-describedby="dialog-description" aria-labelledby="dialog-title" id="example-dialog">
+     <h2 id="dialog-title">
+      Clear the example draft?
+     </h2>
+     <p id="dialog-description">
+      This clears the demo form and its local preview. No saved project or server data is affected.
+     </p>
+     <form class="row" method="dialog">
+      <button autofocus="" value="cancel">
+       Keep draft
+      </button>
+      <button class="primary" value="clear">
+       Clear example
+      </button>
+     </form>
+    </dialog>
+    <p class="muted">
+     Open the dialog using “Clear example draft…” in the button examples. Escape cancels; focus returns to the opening button.
+    </p>
+    <search aria-label="Find a template section">
+     <form id="section-search" role="search">
+      <label for="section-query">
+       Find a section
+      </label>
+      <div class="row">
+       <input id="section-query" name="section" placeholder="Try typography, forms, or media" style="flex:1;min-width:180px" type="search"/>
+       <button type="submit">
+        Find section
+       </button>
+      </div>
+      <output aria-live="polite" id="section-result">
+      </output>
+     </form>
+    </search>
+    <noscript>
+     <p class="status">
+      JavaScript is disabled. Forms, disclosures, media controls, and navigation remain available; local previews and downloads need JavaScript.
+     </p>
+    </noscript>
+   </section>
+   <section aria-labelledby="components-title" id="components">
+    <header>
+     <h2 id="components-title">
+      Templates and Web Components.
+     </h2>
+     <p>
+      Optional enhancement: clone reusable markup and pass content through a named slot.
+     </p>
+    </header>
+    <div class="grid">
+     <div>
+      <h3>
+       Reusable template
+      </h3>
+      <button hidden="" id="add-row" type="button">
+       Add example item
+      </button>
+      <ul id="template-list">
+       <li>
+        Initial example item
+       </li>
+      </ul>
+      <template id="list-item-template">
+       <li>
+        <span data-item-label="">
+        </span>
+        <button data-remove-item="" type="button">
+         Remove
+        </button>
+       </li>
+      </template>
+      <output aria-live="polite" id="item-status">
+      </output>
+     </div>
+     <div>
+      <h3>
+       Shadow DOM and slot
+      </h3>
+      <apgi-note>
+       <strong slot="title">
+        A reusable APGI note
+       </strong>
+       <p>
+        This content is passed into a default slot. The component inherits the page’s color tokens.
+       </p>
+      </apgi-note>
+      <template id="note-template">
+       <style>
+        :host{display:block;border:1.5px solid var(--color-border-control);border-radius:2px;padding:12px;background:var(--color-surface-inset);color:var(--color-text);font:inherit}::slotted(p){margin-bottom:0}header{font-weight:700}
+       </style>
+       <header>
+        <slot name="title">
+         Note
+        </slot>
+       </header>
+       <slot>
+       </slot>
+      </template>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="catalog-title" id="catalog">
+    <header>
+     <h2 id="catalog-title">
+      Element coverage and source recipes.
+     </h2>
+     <p>
+      The catalog covers the current non-obsolete MDN element families, plus SVG and MathML. Nonvisual elements live in the source; the three marked recipes are intentionally inactive.
+     </p>
+    </header>
+    <label for="catalog-filter">
+     Filter element names or categories
+    </label>
+    <input id="catalog-filter" placeholder="Try input, table, or inline" type="search"/>
+    <output aria-live="polite" id="catalog-status">
+    </output>
+    <div id="element-catalog">
+     <div class="element-group" data-element-group="">
+      <h3>
+       Document and metadata
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;html&gt;
+       </code>
+       <code>
+        &lt;head&gt;
+       </code>
+       <code>
+        &lt;title&gt;
+       </code>
+       <code>
+        &lt;base&gt;
+       </code>
+       <small>
+        (recipe)
+       </small>
+       <code>
+        &lt;link&gt;
+       </code>
+       <code>
+        &lt;meta&gt;
+       </code>
+       <code>
+        &lt;style&gt;
+       </code>
+       <code>
+        &lt;body&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Landmarks and sections
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;address&gt;
+       </code>
+       <code>
+        &lt;article&gt;
+       </code>
+       <code>
+        &lt;aside&gt;
+       </code>
+       <code>
+        &lt;footer&gt;
+       </code>
+       <code>
+        &lt;header&gt;
+       </code>
+       <code>
+        &lt;h1&gt;
+       </code>
+       <code>
+        &lt;h2&gt;
+       </code>
+       <code>
+        &lt;h3&gt;
+       </code>
+       <code>
+        &lt;h4&gt;
+       </code>
+       <code>
+        &lt;h5&gt;
+       </code>
+       <code>
+        &lt;h6&gt;
+       </code>
+       <code>
+        &lt;hgroup&gt;
+       </code>
+       <code>
+        &lt;main&gt;
+       </code>
+       <code>
+        &lt;nav&gt;
+       </code>
+       <code>
+        &lt;section&gt;
+       </code>
+       <code>
+        &lt;search&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Block content
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;blockquote&gt;
+       </code>
+       <code>
+        &lt;dd&gt;
+       </code>
+       <code>
+        &lt;div&gt;
+       </code>
+       <code>
+        &lt;dl&gt;
+       </code>
+       <code>
+        &lt;dt&gt;
+       </code>
+       <code>
+        &lt;figcaption&gt;
+       </code>
+       <code>
+        &lt;figure&gt;
+       </code>
+       <code>
+        &lt;hr&gt;
+       </code>
+       <code>
+        &lt;li&gt;
+       </code>
+       <code>
+        &lt;menu&gt;
+       </code>
+       <code>
+        &lt;ol&gt;
+       </code>
+       <code>
+        &lt;p&gt;
+       </code>
+       <code>
+        &lt;pre&gt;
+       </code>
+       <code>
+        &lt;ul&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Inline semantics
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;a&gt;
+       </code>
+       <code>
+        &lt;abbr&gt;
+       </code>
+       <code>
+        &lt;b&gt;
+       </code>
+       <code>
+        &lt;bdi&gt;
+       </code>
+       <code>
+        &lt;bdo&gt;
+       </code>
+       <code>
+        &lt;br&gt;
+       </code>
+       <code>
+        &lt;cite&gt;
+       </code>
+       <code>
+        &lt;code&gt;
+       </code>
+       <code>
+        &lt;data&gt;
+       </code>
+       <code>
+        &lt;dfn&gt;
+       </code>
+       <code>
+        &lt;em&gt;
+       </code>
+       <code>
+        &lt;i&gt;
+       </code>
+       <code>
+        &lt;kbd&gt;
+       </code>
+       <code>
+        &lt;mark&gt;
+       </code>
+       <code>
+        &lt;q&gt;
+       </code>
+       <code>
+        &lt;rp&gt;
+       </code>
+       <code>
+        &lt;rt&gt;
+       </code>
+       <code>
+        &lt;ruby&gt;
+       </code>
+       <code>
+        &lt;s&gt;
+       </code>
+       <code>
+        &lt;samp&gt;
+       </code>
+       <code>
+        &lt;small&gt;
+       </code>
+       <code>
+        &lt;span&gt;
+       </code>
+       <code>
+        &lt;strong&gt;
+       </code>
+       <code>
+        &lt;sub&gt;
+       </code>
+       <code>
+        &lt;sup&gt;
+       </code>
+       <code>
+        &lt;time&gt;
+       </code>
+       <code>
+        &lt;u&gt;
+       </code>
+       <code>
+        &lt;var&gt;
+       </code>
+       <code>
+        &lt;wbr&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Images and media
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;area&gt;
+       </code>
+       <code>
+        &lt;audio&gt;
+       </code>
+       <code>
+        &lt;img&gt;
+       </code>
+       <code>
+        &lt;map&gt;
+       </code>
+       <code>
+        &lt;track&gt;
+       </code>
+       <code>
+        &lt;video&gt;
+       </code>
+       <code>
+        &lt;embed&gt;
+       </code>
+       <code>
+        &lt;iframe&gt;
+       </code>
+       <code>
+        &lt;object&gt;
+       </code>
+       <code>
+        &lt;picture&gt;
+       </code>
+       <code>
+        &lt;source&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Graphics and math
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;svg&gt;
+       </code>
+       <code>
+        &lt;math&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Scripting and edits
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;canvas&gt;
+       </code>
+       <code>
+        &lt;noscript&gt;
+       </code>
+       <code>
+        &lt;script&gt;
+       </code>
+       <code>
+        &lt;del&gt;
+       </code>
+       <code>
+        &lt;ins&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Tables
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;caption&gt;
+       </code>
+       <code>
+        &lt;col&gt;
+       </code>
+       <code>
+        &lt;colgroup&gt;
+       </code>
+       <code>
+        &lt;table&gt;
+       </code>
+       <code>
+        &lt;tbody&gt;
+       </code>
+       <code>
+        &lt;td&gt;
+       </code>
+       <code>
+        &lt;tfoot&gt;
+       </code>
+       <code>
+        &lt;th&gt;
+       </code>
+       <code>
+        &lt;thead&gt;
+       </code>
+       <code>
+        &lt;tr&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Forms
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;button&gt;
+       </code>
+       <code>
+        &lt;datalist&gt;
+       </code>
+       <code>
+        &lt;fieldset&gt;
+       </code>
+       <code>
+        &lt;form&gt;
+       </code>
+       <code>
+        &lt;input&gt;
+       </code>
+       <code>
+        &lt;label&gt;
+       </code>
+       <code>
+        &lt;legend&gt;
+       </code>
+       <code>
+        &lt;meter&gt;
+       </code>
+       <code>
+        &lt;optgroup&gt;
+       </code>
+       <code>
+        &lt;option&gt;
+       </code>
+       <code>
+        &lt;output&gt;
+       </code>
+       <code>
+        &lt;progress&gt;
+       </code>
+       <code>
+        &lt;select&gt;
+       </code>
+       <code>
+        &lt;selectedcontent&gt;
+       </code>
+       <small>
+        (recipe)
+       </small>
+       <code>
+        &lt;textarea&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Interactive
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;details&gt;
+       </code>
+       <code>
+        &lt;dialog&gt;
+       </code>
+       <code>
+        &lt;geolocation&gt;
+       </code>
+       <small>
+        (recipe)
+       </small>
+       <code>
+        &lt;summary&gt;
+       </code>
+      </div>
+     </div>
+     <div class="element-group" data-element-group="">
+      <h3>
+       Web Components
+      </h3>
+      <div class="tag-list">
+       <code>
+        &lt;slot&gt;
+       </code>
+       <code>
+        &lt;template&gt;
+       </code>
+      </div>
+     </div>
+    </div>
+    <details>
+     <summary>
+      Optional and experimental source recipes
+     </summary>
+     <p>
+      These snippets are displayed as code. They do not alter this page’s base URL or request your location. Check browser support before adopting them.
+     </p>
+     <pre><code>&lt;!-- Optional base URL: place in head ONLY when the project needs it.
+     It changes every relative link, asset path, and fragment destination. --&gt;
+&lt;base href="https://example.com/"&gt;
+
+&lt;!-- Customizable select: use only after checking target-browser support.
+     A conventional select remains the default in this starter. --&gt;
+&lt;select style="appearance: base-select" aria-label="Optional view"&gt;
+  &lt;button type="button"&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;
+  &lt;option&gt;Overview&lt;/option&gt;
+  &lt;option&gt;Details&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Experimental location control: do not enable without a real feature
+     and an explicit, user-initiated location request. --&gt;
+&lt;geolocation&gt;Share location&lt;/geolocation&gt;</code></pre>
+    </details>
+    <p>
+     <small>
+      Reference:
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements">
+       MDN HTML elements reference
+      </a>
+      . Obsolete presentational tags are excluded from a new-project starter. Browser-owned picker and media controls retain native behavior.
+     </small>
+    </p>
+   </section>
+   <!-- END DEMO SECTIONS -->
+  </main>
+  <footer class="site-footer">
+   <div class="container row">
+    <p>
+     <strong>
+      [APGI]
+     </strong>
+     <br/>
+     <small>
+      Industrial Utilitarian · source: DESIGN.md · sample content
+     </small>
+    </p>
+    <div class="row">
+     <a href="#top">
+      Back to top
+     </a>
+     <button data-print="" hidden="" type="button">
+      Print / Save PDF
+     </button>
+    </div>
+   </div>
+  </footer>
+  <!-- Clean project body, used by the download button. -->
+  <template id="project-shell">
+   <a class="skip-link" href="#main-content">
+    Skip to content
+   </a>
+   <header class="site-header">
+    <div class="container bar">
+     <a class="brand" href="#top">
+      <img alt="" height="36" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZmlsbD0iI2U1ZTdlYiIgc3Ryb2tlPSIjMWYyOTM3IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNiAyaDhsMSA1IDQgMiA1LTIgNCA3LTQgM3Y2bDQgMy00IDctNS0yLTQgMi0xIDVoLThsLTEtNS00LTItNSAyLTQtNyA0LTN2LTZsLTQtMyA0LTcgNSAyIDQtMnoiLz48cGF0aCBkPSJNMTYgMTBjMCA4IDggMTIgOCAyME0yNCAxMGMwIDgtOCAxMi04IDIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNiAxMmg4bS02IDVoNG0tNCA2aDRtLTYgNWg4IiBzdHJva2U9IiMxZjI5MzciIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTE2IDRoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" width="36"/>
+      <span>
+       [APGI]
+      </span>
+     </a>
+     <nav aria-label="Primary navigation">
+      <a href="#overview">
+       Start here
+      </a>
+      <a href="#content">
+       Content
+      </a>
+     </nav>
+    </div>
+   </header>
+   <main class="container" id="main-content">
+    <header class="hero" id="top">
+     <hgroup>
+      <h1>
+       Your APGI project
+      </h1>
+      <p>
+       Replace this introduction with a description of what people can do here.
+      </p>
+     </hgroup>
+     <div class="row">
+      <a class="button primary" href="#content">
+       Explore the content
+      </a>
+     </div>
+    </header>
+    <section id="overview">
+     <header>
+      <h2>
+       Overview
+      </h2>
+      <p>
+       Replace this overview with your project’s purpose.
+      </p>
+     </header>
+     <div class="instrument-grid">
+      <aside class="widget span-5">
+       <h3>
+        Summary
+       </h3>
+       <p>
+        Add the information people need before starting.
+       </p>
+      </aside>
+      <div class="card span-7">
+       <h3>
+        Workspace
+       </h3>
+       <p>
+        Add the primary task or content for your project.
+       </p>
+      </div>
+     </div>
+    </section>
+    <section id="content">
+     <header>
+      <h2>
+       Content
+      </h2>
+      <p>
+       Copy the semantic patterns you need from apgi-template.html.
+      </p>
+     </header>
+    </section>
+   </main>
+   <footer class="site-footer">
+    <div class="container row">
+     <p>
+      [APGI]
+     </p>
+     <button data-print="" hidden="" type="button">
+      Print page
+     </button>
+    </div>
+   </footer>
+  </template>
+  <script id="apgi-core">
+   /* APGI CORE: safe to retain after removing demo sections.
+   DESIGN.md defines a light steel palette; no storage access or theme override is needed. */
+(() => {
+  document.querySelectorAll('[data-print]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  });
+})();
+  </script>
+  <script id="apgi-demo">
+   /* DEMO ONLY: remove this script when building your project. */
+(() => {
+  const actionStatus = document.getElementById('action-status');
+  document.querySelectorAll('[data-message]').forEach(button => button.addEventListener('click', () => {
+    actionStatus.textContent = button.dataset.message;
+  }));
+  const form = document.getElementById('example-form');
+  const formStatus = document.getElementById('form-status');
+  document.getElementById('demo-actions').disabled = false;
+  const range = document.getElementById('range');
+  const rangeValue = document.getElementById('range-value');
+  range.addEventListener('input', () => { rangeValue.value = range.value; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = document.getElementById('project-name');
+    if (!name.value.trim()) { name.setCustomValidity('Enter a project name.'); name.reportValidity(); return; }
+    formStatus.textContent = 'Preview ready: ' + name.value.trim() + '. No entries were sent or saved.';
+  });
+  document.getElementById('project-name').addEventListener('input', event => event.target.setCustomValidity(''));
+  form.addEventListener('reset', () => {
+    formStatus.textContent = 'Example fields reset.';
+    document.getElementById('project-name').setCustomValidity('');
+    requestAnimationFrame(() => { rangeValue.value = range.value; });
+  });
+  const loading = document.getElementById('loading-demo');
+  loading.hidden = false;
+  loading.addEventListener('click', async () => {
+    loading.disabled = true; loading.setAttribute('aria-busy', 'true'); loading.textContent = 'Previewing…';
+    await new Promise(resolve => setTimeout(resolve, 700));
+    loading.disabled = false; loading.removeAttribute('aria-busy'); loading.textContent = 'Preview loading';
+    actionStatus.textContent = 'Loading preview completed.';
+  });
+  const dialog = document.getElementById('example-dialog');
+  const open = document.getElementById('open-dialog');
+  if (typeof dialog.showModal === 'function') {
+    open.hidden = false;
+    open.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'clear') { form.reset(); actionStatus.textContent = 'Example draft cleared.'; }
+    });
+  }
+  if ('showPopover' in HTMLElement.prototype) document.getElementById('popover-trigger').hidden = false;
+  document.getElementById('section-search').addEventListener('submit', event => {
+    event.preventDefault();
+    const query = document.getElementById('section-query').value.trim().toLowerCase();
+    const result = document.getElementById('section-result');
+    if (!query) { result.textContent = 'Enter a section name.'; return; }
+    const match = Array.from(document.querySelectorAll('main > section')).find(section =>
+      section.querySelector('h2').textContent.toLowerCase().includes(query) || section.id.includes(query));
+    if (!match) { result.textContent = 'No matching section. Try forms, media, or typography.'; return; }
+    result.textContent = 'Found: ' + match.querySelector('h2').textContent;
+    const heading = match.querySelector('h2'); heading.tabIndex = -1; heading.focus({ preventScroll:true });
+    match.scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  const filter = document.getElementById('catalog-filter');
+  const groups = Array.from(document.querySelectorAll('[data-element-group]'));
+  filter.addEventListener('input', () => {
+    const query = filter.value.trim().toLowerCase();
+    let count = 0;
+    groups.forEach(group => { group.hidden = !group.textContent.toLowerCase().includes(query); if (!group.hidden) count++; });
+    document.getElementById('catalog-status').textContent = count + ' element groups shown.';
+  });
+  let itemCount = 0;
+  const add = document.getElementById('add-row'); add.hidden = false;
+  add.addEventListener('click', () => {
+    const clone = document.getElementById('list-item-template').content.cloneNode(true);
+    clone.querySelector('[data-item-label]').textContent = 'Example item ' + (++itemCount);
+    document.getElementById('template-list').append(clone);
+    document.getElementById('item-status').textContent = 'Example item added.';
+  });
+  document.getElementById('template-list').addEventListener('click', event => {
+    if (!event.target.matches('[data-remove-item]')) return;
+    event.target.closest('li').remove(); add.focus();
+    document.getElementById('item-status').textContent = 'Example item removed.';
+  });
+  if ('customElements' in window && !customElements.get('apgi-note')) {
+    customElements.define('apgi-note', class extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+        this.attachShadow({mode:'open'}).append(document.getElementById('note-template').content.cloneNode(true));
+      }
+    });
+  }
+  function drawCanvas() {
+    const canvas = document.getElementById('sample-canvas');
+    const context = canvas.getContext('2d'); if (!context) return;
+    const styles = getComputedStyle(document.documentElement);
+    context.fillStyle = styles.getPropertyValue('--panel'); context.fillRect(0,0,600,180);
+    ['Read','Compare','Document'].forEach((label,index) => {
+      context.fillStyle = styles.getPropertyValue('--body'); context.font = '14px "JetBrains Mono", monospace';
+      context.fillText(label,20,35+index*55);
+      context.fillStyle = styles.getPropertyValue('--link'); context.fillRect(130,18+index*55,[160,260,340][index],22);
+      context.fillStyle = styles.getPropertyValue('--body'); context.fillText([40,65,85][index]+' / 100',490,35+index*55);
+    });
+  }
+  drawCanvas();
+  const download = document.getElementById('download-starter'); download.hidden = false;
+  download.addEventListener('click', () => {
+    // Compose a clean document without the demonstration sections or demo script.
+    const doc = document.implementation.createHTMLDocument('APGI Project');
+    doc.documentElement.lang = 'en';
+    doc.documentElement.dataset.mode = 'light';
+    const charset = doc.createElement('meta'); charset.setAttribute('charset','utf-8'); doc.head.prepend(charset);
+    const viewport = doc.createElement('meta'); viewport.name='viewport'; viewport.content='width=device-width,initial-scale=1'; doc.head.append(viewport);
+    const description = doc.createElement('meta'); description.name='description'; description.content='Replace with your project description.'; doc.head.append(description);
+    document.querySelectorAll('head link').forEach(link => doc.head.append(link.cloneNode(true)));
+    doc.head.append(document.getElementById('apgi-styles').cloneNode(true));
+    doc.body.append(document.getElementById('project-shell').content.cloneNode(true));
+    doc.body.append(document.getElementById('apgi-core').cloneNode(true));
+    const blob = new Blob(['<!DOCTYPE html>\n' + doc.documentElement.outerHTML], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const link = document.createElement('a');
+    link.href=url; link.download='apgi-project.html'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    document.getElementById('download-status').textContent='Clean starter downloaded. Replace its title and example content.';
+  });
+})();
+  </script>
+ </body>
+</html>

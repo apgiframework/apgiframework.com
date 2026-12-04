@@ -1,99 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
-    <script src="assets/js/performance-optimizer.js"></script>
-    <script src="assets/js/accessibility-enhancer.js"></script>
-    <script src="assets/js/theme-manager.js"></script>
-    <script src="assets/js/form-handler.js"></script>
-    <script src="assets/js/cdn-fallbacks.js"></script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>404 - Page Not Found | APGI Framework</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Not Found | APGI Framework</title>
     <link rel="canonical" href="https://www.apgiframework.com/404.html" />
-    <meta property="og:title" content="404 - Page Not Found | APGI Framework" />
-    <meta property="og:description" content="The page you're looking for doesn't exist. Navigate back to APGI Framework homepage." />
+    <meta name="description" content="Page not found. The parameter signature you're seeking has wandered beyond our threshold." />
+    <meta property="og:title" content="404 — Not Found | APGI Framework" />
+    <meta property="og:description" content="Page not found. Navigate back to APGI Framework." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.apgiframework.com/404.html" />
     <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png" />
     <meta property="og:site_name" content="APGI Framework" />
-    <meta
-      name="description"
-      content="The page you're looking for doesn't exist. Navigate back to APGI Framework homepage."
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="alternate icon" href="favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="favicon.svg" />
-    <link rel="stylesheet" href="assets/css/tailwind-built.css" />
-    <link
-      rel="stylesheet"
-      href="assets/css/tailwind-fallback.css"
-      media="all and (prefers-reduced-data: no), (prefers-color-scheme: no), (prefers-contrast: no)"
-    />
-    <link
-      rel="stylesheet"
-      href="assets/css/tailwind-fallback.css"
-      media="(prefers-reduced-data: reduce) or (prefers-color-scheme: dark) or (prefers-contrast: high)"
-    />
-
-    <!-- Performance optimization: Preload critical resources -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    
+    <!-- Typography: Fira Code + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-      crossorigin="anonymous"
-    />
-    <link rel="preload" href="https://unpkg.com/lucide@1.40.0" as="script" />
-
-    <!-- Resource hints -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//unpkg.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="assets/css/design-system.css" />
-    <!-- Lucide Icons -->
-    <script
-      src="https://unpkg.com/lucide@1.40.0/dist/umd/lucide.js"
-      crossorigin="anonymous"
-    ></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
     <style>
+      /* ═══════════════════════════════════════════════════════════
+         APGI UTILITARIAN DESIGN SYSTEM — 404 PAGE
+         Industrial, functional, semantic parameter colors
+         ═══════════════════════════════════════════════════════════ */
+
       :root {
-        /* Modern Typography */
-        --font-display:
-          "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-body:
-          "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        /* Surfaces */
+        --canvas: #0A0F1A;
+        --panel: #1A1F2E;
+        --raised: #242938;
 
-        /* Modern Color Palette */
-        --primary: #0f172a;
-        --primary-light: #1e293b;
-        --accent: #3b82f6;
-        --accent-light: #60a5fa;
-        --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        /* Text */
+        --ink: #FFFFFF;
+        --body: #E2E8F0;
+        --muted: #94A3B8;
+        --inactive: #2C3E50;
 
-        /* Semantic Colors */
-        --success: #10b981;
-        --warning: #f59e0b;
-        --danger: #ef4444;
+        /* Semantic Parameters */
+        --threshold: #00B4FF;
+        --precision: #FF3366;
+        --error: #FFCC00;
+        --workspace: #9966FF;
+        --neuromod: #00CC99;
 
-        /* Neutral Colors */
-        --bg-primary: #ffffff;
-        --bg-secondary: #f8fafc;
-        --text-primary: #0f172a;
-        --text-secondary: #475569;
-        --text-muted: #94a3b8;
+        /* Typography */
+        --heading: 'Crimson Pro', Georgia, serif;
+        --sans: Inter, system-ui, sans-serif;
+        --mono: 'Fira Code', monospace;
 
-        /* Design Tokens */
-        --border-radius: 12px;
-        --border-radius-lg: 20px;
-        --shadow:
-          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        --shadow-lg:
-          0 20px 25px -5px rgba(0, 0, 0, 0.1),
-          0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        /* Spacing & Sizing */
+        --space-1: 8px;
+        --space-2: 16px;
+        --space-3: 24px;
+        --space-4: 32px;
+        --space-6: 48px;
+
+        /* Borders & Shadows */
+        --border-radius: 2px;
+        --border-hairline: 1px solid rgba(255, 255, 255, 0.06);
+        --border-muted: 1px solid #2C3E50;
+        --border-ruled: 2px solid #94A3B8;
+        --border-left-ruled: 3px solid #94A3B8;
+        --shadow-hard: 3px 3px 0px #000000;
+
+        /* Transitions */
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      [data-theme="light"] {
+        --canvas: #F5F7FA;
+        --panel: #FFFFFF;
+        --raised: #F9FAFB;
+        --ink: #0A0F1A;
+        --body: #1A1F2E;
+        --muted: #546E7A;
+        --inactive: #94A3B8;
       }
 
       * {
@@ -102,467 +86,376 @@
         box-sizing: border-box;
       }
 
-      body {
-        font-family: var(--font-display);
-        background: var(--bg-primary);
-        color: var(--text-primary);
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        position: relative;
-      }
-
-      .main-container {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-        max-width: 1200px;
-        width: 100%;
-      }
-
-      .error-content {
-        flex: 1;
-        text-align: left;
-      }
-
-      .error-visual {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
+      html, body {
         height: 100%;
-        background:
-          radial-gradient(
-            circle at 15% 20%,
-            rgba(59, 130, 246, 0.08) 0%,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 85% 15%,
-            rgba(102, 126, 234, 0.06) 0%,
-            transparent 55%
-          ),
-          radial-gradient(
-            circle at 50% 85%,
-            rgba(245, 158, 11, 0.04) 0%,
-            transparent 60%
-          );
-        pointer-events: none;
-        z-index: -1;
       }
 
-      @keyframes ambientShift {
-        0% {
-          transform: scale(1) translateY(0);
-        }
-        100% {
-          transform: scale(1.05) translateY(-10px);
-        }
+      body {
+        font-family: var(--sans);
+        background: var(--canvas);
+        color: var(--body);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-3);
+        min-height: 100vh;
+        font-size: 0.75rem;
       }
 
       .container {
-        max-width: 1200px;
+        max-width: 900px;
         width: 100%;
-        text-align: center;
-        position: relative;
-        z-index: 1;
+        display: grid;
+        gap: var(--space-6);
       }
 
-      .error-card {
-        background: var(--bg-primary);
-        backdrop-filter: blur(24px);
-        border-radius: var(--border-radius-lg);
-        padding: 40px;
-        box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        position: relative;
-        overflow: hidden;
-        transition: var(--transition);
-        display: flex;
+      /* ═══════════════════════════════════════════════════════════
+         404 CARD — INDUSTRIAL PANEL
+         ═══════════════════════════════════════════════════════════ */
+
+      .error-panel {
+        background: var(--panel);
+        border: 1.5px solid #4B5563;
+        border-top: 3px solid var(--error);
+        border-radius: var(--border-radius);
+        padding: var(--space-4);
+        box-shadow: var(--shadow-hard);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--space-4);
         align-items: center;
-        gap: 60px;
-      }
-
-      .error-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-      }
-
-      .error-card::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.08) 1px,
-          transparent 1px
-        );
-        background-size: 40px 40px;
-        opacity: 0.5;
-        animation: float 30s linear infinite;
-      }
-
-      @keyframes float {
-        0% {
-          transform: rotate(0deg) translateX(0);
-        }
-        100% {
-          transform: rotate(360deg) translateX(20px);
-        }
       }
 
       .error-code {
-        font-size: clamp(4rem, 12vw, 6rem);
+        font-family: var(--mono);
+        font-size: 7rem;
         font-weight: 700;
-        background: var(--accent-gradient);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-bottom: 24px;
         line-height: 1;
         letter-spacing: -0.02em;
-        position: relative;
-        z-index: 1;
+        color: var(--error);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 200px;
+      }
+
+      .error-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .error-label {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-bottom: 2px solid #94A3B8;
+        padding-bottom: var(--space-1);
       }
 
       .error-title {
-        font-size: clamp(1.25rem, 3.5vw, 1.5rem);
-        color: var(--text-primary);
-        margin-bottom: 16px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        font-family: var(--mono);
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        line-height: 1.1;
       }
 
       .error-description {
-        font-size: clamp(0.95rem, 2.5vw, 1.125rem);
-        color: var(--text-secondary);
-        margin-bottom: 32px;
-        max-width: 480px;
-        margin-left: auto;
-        margin-right: auto;
+        font-size: 0.9rem;
+        color: var(--body);
         line-height: 1.6;
+        max-width: 480px;
       }
 
-      .error-icon {
-        font-size: 3.5rem;
-        color: var(--warning);
-        margin-bottom: 24px;
-        opacity: 0.8;
-      }
+      /* ═══════════════════════════════════════════════════════════
+         ACTIONS
+         ═══════════════════════════════════════════════════════════ */
 
-      @keyframes pulse {
-        0%,
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.1);
-          opacity: 0.8;
-        }
-      }
-
-      .action-buttons {
+      .action-row {
         display: flex;
-        gap: 16px;
-        justify-content: center;
+        gap: var(--space-2);
         flex-wrap: wrap;
-        margin-bottom: 32px;
+        margin-top: var(--space-3);
       }
 
       .btn {
-        background: var(--accent-gradient);
-        color: white;
-        text-decoration: none;
-        padding: 14px 28px;
-        border-radius: var(--border-radius);
-        font-size: 15px;
+        font-family: var(--mono);
+        font-size: 11px;
         font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 10px 16px;
+        border-radius: var(--border-radius);
+        border: 1.5px solid #4B5563;
+        background: var(--canvas);
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s ease-out;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        transition: var(--transition);
+        gap: 6px;
         position: relative;
         overflow: hidden;
-        box-shadow: var(--shadow);
-        border: none;
-        cursor: pointer;
-        font-family: var(--font-display);
-        font-size: 14px;
       }
 
       .btn::before {
         content: "";
         position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 0;
-        height: 0;
-        background: rgba(255, 255, 255, 0.15);
-        border-radius: 50%;
-        transform: translate(-50%, -50%);
-        transition:
-          width 0.6s ease,
-          height 0.6s ease;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: var(--error);
+        z-index: -1;
+        transition: left 0.15s ease-out;
       }
 
       .btn:hover::before {
-        width: 300px;
-        height: 300px;
+        left: 0;
       }
 
       .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
-      }
-
-      .btn-secondary {
-        background: transparent;
-        color: var(--accent);
-        border: 2px solid var(--accent);
+        border-color: var(--error);
+        color: var(--canvas);
+        transform: translate(2px, 2px);
         box-shadow: none;
       }
 
-      .btn-secondary:hover {
-        background: rgba(59, 130, 246, 0.08);
-        border-color: var(--accent-light);
-        box-shadow: var(--shadow);
+      .btn:active {
+        transform: translate(1px, 1px);
       }
 
-      .suggestions {
-        background: var(--bg-secondary);
-        border-radius: var(--border-radius);
-        padding: 24px;
-        margin-top: 32px;
-        border: 1px solid rgba(148, 163, 184, 0.15);
+      .btn-primary {
+        background: var(--threshold);
+        border-color: var(--threshold);
+        color: var(--canvas);
       }
 
-      .suggestions h2 {
-        color: var(--text-primary);
-        margin-bottom: 16px;
-        font-size: 1.125rem;
-        font-weight: 600;
-      }
-
-      .suggestions ul {
-        list-style: none;
-        text-align: left;
-      }
-
-      .suggestions li {
-        margin-bottom: 12px;
-        padding-left: 24px;
-        position: relative;
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-      }
-
-      .suggestions li::before {
-        content: "→";
-        position: absolute;
+      .btn-primary::before {
+        background: var(--error);
         left: 0;
-        color: var(--accent);
+      }
+
+      .btn-primary:hover {
+        background: var(--error);
+        border-color: var(--error);
+      }
+
+      /* ═══════════════════════════════════════════════════════════
+         SUGGESTIONS CARD
+         ═══════════════════════════════════════════════════════════ */
+
+      .suggestions-card {
+        background: var(--panel);
+        border: 1.5px solid #4B5563;
+        border-left: 3px solid var(--threshold);
+        border-radius: var(--border-radius);
+        padding: var(--space-3);
+      }
+
+      .suggestions-label {
+        font-family: var(--mono);
+        font-size: 10px;
         font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--threshold);
+        margin-bottom: var(--space-2);
       }
 
-      .suggestions a {
-        color: var(--accent);
+      .suggestions-list {
+        list-style: none;
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      .suggestions-list li {
+        display: flex;
+        gap: var(--space-2);
+        align-items: flex-start;
+        font-size: 0.85rem;
+        color: var(--body);
+        padding-left: var(--space-2);
+        border-left: 1.5px solid #4B5563;
+        padding: var(--space-1) 0 var(--space-1) var(--space-2);
+      }
+
+      .suggestions-list a {
+        color: var(--threshold);
         text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s ease;
+        font-weight: 600;
+        transition: color 0.15s ease-out;
+        border-bottom: 1px solid transparent;
       }
 
-      .suggestions a:hover {
-        color: var(--accent-light);
-        text-decoration: underline;
+      .suggestions-list a:hover {
+        color: var(--error);
+        border-bottom: 1px solid var(--error);
       }
 
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .container {
-          padding: 16px;
-        }
+      /* ═══════════════════════════════════════════════════════════
+         METADATA FOOTER
+         ═══════════════════════════════════════════════════════════ */
 
-        .error-card {
-          flex-direction: column;
-          padding: 32px 24px;
-          gap: 32px;
+      .metadata {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        text-align: center;
+        border-top: 2px solid #94A3B8;
+        padding-top: var(--space-3);
+      }
+
+      .metadata span {
+        display: inline-block;
+        margin: 0 var(--space-1);
+      }
+
+      /* ═══════════════════════════════════════════════════════════
+         RESPONSIVE
+         ═══════════════════════════════════════════════════════════ */
+
+      @media (max-width: 640px) {
+        .error-panel {
+          grid-template-columns: 1fr;
+          gap: var(--space-3);
           text-align: center;
         }
 
-        .error-content {
-          text-align: center;
-        }
-
-        .action-buttons {
-          flex-direction: column;
-          gap: 12px;
-        }
-
-        .btn {
-          width: 100%;
-          justify-content: center;
-        }
-
-        .suggestions {
-          padding: 20px;
-        }
-      }
-
-      .suggestions li:last-child {
-        border-bottom: none;
-      }
-
-      .suggestions li:hover {
-        transform: translateX(5px);
-        color: var(--primary-color);
-      }
-
-      .suggestions i {
-        color: var(--secondary-color);
-        width: 20px;
-      }
-
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .error-card {
-          padding: 30px 20px;
-        }
-
-        .action-buttons {
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .btn {
-          width: 100%;
-          max-width: 300px;
-          justify-content: center;
-        }
-
-        .suggestions {
-          padding: 20px;
-        }
-      }
-
-      @media (max-width: 480px) {
         .error-code {
+          min-width: unset;
           font-size: 4rem;
         }
 
-        .error-title {
-          font-size: 1.3rem;
+        .error-content {
+          align-items: center;
         }
 
         .error-description {
-          font-size: 1rem;
+          max-width: 100%;
+        }
+
+        .action-row {
+          justify-content: center;
+          flex-direction: column;
+          gap: var(--space-2);
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .suggestions-card {
+          margin-top: var(--space-3);
         }
       }
 
-      /* Reduced motion support */
+      /* ═══════════════════════════════════════════════════════════
+         REDUCED MOTION
+         ═══════════════════════════════════════════════════════════ */
+
       @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
+        * {
           animation-duration: 0.01ms !important;
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
         }
+      }
 
-        .error-card::before {
-          animation: none;
+      /* ═══════════════════════════════════════════════════════════
+         PRINT STYLES
+         ═══════════════════════════════════════════════════════════ */
+
+      @media print {
+        body {
+          background: #FFFFFF;
+          color: #000000;
         }
 
-        .error-icon {
-          animation: none;
+        .error-panel {
+          background: #FFFFFF;
+          border: 1px solid #000000;
+          box-shadow: none;
         }
 
-        body::before {
-          animation: none;
+        .error-code {
+          color: #000000;
+        }
+
+        .btn {
+          color: #000000;
+          border: 1px solid #000000;
+        }
+
+        .btn-primary {
+          background: #000000;
+          color: #FFFFFF;
         }
       }
     </style>
     <link rel="stylesheet" href="assets/css/navigation.css" />
-  <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/navigation.js" defer></script>
 </head>
   <body>
-    <main id="main" class="container">
-      <div class="error-card">
+    <main class="container">
+      <!-- Error Panel -->
+      <div class="error-panel">
+        <div class="error-code">404</div>
         <div class="error-content">
-          <div class="error-code">404</div>
-          <h1 class="error-title">Page Not Found</h1>
+          <div class="error-label">Error · Parameter Not Found</div>
+          <h1 class="error-title">Threshold Crossed Into Void</h1>
           <p class="error-description">
-            Oops! The page you're looking for seems to have wandered off into
-            uncharted territory. Let us help you find your way back to APGI
-            Framework.
+            The parameter signature you're seeking has wandered beyond our gate. 
+            The prediction error was too large; the threshold exceeded reality. 
+            Return to known state space.
           </p>
-
-          <div class="action-buttons">
-            <a href="index.html" class="btn">
-              <i data-lucide="home"></i>
-              Go Home
-            </a>
-            <a href="javascript:history.back()" class="btn btn-secondary">
-              <i data-lucide="arrow-left"></i>
-              Go Back
-            </a>
-          </div>
-
-          <div class="suggestions">
-            <h2>Looking for something specific?</h2>
-            <ul>
-              <li>
-                <i data-lucide="bar-chart-3"></i>
-                <span
-                  >Take the
-                  <a href="apgi-assessment-v2.html">APGI Assessment</a></span
-                >
-              </li>
-              <li>
-                <i data-lucide="flask-conical"></i>
-                <span
-                  >Explore
-                  <a href="apgi-experiments.html">Computational Models</a></span
-                >
-              </li>
-              <li>
-                <i data-lucide="brain"></i>
-                <span
-                  >Browse the
-                  <a href="papers-index.html">Research Papers</a></span
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="error-visual">
-          <div class="error-icon">
-            <i data-lucide="compass"></i>
+          <div class="action-row">
+            <a href="/" class="btn btn-primary">Home</a>
+            <a href="javascript:history.back()" class="btn">Go Back</a>
           </div>
         </div>
       </div>
-    </main>
 
-    <!-- Initialize Lucide icons -->
-    <script>
-      lucide.createIcons();
-    </script>
+      <!-- Suggestions Card -->
+      <div class="suggestions-card">
+        <div class="suggestions-label">Recalibrate Your Navigation</div>
+        <ul class="suggestions-list">
+          <li>
+            <span>→</span>
+            <span>Take the <a href="/consciousness-quiz.html">Consciousness Assessment</a></span>
+          </li>
+          <li>
+            <span>→</span>
+            <span>Read the <a href="/papers-index.html">Research Papers</a></span>
+          </li>
+          <li>
+            <span>→</span>
+            <span>Explore the <a href="/apgi-apgi-assessment.html">Full APGI Battery</a></span>
+          </li>
+          <li>
+            <span>→</span>
+            <span>Return to <a href="/">APGI Framework Home</a></span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Footer Metadata -->
+      <div class="metadata">
+        <span>404.html</span>
+        <span>·</span>
+        <span>Threshold: Exceeded</span>
+        <span>·</span>
+        <span>Precision Error: 100%</span>
+      </div>
+    </main>
   </body>
 </html>
