@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APGI — A Computational Framework for Conscious Access</title>
+<meta name="description" content="Explore APGI, an open computational framework for conscious access, adaptive thresholds, predictive processing, allostatic regulation and independent scientific research.">
+<meta name="keywords" content="APGI Framework, conscious access, computational neuroscience, adaptive thresholds, predictive processing, interoception, allostasis, neural ignition, precision weighting, consciousness research, reservoir computing, formal verification, Lean theorem prover, open science, computational cognition">
+<meta name="author" content="Dimitry Pesochin">
+<meta name="version" content="APGI v1.2">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://apgiframework.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APGI — A Computational Framework for Conscious Access">
+<meta property="og:description" content="An open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access.">
+<meta property="og:url" content="https://apgiframework.com/">
+<meta property="og:site_name" content="APGI Framework">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="APGI — A Computational Framework for Conscious Access">
+<meta name="twitter:description" content="An open computational research framework for conscious access. Testable commitments. Open research.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "APGI Framework",
+  "author": { "@type": "Person", "name": "Dimitry Pesochin", "identifier": "https://orcid.org/0009-0005-0328-2896" },
+  "version": "v1.2",
+  "url": "https://apgiframework.com/",
+  "about": "Computational theory of conscious access",
+  "keywords": "conscious access, computational neuroscience, adaptive thresholds, predictive processing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "APGI Framework",
+  "codeRepository": "https://github.com/apgiframework",
+  "author": { "@type": "Person", "name": "Dimitry Pesochin" },
+  "version": "v1.2",
+  "license": "See release records"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ APGI Neo-Brutalist Stylesheet ============ */
+:root {
+  --neo-cream: #fef08a;
+  --neo-pink: #f43f5e;
+  --neo-cyan: #38bdf8;
+  --neo-lime: #84cc16;
+  --purple-brutal: #a855f7;
+  --orange-brutal: #f97316;
+  --pure-black: #000000;
+  --pure-white: #ffffff;
+  --surface-inset: #f3f4f6;
+  --text-muted: #171717;
+  --border: 2.5px solid #000000;
+  --border-thin: 2px solid #000000;
+  --shadow: 5px 5px 0px #000000;
+  --shadow-sm: 4px 4px 0px #000000;
+  --shadow-lg: 7px 7px 0px #000000;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--pure-black);
+  background: var(--pure-white);
+  background-image:
+    linear-gradient(45deg, rgba(254,240,138,0.15) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(56,189,248,0.10) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(244,63,94,0.10) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(132,204,22,0.10) 75%);
+  background-size: 60px 60px;
+  background-position: 0 0, 0 30px, 30px -30px, -30px 0;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+h4 { font-size: 1.05rem; }
+
+a { color: var(--pure-black); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { background: var(--neo-cream); }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 9999;
+  background: var(--neo-pink); color: var(--pure-white);
+  padding: 0.6rem 1rem; border: var(--border); font-weight: 700;
+}
+.skip:focus { left: 0; }
+
+/* ============ Header / Nav ============ */
+header.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--pure-white);
+  border-bottom: var(--border);
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-head); font-weight: 800;
+  background: var(--neo-cream); border: var(--border);
+  padding: 0.25rem 0.6rem; box-shadow: var(--shadow-sm);
+}
+.brand .logo-mark {
+  width: 22px; height: 22px; background: var(--pure-black);
+  display: inline-block; position: relative;
+}
+.brand .logo-mark::before {
+  content: ''; position: absolute; inset: 4px;
+  background: var(--neo-pink);
+}
+.brand .ver { font-family: var(--font-mono); font-size: 0.7rem; background: var(--pure-black); color: var(--pure-white); padding: 0.1rem 0.35rem; }
+
+nav.primary { display: flex; gap: 0.25rem; flex-wrap: wrap; flex: 1; }
+nav.primary details {
+  position: relative;
+}
+nav.primary summary {
+  list-style: none; cursor: pointer;
+  font-family: var(--font-head); font-weight: 700;
+  font-size: 0.8rem; letter-spacing: 0.04em;
+  padding: 0.35rem 0.6rem; border: var(--border-thin);
+  background: var(--pure-white);
+  display: inline-block;
+}
+nav.primary summary::-webkit-details-marker { display: none; }
+nav.primary summary:hover { background: var(--neo-cream); }
+nav.primary details[open] summary { background: var(--pure-black); color: var(--pure-white); }
+nav.primary details .dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0;
+  background: var(--pure-white); border: var(--border);
+  box-shadow: var(--shadow);
+  min-width: 220px; padding: 0.25rem;
+  display: grid; gap: 0.15rem;
+  z-index: 200;
+}
+nav.primary details .dropdown a {
+  display: block; padding: 0.35rem 0.6rem;
+  text-decoration: none; font-size: 0.85rem;
+  border: 2px solid transparent;
+}
+nav.primary details .dropdown a:hover {
+  background: var(--neo-cream); border-color: var(--pure-black);
+}
+
+.cat-understand summary { border-color: var(--pure-black); }
+.cat-understand[open] summary { background: var(--neo-cyan); color: var(--pure-black); }
+.cat-research[open] summary { background: var(--neo-lime); color: var(--pure-black); }
+.cat-technology[open] summary { background: var(--neo-pink); color: var(--pure-white); }
+.cat-participate[open] summary { background: var(--neo-cream); color: var(--pure-black); }
+.cat-resources[open] summary { background: var(--orange-brutal); color: var(--pure-white); }
+
+.search-box {
+  display: flex; align-items: center; gap: 0.25rem;
+}
+.search-box input {
+  font-family: var(--font-body); font-size: 0.85rem;
+  padding: 0.35rem 0.5rem; background: var(--pure-white);
+  border: var(--border-thin); min-width: 160px;
+}
+.search-box input:focus { outline: none; border-color: var(--neo-cyan); border-width: 2.5px; }
+.search-box button {
+  font-family: var(--font-head); font-weight: 700;
+  font-size: 0.75rem; padding: 0.35rem 0.6rem;
+  background: var(--pure-black); color: var(--pure-white);
+  border: var(--border-thin); cursor: pointer;
+}
+.search-box button:hover { background: var(--neo-pink); color: var(--pure-white); }
+
+.menu-toggle {
+  display: none; cursor: pointer;
+  background: var(--pure-black); color: var(--pure-white);
+  border: var(--border-thin); padding: 0.4rem 0.7rem;
+  font-family: var(--font-head); font-weight: 700;
+}
+
+/* ============ Layout ============ */
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+section.page-section {
+  background: var(--pure-white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  scroll-margin-top: 90px;
+}
+section.page-section > h2 {
+  border-bottom: var(--border);
+  padding-bottom: 0.5rem; margin-bottom: 1rem;
+  display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap;
+}
+section.page-section > h2 .slug {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400;
+  background: var(--surface-inset); border: var(--border-thin);
+  padding: 0.15rem 0.4rem; letter-spacing: 0;
+}
+
+.section-tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.2rem 0.5rem; border: var(--border-thin); margin-bottom: 0.75rem;
+}
+.tag-understand { background: var(--neo-cyan); color: var(--pure-black); }
+.tag-research { background: var(--neo-lime); color: var(--pure-black); }
+.tag-technology { background: var(--neo-pink); color: var(--pure-white); }
+.tag-participate { background: var(--neo-cream); color: var(--pure-black); }
+.tag-resources { background: var(--orange-brutal); color: var(--pure-white); }
+
+p { margin-bottom: 0.85rem; }
+ul, ol { margin: 0 0 1rem 1.25rem; }
+li { margin-bottom: 0.35rem; }
+
+/* ============ Hero ============ */
+.hero {
+  background: var(--pure-black); color: var(--pure-white);
+  border: 3px solid var(--pure-black);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem; margin-bottom: 1.75rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px; background: var(--neo-pink);
+  transform: rotate(15deg); opacity: 0.9;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -30px; left: -30px;
+  width: 140px; height: 140px; background: var(--neo-cyan);
+  border-radius: 50%; opacity: 0.85;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero .eyebrow {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
+  background: var(--neo-cream); color: var(--pure-black);
+  padding: 0.25rem 0.5rem; border: var(--border-thin); display: inline-block; margin-bottom: 0.75rem;
+}
+.hero h1 { color: var(--pure-white); margin-bottom: 1rem; }
+.hero h1 .accent { color: var(--neo-cream); }
+.hero p { font-size: 1.05rem; max-width: 720px; color: var(--pure-white); }
+.hero .cta-row { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-block; font-family: var(--font-head); font-weight: 700;
+  font-size: 0.85rem; letter-spacing: 0.04em;
+  padding: 0.5rem 1rem; border: var(--border);
+  text-decoration: none; cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0px #000; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #000; }
+.btn-primary { background: var(--neo-pink); color: var(--pure-white); }
+.btn-secondary { background: var(--neo-cream); color: var(--pure-black); }
+.btn-cyan { background: var(--neo-cyan); color: var(--pure-black); }
+.btn-lime { background: var(--neo-lime); color: var(--pure-black); }
+.btn-black { background: var(--pure-black); color: var(--pure-white); }
+
+/* ============ Stat grid ============ */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem; margin-bottom: 1.75rem;
+}
+.stat-card {
+  background: var(--pure-white); border: var(--border);
+  box-shadow: var(--shadow-sm); padding: 1rem;
+}
+.stat-card .num {
+  font-family: var(--font-head); font-weight: 800; font-size: 2.5rem;
+  line-height: 1; letter-spacing: -0.04em;
+}
+.stat-card .label { font-size: 0.85rem; margin-top: 0.25rem; }
+.stat-card:nth-child(1) .num { color: var(--neo-pink); }
+.stat-card:nth-child(2) .num { color: var(--neo-cyan); }
+.stat-card:nth-child(3) .num { color: var(--purple-brutal); }
+.stat-card:nth-child(4) .num { color: var(--neo-lime); }
+
+/* ============ Cards ============ */
+.card {
+  background: var(--surface-inset); border: var(--border-thin);
+  padding: 1rem; margin-bottom: 0.75rem;
+}
+.card.accent-cyan { background: var(--neo-cyan); }
+.card.accent-pink { background: var(--neo-pink); color: var(--pure-white); }
+.card.accent-cream { background: var(--neo-cream); }
+.card.accent-lime { background: var(--neo-lime); }
+.card.accent-purple { background: var(--purple-brutal); color: var(--pure-white); }
+.card.accent-orange { background: var(--orange-brutal); color: var(--pure-white); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+
+/* ============ Tables ============ */
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; border: var(--border-thin); }
+table {
+  width: 100%; border-collapse: collapse; background: var(--pure-white);
+  font-size: 0.88rem;
+}
+th, td { padding: 0.55rem 0.7rem; text-align: left; border: 1.5px solid var(--pure-black); vertical-align: top; }
+th { background: var(--pure-black); color: var(--pure-white); font-family: var(--font-head); font-weight: 700; }
+tr:nth-child(even) td { background: var(--surface-inset); }
+
+/* ============ Pills / Chips ============ */
+.pill {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+  font-weight: 700; padding: 0.15rem 0.5rem;
+  background: var(--pure-white); border: var(--border-thin);
+  border-radius: 9999px; margin-right: 0.25rem;
+}
+.pill-cyan { background: var(--neo-cyan); }
+.pill-pink { background: var(--neo-pink); color: var(--pure-white); }
+.pill-cream { background: var(--neo-cream); }
+.pill-lime { background: var(--neo-lime); }
+.pill-purple { background: var(--purple-brutal); color: var(--pure-white); }
+.pill-orange { background: var(--orange-brutal); color: var(--pure-white); }
+
+/* ============ Step list ============ */
+.step-list { counter-reset: step; list-style: none; margin-left: 0; }
+.step-list li {
+  counter-increment: step; position: relative;
+  padding: 0.75rem 0.75rem 0.75rem 3.5rem;
+  background: var(--surface-inset); border: var(--border-thin);
+  margin-bottom: 0.5rem;
+}
+.step-list li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute; left: 0.5rem; top: 0.5rem;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.25rem;
+  background: var(--pure-black); color: var(--pure-white);
+  padding: 0.15rem 0.4rem;
+}
+
+/* ============ Accordion ============ */
+.accordion details {
+  background: var(--pure-white); border: var(--border-thin);
+  margin-bottom: 0.4rem;
+}
+.accordion summary {
+  cursor: pointer; padding: 0.65rem 0.85rem;
+  font-family: var(--font-head); font-weight: 700;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+  gap: 0.5rem;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: '+'; font-family: var(--font-mono); font-weight: 700; }
+.accordion details[open] summary { background: var(--neo-cream); border-bottom: var(--border-thin); }
+.accordion details[open] summary::after { content: '−'; }
+.accordion .body { padding: 0.85rem; }
+
+/* ============ Protocol / Challenge cards ============ */
+.proto-card, .challenge-card {
+  background: var(--pure-white); border: var(--border);
+  box-shadow: var(--shadow-sm); padding: 1rem; margin-bottom: 0.85rem;
+}
+.proto-card h4, .challenge-card h4 { margin-bottom: 0.35rem; }
+.proto-card .meta { font-family: var(--font-mono); font-size: 0.75rem; margin-bottom: 0.5rem; }
+.proto-card details { margin-top: 0.5rem; }
+.proto-card details summary { cursor: pointer; font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0; }
+
+/* ============ Simulator ============ */
+.simulator {
+  background: var(--pure-black); color: var(--pure-white);
+  border: 3px solid var(--pure-black);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem; margin: 1rem 0;
+}
+.simulator h4 { color: var(--neo-cream); margin-bottom: 0.5rem; }
+.simulator .sim-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+  margin-top: 1rem;
+}
+.simulator .sim-outputs { display: grid; gap: 0.75rem; }
+.simulator .out-block {
+  background: var(--pure-white); color: var(--pure-black);
+  border: 2px solid var(--pure-white);
+  padding: 0.85rem;
+}
+.simulator .out-block .label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.simulator .out-block .value {
+  font-family: var(--font-head); font-weight: 800; font-size: 2.25rem;
+  line-height: 1; letter-spacing: -0.03em;
+}
+.simulator .out-block .value.pink { color: var(--neo-pink); }
+.simulator .out-block .value.cyan { color: var(--neo-cyan); }
+.simulator .controls { display: grid; gap: 0.75rem; }
+.simulator .ctrl label {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 0.78rem;
+  margin-bottom: 0.25rem;
+}
+.simulator .ctrl label .val { font-weight: 700; color: var(--neo-cream); }
+.simulator input[type="range"] {
+  width: 100%; -webkit-appearance: none; appearance: none;
+  height: 14px; background: var(--pure-white); border: 2px solid var(--pure-white);
+}
+.simulator input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; background: var(--neo-pink);
+  border: 2px solid var(--pure-white); cursor: pointer;
+}
+.simulator input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; background: var(--neo-pink);
+  border: 2px solid var(--pure-white); cursor: pointer;
+}
+.simulator .chart {
+  background: var(--pure-white); border: 2px solid var(--pure-white);
+  margin-top: 0.75rem; height: 140px; position: relative; overflow: hidden;
+}
+.simulator .chart svg { width: 100%; height: 100%; display: block; }
+.simulator .chart .x-axis { font-family: var(--font-mono); font-size: 9px; fill: var(--pure-black); }
+.simulator .reset {
+  margin-top: 0.75rem; background: var(--neo-cream); color: var(--pure-black);
+  border: 2px solid var(--pure-white); padding: 0.4rem 0.75rem;
+  font-family: var(--font-head); font-weight: 700; cursor: pointer;
+}
+.simulator .disclaimer {
+  font-size: 0.78rem; margin-top: 0.85rem;
+  border-top: 1px dashed var(--pure-white); padding-top: 0.6rem;
+  color: #d4d4d4;
+}
+
+/* ============ Form ============ */
+form.proto-form { display: grid; gap: 0.65rem; max-width: 540px; }
+form.proto-form label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
+form.proto-form input, form.proto-form textarea, form.proto-form select {
+  font-family: var(--font-body); font-size: 0.9rem;
+  padding: 0.45rem 0.55rem; background: var(--pure-white);
+  border: var(--border-thin);
+}
+form.proto-form input:focus, form.proto-form textarea:focus, form.proto-form select:focus {
+  outline: none; border-color: var(--neo-cyan); border-width: 2.5px;
+}
+form.proto-form .actions { display: flex; gap: 0.5rem; }
+
+/* ============ Tier badges ============ */
+.tier-badge {
+  display: inline-block; font-family: var(--font-head); font-weight: 800;
+  padding: 0.25rem 0.55rem; border: var(--border-thin); margin-bottom: 0.4rem;
+}
+.tier-1 { background: var(--orange-brutal); color: var(--pure-white); }
+.tier-2 { background: var(--neo-cyan); color: var(--pure-black); }
+.tier-3 { background: var(--neo-lime); color: var(--pure-black); }
+
+/* ============ Note callouts ============ */
+.note {
+  background: var(--surface-inset); border-left: 6px solid var(--pure-black);
+  padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.88rem;
+}
+.note.warn { background: var(--neo-cream); border-left-color: var(--neo-pink); }
+
+/* ============ Footer ============ */
+footer.site-footer {
+  background: var(--pure-black); color: var(--pure-white);
+  border-top: 3px solid var(--pure-black);
+  padding: 2.5rem 1.5rem 1.5rem; margin-top: 2rem;
+}
+footer.site-footer .footer-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+footer.site-footer h4 {
+  color: var(--neo-cream); margin-bottom: 0.5rem; font-size: 0.95rem;
+}
+footer.site-footer a { color: var(--pure-white); text-decoration: none; display: block; padding: 0.15rem 0; font-size: 0.85rem; }
+footer.site-footer a:hover { color: var(--pure-black); background: var(--neo-cream); }
+footer.site-footer .footer-bottom {
+  max-width: 1200px; margin: 1.5rem auto 0;
+  border-top: 1px solid #444; padding-top: 1rem;
+  font-size: 0.78rem; color: #b5b5b5;
+}
+footer.site-footer .external-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+footer.site-footer .external-row a {
+  display: inline-block; padding: 0.25rem 0.55rem;
+  border: 2px solid var(--pure-white); font-family: var(--font-mono); font-size: 0.75rem;
+}
+
+/* ============ Back to top ============ */
+#back-to-top {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90;
+  background: var(--neo-pink); color: var(--pure-white);
+  border: var(--border); box-shadow: var(--shadow-sm);
+  padding: 0.6rem 0.85rem; cursor: pointer;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;
+  display: none;
+}
+#back-to-top.show { display: block; }
+#back-to-top:hover { background: var(--neo-cream); color: var(--pure-black); }
+
+/* ============ Search highlight ============ */
+.search-hidden { display: none !important; }
+.search-hit { background: var(--neo-cream) !important; }
+
+/* ============ Roadmap ============ */
+.roadmap { counter-reset: rm; list-style: none; margin-left: 0; }
+.roadmap li {
+  counter-increment: rm; position: relative;
+  padding: 0.85rem 0.85rem 0.85rem 3.75rem;
+  background: var(--pure-white); border: var(--border-thin);
+  margin-bottom: 0.5rem;
+}
+.roadmap li::before {
+  content: counter(rm); position: absolute; left: 0.6rem; top: 0.6rem;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.5rem;
+  background: var(--neo-pink); color: var(--pure-white);
+  width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center;
+  border: var(--border-thin);
+}
+.roadmap li .when { font-family: var(--font-mono); font-size: 0.78rem; }
+
+/* ============ Responsive ============ */
+@media (max-width: 860px) {
+  nav.primary { display: none; width: 100%; flex-direction: column; }
+  nav.primary.open { display: flex; }
+  nav.primary details { width: 100%; }
+  nav.primary summary { width: 100%; }
+  nav.primary details .dropdown {
+    position: static; box-shadow: none; border: none;
+    border-top: var(--border-thin); margin-top: 0.25rem;
+  }
+  .menu-toggle { display: block; }
+  .search-box { order: 5; width: 100%; }
+  .search-box input { flex: 1; min-width: 0; }
+  .simulator .sim-grid { grid-template-columns: 1fr; }
+  section.page-section { padding: 1.25rem; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 1.5rem 1rem; }
+  .stat-card .num { font-size: 2rem; }
+}
+
+/* Print */
+@media print {
+  header, footer, #back-to-top, .menu-toggle, .search-box { display: none !important; }
+  body { background: white; }
+  section.page-section { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to main content</a>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header" role="banner">
+  <a href="#home" class="brand" aria-label="APGI home">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span>APGI</span>
+    <span class="ver">v1.2</span>
+  </a>
+
+  <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">MENU</button>
+
+  <nav class="primary" id="primary-nav" aria-label="Primary navigation">
+    <details class="cat-understand">
+      <summary>Understand</summary>
+      <div class="dropdown">
+        <a href="#start">Introduction</a>
+        <a href="#theory">Theory</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#compare">Comparison</a>
+        <a href="#applications">Applications</a>
+      </div>
+    </details>
+    <details class="cat-research">
+      <summary>Research</summary>
+      <div class="dropdown">
+        <a href="#papers">Publications</a>
+        <a href="#specification">Specification</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#predictions">Predictions</a>
+        <a href="#protocols">Protocols</a>
+        <a href="#replicate">Replication</a>
+        <a href="#data">Data</a>
+        <a href="#limitations">Limitations</a>
+      </div>
+    </details>
+    <details class="cat-technology">
+      <summary>Technology</summary>
+      <div class="dropdown">
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#verify">Verification</a>
+        <a href="#validation">Validation</a>
+        <a href="#playground">Playground</a>
+        <a href="#developers">Developers</a>
+        <a href="#assessment">Assessment</a>
+      </div>
+    </details>
+    <details class="cat-participate">
+      <summary>Participate</summary>
+      <div class="dropdown">
+        <a href="#contribute">Contribute</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#collaborate">Collaborate</a>
+        <a href="#students">Students</a>
+        <a href="#community">Community</a>
+      </div>
+    </details>
+    <details class="cat-resources">
+      <summary>Resources</summary>
+      <div class="dropdown">
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#glossary">Glossary</a>
+        <a href="#press">Press</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#releases">Releases</a>
+        <a href="#cite">Citation</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#governance">Governance</a>
+      </div>
+    </details>
+  </nav>
+
+  <div class="search-box" role="search">
+    <input type="search" id="site-search" placeholder="Search APGI content…" aria-label="Search APGI content">
+    <button type="button" id="search-btn" aria-label="Run search">SEARCH</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO / HOME ============ -->
+<section class="hero" id="home" aria-labelledby="home-title">
+  <div class="hero-content">
+    <span class="eyebrow">OPEN SCIENCE · COMPUTATIONAL NEUROSCIENCE · v1.2</span>
+    <h1 id="home-title">APGI <span class="accent">·</span> Science · Technology · Research</h1>
+    <p><strong>Why does some information become conscious while the rest remains outside awareness?</strong></p>
+    <p>APGI is an open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access.</p>
+    <p style="font-size:0.85rem; font-style:italic; color:var(--neo-cream);">Conceptual illustration of threshold-dependent access. Not empirical data.</p>
+    <div class="cta-row">
+      <a href="#start" class="btn btn-primary">Explore APGI</a>
+      <a href="#ecosystem" class="btn btn-secondary">Explore the code</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stat-grid" aria-label="APGI at a glance">
+  <div class="stat-card"><div class="num">4</div><div class="label">Scientific manuscripts</div></div>
+  <div class="stat-card"><div class="num">8</div><div class="label">Experimental protocols</div></div>
+  <div class="stat-card"><div class="num">2</div><div class="label">Core commitments</div></div>
+  <div class="stat-card"><div class="num">3</div><div class="label">Epistemic tiers</div></div>
+</div>
+
+<!-- ============ HOME CONTENT ============ -->
+<section class="page-section" id="home-content" aria-labelledby="home-content-title">
+  <h2 id="home-content-title">A scientific framework built to be tested <span class="slug">/</span></h2>
+  <p>Your brain continuously processes sensory information, bodily signals, memories and expectations. Only a fraction of that information becomes available for conscious report, flexible decisions and deliberate action.</p>
+  <p>APGI investigates the mechanisms that determine this selection.</p>
+  <p>It proposes that conscious access depends on the interaction between incoming evidence, its estimated reliability, accumulated prediction error and a threshold regulated by the organism's current and anticipated needs.</p>
+
+  <h3 style="margin-top:1.25rem;">Two core commitments</h3>
+  <div class="grid-2" style="margin-top:0.75rem;">
+    <div class="card accent-pink">
+      <span class="pill pill-cream">C1</span>
+      <h4>Thresholded access</h4>
+      <p>Conscious access involves a steep, probabilistic transition near a decision boundary rather than a purely gradual increase in processing.</p>
+    </div>
+    <div class="card accent-cyan">
+      <span class="pill">C2</span>
+      <h4>Allostatic threshold regulation</h4>
+      <p>The threshold for conscious access changes with metabolic cost and anticipated information value.</p>
+    </div>
+  </div>
+  <p style="margin-top:0.75rem;">These commitments define the scientific core of APGI. Both are open to empirical disconfirmation.</p>
+
+  <h3 style="margin-top:1.25rem;">One framework. Four ways to participate.</h3>
+  <div class="grid-2" style="margin-top:0.75rem;">
+    <div class="card accent-cyan">
+      <h4>Understand the science</h4>
+      <p>Explore the mechanisms, mathematical architecture and scientific foundations of APGI.</p>
+      <p><a href="#theory">Explore the theory →</a></p>
+    </div>
+    <div class="card accent-lime">
+      <h4>Test the predictions</h4>
+      <p>Examine the experimental protocols, evidence and falsification criteria.</p>
+      <p><a href="#protocols">Explore the research →</a></p>
+    </div>
+    <div class="card accent-pink">
+      <h4>Use the technology</h4>
+      <p>Run simulations, examine implementations and explore formal verification.</p>
+      <p><a href="#playground">Explore the software →</a></p>
+    </div>
+    <div class="card accent-cream">
+      <h4>Join the research</h4>
+      <p>Contribute experiments, mathematical proofs, software or independent criticism.</p>
+      <p><a href="#contribute">Participate in APGI →</a></p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Open by design</h3>
+  <p>APGI makes its scientific assumptions, mathematical definitions, research protocols, software implementations and unresolved questions accessible for independent examination.</p>
+  <p>The objective is to develop a framework that researchers can reproduce, compare, challenge and improve.</p>
+  <p style="font-family:var(--font-head); font-weight:800; font-size:1.15rem; margin-top:0.5rem;">Read it. Run it. Test it. Challenge it.</p>
+  <div class="cta-row" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#papers" class="btn btn-black">READ THE PAPERS</a>
+    <a href="#theory" class="btn btn-secondary">EXPLORE THE FRAMEWORK</a>
+    <a href="#contribute" class="btn btn-primary">JOIN THE RESEARCH</a>
+  </div>
+</section>
+
+<!-- ============ #START — INTRODUCTION ============ -->
+<section class="page-section" id="start" aria-labelledby="start-title">
+  <span class="section-tag tag-understand">Understand · /start</span>
+  <h2 id="start-title">APGI in Five Minutes <span class="slug">/start</span></h2>
+
+  <h3>Why does information become conscious?</h3>
+  <p>Imagine reading a book in a crowded café.</p>
+  <p>Your brain receives conversations, background music, visual movements, bodily sensations and the words on the page. Most of these signals remain outside your immediate awareness.</p>
+  <p>Then someone mentions your name. Your attention shifts.</p>
+  <p>Why did that particular signal become consciously accessible? Why did other signals remain in the background? Why might your response differ when you are tired, hungry, stressed or expecting important information?</p>
+  <p>APGI proposes a computational explanation for this selection process.</p>
+
+  <h3 style="margin-top:1.25rem;">The central idea</h3>
+  <p>The brain continuously generates expectations about external events and internal bodily states.</p>
+  <p>Differences between expectations and incoming signals produce prediction errors. The system assigns different weights to these errors according to their estimated reliability and accumulates relevant evidence over time.</p>
+  <p>APGI proposes that this accumulated evidence interacts with an adaptive threshold to determine the probability of conscious access.</p>
+
+  <h3 style="margin-top:1.25rem;">The seven-step conceptual sequence</h3>
+  <ol class="step-list">
+    <li><strong>Predict</strong> — Generate expectations about external events and internal bodily states.</li>
+    <li><strong>Compare</strong> — Calculate differences between expected and incoming signals.</li>
+    <li><strong>Weight</strong> — Adjust the influence of prediction errors according to estimated precision.</li>
+    <li><strong>Accumulate</strong> — Integrate weighted evidence over time.</li>
+    <li><strong>Regulate</strong> — Adjust the access threshold according to allostatic conditions.</li>
+    <li><strong>Ignite</strong> — Generate a probabilistic access event.</li>
+    <li><strong>Recover</strong> — Update the relevant states and continue processing.</li>
+  </ol>
+  <p class="note">Simplified conceptual sequence. The canonical implementation specifies the complete execution order.</p>
+
+  <h3 style="margin-top:1.25rem;">Why the threshold matters</h3>
+  <p>A fixed threshold would provide the same access boundary under every condition.</p>
+  <p>APGI proposes that the threshold changes with the organism's metabolic constraints and anticipated information value.</p>
+  <p>This creates a scientific question: can physiological and motivational conditions alter conscious access through threshold regulation, independently of changes in sensory sensitivity?</p>
+  <p>The APGI experimental program is designed to investigate questions of this kind.</p>
+
+  <h3 style="margin-top:1.25rem;">What makes APGI different?</h3>
+  <p>APGI brings together several established research traditions within an explicit computational architecture:</p>
+  <ul>
+    <li>Predictive processing and precision weighting.</li>
+    <li>Interoception and allostatic regulation.</li>
+    <li>Threshold-dependent conscious access.</li>
+    <li>Recurrent neural dynamics and reservoir computing.</li>
+    <li>Temporal organization across multiple timescales.</li>
+    <li>Thermodynamic and information-theoretic constraints.</li>
+  </ul>
+  <p>These traditions provide foundations and implementation hypotheses. Their existing evidence does not automatically establish APGI's distinctive commitments.</p>
+
+  <h3 style="margin-top:1.25rem;">What APGI does not claim</h3>
+  <p>APGI does not claim to explain every aspect of consciousness, solve the problem of subjective experience, diagnose psychological conditions or provide a validated personality classification.</p>
+  <p>Its primary scientific target is access consciousness: how information becomes available for flexible report, decision-making and deliberate control.</p>
+
+  <h3 style="margin-top:1.25rem;">How can you explore APGI?</h3>
+  <p>Read the scientific manuscripts, experiment with computational demonstrations, examine the mathematical specification or participate in independent testing.</p>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+    <a href="#theory" class="btn btn-cyan">READ THE THEORY</a>
+    <a href="#playground" class="btn btn-primary">TRY THE PLAYGROUND</a>
+    <a href="#predictions" class="btn btn-secondary">EXPLORE THE PREDICTIONS</a>
+  </div>
+</section>
+
+<!-- ============ #THEORY ============ -->
+<section class="page-section" id="theory" aria-labelledby="theory-title">
+  <span class="section-tag tag-understand">Understand · /theory</span>
+  <h2 id="theory-title">Scientific Commitments and Architecture <span class="slug">/theory</span></h2>
+
+  <h3>A computational theory of access consciousness</h3>
+  <p>APGI investigates the computational conditions under which information becomes available for conscious report, flexible decision-making and deliberate control.</p>
+  <p>The framework describes conscious access as a dynamic interaction between prediction errors, precision weighting, evidence accumulation and allostatic threshold regulation.</p>
+
+  <h3 style="margin-top:1.25rem;">The two load-bearing commitments</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Commitment</th><th>Scientific proposition</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-pink">C1</span></td><td>Thresholded access</td><td>Conscious access involves a steep, probabilistic transition near a decision boundary.</td></tr>
+        <tr><td><span class="pill pill-cyan">C2</span></td><td>Allostatic threshold regulation</td><td>The access threshold is a dynamic state influenced by metabolic cost and anticipated information value.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These commitments define the distinctive scientific position of APGI.</p>
+  <p>A failure of an auxiliary mechanism does not automatically invalidate the entire framework. Conversely, evidence supporting an auxiliary mechanism does not establish the validity of the core commitments.</p>
+
+  <h3 style="margin-top:1.25rem;">The minimal computational core</h3>
+  <p>The minimal APGI model consists of three components:</p>
+  <ol>
+    <li><strong>Two-channel precision-weighted prediction error:</strong> processing of external sensory information and internal bodily signals.</li>
+    <li><strong>Dynamic threshold regulation:</strong> adjustment of the access boundary according to allostatic conditions.</li>
+    <li><strong>Stochastic ignition:</strong> generation of discrete access events according to a probability-based rule.</li>
+  </ol>
+
+  <h3 style="margin-top:1.25rem;">Scientific foundations</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Research tradition</th><th>Role within APGI</th></tr></thead>
+      <tbody>
+        <tr><td>Predictive processing</td><td>Prediction-error computation and precision weighting</td></tr>
+        <tr><td>Interoceptive inference</td><td>Integration of internal bodily signals</td></tr>
+        <tr><td>Allostasis</td><td>Regulation based on current and anticipated physiological needs</td></tr>
+        <tr><td>Global neuronal workspace</td><td>Scientific context for widespread information availability</td></tr>
+        <tr><td>Somatic marker hypothesis</td><td>Optional mechanism connecting bodily signals with anticipated outcomes</td></tr>
+        <tr><td>Recurrent neural dynamics</td><td>Candidate implementation of nonlinear access transitions</td></tr>
+        <tr><td>Reservoir computing</td><td>Candidate computational substrate</td></tr>
+        <tr><td>Dynamical systems theory</td><td>Temporal evolution, stability and transitions</td></tr>
+        <tr><td>Information theory</td><td>Quantitative analysis of information processing</td></tr>
+        <tr><td>Thermodynamics</td><td>Physical constraints on computation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>APGI incorporates and extends ideas from these research traditions without treating their empirical support as direct confirmation of APGI.</p>
+
+  <h3 style="margin-top:1.25rem;">Three epistemic tiers</h3>
+  <div class="grid-3">
+    <div class="card accent-lime">
+      <span class="tier-badge tier-3">Tier 3</span>
+      <h4>Algorithmic and computational</h4>
+      <p>Prediction errors, precision, threshold states, ignition probabilities and temporal dynamics.</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">Units: algorithmic units, seconds and probabilities</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">Explicit bridge hypotheses</p>
+    </div>
+    <div class="card accent-cyan">
+      <span class="tier-badge tier-2">Tier 2</span>
+      <h4>Information-theoretic</h4>
+      <p>Information transfer, uncertainty reduction and measurable information-processing quantities.</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">Units: bits, nats and bits per second</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">Explicit bridge hypotheses</p>
+    </div>
+    <div class="card accent-orange">
+      <span class="tier-badge tier-1">Tier 1</span>
+      <h4>Thermodynamic and metabolic</h4>
+      <p>Physical energy expenditure and biological constraints on computation.</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">Units: joules, watts, kelvin and ATP counts</p>
+    </div>
+  </div>
+  <p style="margin-top:0.75rem;">The tiers represent distinct scientific currencies. Quantities from different tiers cannot be equated without an explicit, justified mapping.</p>
+
+  <h3 style="margin-top:1.25rem;">Core versus extensions</h3>
+  <p>APGI separates its minimal architecture from additional implementation hypotheses.</p>
+  <p>Extensions include temporal strata, oscillatory coordination, reservoir dynamics, somatic modulation, valence-dependent transformations, refractory mechanisms, urgency and candidate clinical biomarkers.</p>
+  <p>Each extension has its own assumptions, predictions and evaluation criteria.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#architecture" class="btn btn-cyan">EXPLORE THE ARCHITECTURE</a>
+    <a href="#specification" class="btn btn-secondary">READ THE SPECIFICATION</a>
+    <a href="#evidence" class="btn btn-lime">EXAMINE THE EVIDENCE</a>
+  </div>
+</section>
+
+<!-- ============ #ARCHITECTURE ============ -->
+<section class="page-section" id="architecture" aria-labelledby="arch-title">
+  <span class="section-tag tag-understand">Understand · /architecture</span>
+  <h2 id="arch-title">From Prediction Error to Conscious Access <span class="slug">/architecture</span></h2>
+
+  <h3>A unified computational architecture</h3>
+  <p>APGI describes a continuously evolving system in which external and internal signals contribute to evidence accumulation and interact with an adaptive access boundary.</p>
+  <p class="note">Conceptual architecture of the minimal APGI model. Consult the mathematical specification for the canonical equations and execution sequence.</p>
+
+  <!-- Interactive architecture diagram -->
+  <div style="background:var(--pure-black); color:var(--pure-white); padding:1.25rem; border:3px solid var(--pure-black); box-shadow:var(--shadow); margin:1rem 0;">
+    <h4 style="color:var(--neo-cream); margin-bottom:0.5rem;">Minimal APGI computational flow</h4>
+    <svg viewBox="0 0 800 220" role="img" aria-label="APGI minimal architecture flow diagram" style="width:100%; height:auto; display:block;">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L9,3 z" fill="#ffffff"/>
+        </marker>
+      </defs>
+      <!-- Inputs -->
+      <rect x="10" y="20" width="140" height="40" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+      <text x="80" y="45" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Exteroception</text>
+      <rect x="10" y="80" width="140" height="40" fill="#84cc16" stroke="#ffffff" stroke-width="2"/>
+      <text x="80" y="105" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Interoception</text>
+      <!-- Prediction errors -->
+      <rect x="190" y="50" width="140" height="40" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+      <text x="260" y="75" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Prediction error ε</text>
+      <!-- Precision weighting -->
+      <rect x="370" y="50" width="140" height="40" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
+      <text x="440" y="75" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Precision Π</text>
+      <!-- Accumulation -->
+      <rect x="550" y="20" width="140" height="40" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+      <text x="620" y="45" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Evidence Sₜ</text>
+      <!-- Threshold -->
+      <rect x="550" y="100" width="140" height="40" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
+      <text x="620" y="125" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Threshold θₜ</text>
+      <!-- Ignition -->
+      <rect x="550" y="170" width="140" height="40" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+      <text x="620" y="195" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Ignition B(t)</text>
+      <!-- Allostatic -->
+      <rect x="190" y="170" width="240" height="40" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+      <text x="310" y="195" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Allostatic regulation (metabolic, value)</text>
+      <!-- arrows -->
+      <line x1="150" y1="40" x2="190" y2="60" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="150" y1="100" x2="190" y2="80" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="330" y1="70" x2="370" y2="70" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="510" y1="70" x2="550" y2="40" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="620" y1="60" x2="620" y2="100" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="620" y1="140" x2="620" y2="170" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="430" y1="190" x2="550" y2="125" stroke="#ffffff" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="310" y1="170" x2="310" y2="90" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+    </svg>
+    <p style="font-size:0.78rem; color:#d4d4d4; margin-top:0.5rem;">Conceptual flow diagram. Solid arrows = forward computation. Dashed arrow = allostatic modulation. Not the canonical execution order.</p>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Principal computational quantities</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>ε</code></td><td>Signed prediction error</td></tr>
+        <tr><td><code>z</code></td><td>Standardized prediction error</td></tr>
+        <tr><td><code>Π</code></td><td>Precision or precision-related weighting</td></tr>
+        <tr><td><code>Sₜ</code></td><td>Accumulated evidence state</td></tr>
+        <tr><td><code>θ₀</code></td><td>Baseline threshold</td></tr>
+        <tr><td><code>θₜ</code></td><td>Dynamic threshold state</td></tr>
+        <tr><td><code>θ_eff</code></td><td>Effective comparison threshold</td></tr>
+        <tr><td><code>Bₜ</code></td><td>Logistic ignition propensity</td></tr>
+        <tr><td><code>B(t)</code></td><td>Sampled binary ignition event</td></tr>
+        <tr><td><code>β_SM</code></td><td>Somatic-marker modulation gain</td></tr>
+        <tr><td><code>V(t)</code></td><td>Information value</td></tr>
+        <tr><td><code>A(t)</code></td><td>Arousal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These quantities are computational variables and model parameters. They are not personality scores.</p>
+
+  <h3 style="margin-top:1.25rem;">From continuous processing to discrete access</h3>
+  <p>APGI distinguishes continuous evidence processing from discrete access events.</p>
+  <p>Evidence can accumulate without producing conscious access. Near the effective threshold, the probability of an access event increases. The event-generation mechanism remains stochastic.</p>
+  <p>This distinction allows APGI to investigate how continuous neural dynamics might produce discrete access events without assuming that every neural process is itself discrete.</p>
+
+  <h3 style="margin-top:1.25rem;">Temporal organization</h3>
+  <p>APGI also investigates interactions across temporal scales through the L0–L4 analytical strata.</p>
+  <p>These strata represent sampling points along a continuous temporal gradient. They are not proposed as five fixed anatomical brain modules.</p>
+
+  <h3 style="margin-top:1.25rem;">Modular configurations</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Configuration</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>CFG-CORE</code></td><td>Minimal computational architecture</td></tr>
+        <tr><td><code>CFG-CORE-R</code></td><td>Minimal core with refractory dynamics</td></tr>
+        <tr><td><code>CFG-FULL</code></td><td>Extended configuration with canonical auxiliary mechanisms</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Researchers can compare configurations to investigate which mechanisms contribute to explanatory and predictive performance.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#specification" class="btn btn-secondary">MATHEMATICAL SPECIFICATION</a>
+    <a href="#developers" class="btn btn-cyan">COMPUTATIONAL IMPLEMENTATION</a>
+    <a href="#playground" class="btn btn-primary">RUN A SIMULATION</a>
+  </div>
+</section>
+
+<!-- ============ #COMPARE ============ -->
+<section class="page-section" id="compare" aria-labelledby="compare-title">
+  <span class="section-tag tag-understand">Understand · /compare</span>
+  <h2 id="compare-title">APGI and Competing Theories <span class="slug">/compare</span></h2>
+
+  <h3>Scientific comparison, not theoretical competition by assertion</h3>
+  <p>APGI belongs to a broader scientific effort to explain conscious access and information processing.</p>
+  <p>The framework should be evaluated through explicit predictions, empirical discrimination, mathematical consistency and comparative model performance.</p>
+
+  <h3 style="margin-top:1.25rem;">Comparison of theoretical approaches</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Theory</th><th>Principal focus</th><th>APGI relationship</th></tr></thead>
+      <tbody>
+        <tr><td>Global Neuronal Workspace Theory</td><td>Global availability and neural ignition</td><td>Related access architecture; APGI emphasizes adaptive threshold regulation</td></tr>
+        <tr><td>Integrated Information Theory</td><td>Intrinsic causal structure and integrated information</td><td>Different primary explanatory target</td></tr>
+        <tr><td>Predictive Processing</td><td>Hierarchical prediction and error minimization</td><td>Provides computational foundations</td></tr>
+        <tr><td>Active Inference</td><td>Perception, action and regulation through generative models</td><td>Provides relevant regulatory mechanisms</td></tr>
+        <tr><td>Recurrent Processing Theory</td><td>Recurrent neural interactions</td><td>Related implementation hypotheses</td></tr>
+        <tr><td>Higher-Order Theories</td><td>Higher-order representations of mental states</td><td>Different explanatory emphasis</td></tr>
+        <tr><td>Attention Schema Theory</td><td>Internal models of attention</td><td>Complementary questions concerning attention and awareness</td></tr>
+        <tr><td><strong>APGI</strong></td><td>Precision-weighted evidence and allostatically regulated access thresholds</td><td>Explicit computational architecture with two core commitments</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Questions for comparative research</h3>
+  <ul>
+    <li>Can adaptive threshold models outperform fixed-threshold models?</li>
+    <li>Can physiological state effects be separated from changes in sensory sensitivity?</li>
+    <li>Does APGI explain access-related observations better than graded alternatives?</li>
+    <li>Which additional mechanisms improve predictive performance?</li>
+    <li>Can competing models explain the same observations with fewer assumptions?</li>
+    <li>Which experimental outcomes distinguish APGI from alternative theories?</li>
+  </ul>
+
+  <h3 style="margin-top:1.25rem;">Comparative evaluation standards</h3>
+  <p>All models should be evaluated using comparable datasets, declared assumptions, appropriate complexity penalties and transparent analysis procedures.</p>
+  <p>APGI does not claim superiority without comparative evidence.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#validation" class="btn btn-cyan">EXPLORE BENCHMARKS</a>
+    <a href="#collaborate" class="btn btn-secondary">PROPOSE A COMPARATIVE STUDY</a>
+  </div>
+</section>
+
+<!-- ============ #APPLICATIONS ============ -->
+<section class="page-section" id="applications" aria-labelledby="apps-title">
+  <span class="section-tag tag-understand">Understand · /applications</span>
+  <h2 id="apps-title">Research and Potential Applications <span class="slug">/applications</span></h2>
+
+  <h3>From scientific theory to practical investigation</h3>
+  <p>APGI provides a computational framework for investigating information selection, adaptive regulation and conscious access.</p>
+  <p>Its potential applications extend across several research and engineering domains.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Domain</th><th>Research opportunity</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Cognitive neuroscience</td><td>Investigate state-dependent conscious access</td><td><span class="pill pill-pink">Core research</span></td></tr>
+        <tr><td>Cognitive psychology</td><td>Separate sensitivity, decision criteria and access mechanisms</td><td><span class="pill pill-cyan">Research hypothesis</span></td></tr>
+        <tr><td>Computational neuroscience</td><td>Simulate adaptive thresholds and ignition dynamics</td><td><span class="pill pill-lime">Computational research</span></td></tr>
+        <tr><td>Artificial intelligence</td><td>Explore adaptive information gating and resource-sensitive processing</td><td><span class="pill pill-cream">Experimental application</span></td></tr>
+        <tr><td>Human-computer interaction</td><td>Investigate context-sensitive information presentation</td><td><span class="pill">Proposed application</span></td></tr>
+        <tr><td>Interoception research</td><td>Examine bodily influences on information processing</td><td><span class="pill pill-cyan">Research hypothesis</span></td></tr>
+        <tr><td>Disorders of consciousness</td><td>Investigate candidate biomarkers and access-related mechanisms</td><td><span class="pill pill-purple">Exploratory clinical research</span></td></tr>
+        <tr><td>Education</td><td>Demonstrate prediction errors, thresholds and dynamical systems</td><td><span class="pill pill-cream">Educational application</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Scientific boundaries</h3>
+  <p>Potential applications do not establish practical effectiveness.</p>
+  <p>APGI is not presented as a clinically validated diagnostic system, therapeutic intervention, personality classification or proof of consciousness in artificial systems.</p>
+  <p>Applications require validation appropriate to their intended use.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#ecosystem" class="btn btn-cyan">EXPLORE THE SOFTWARE</a>
+    <a href="#collaborate" class="btn btn-secondary">PROPOSE A RESEARCH APPLICATION</a>
+  </div>
+</section>
+
+<!-- ============ #PAPERS ============ -->
+<section class="page-section" id="papers" aria-labelledby="papers-title">
+  <span class="section-tag tag-research">Research · /papers</span>
+  <h2 id="papers-title">Scientific Publications <span class="slug">/papers</span></h2>
+
+  <h3>The APGI manuscript series</h3>
+  <p>The four-part APGI manuscript series develops a computational account of conscious access, its candidate neural implementations, temporal organization and empirical evaluation.</p>
+  <p>Together, the manuscripts establish the theoretical foundations and research agenda of the APGI framework.</p>
+
+  <div class="grid-2" style="margin-top:1rem;">
+    <div class="card">
+      <span class="pill pill-pink">Part I</span>
+      <h4>Thresholds Make Consciousness Selective</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;"><strong>Focus:</strong> Adaptive thresholds and conscious access.</p>
+      <p>This manuscript develops the central APGI proposition that conscious access depends on precision-weighted evidence interacting with a dynamically regulated threshold.</p>
+      <p>It examines how metabolic constraints, information value and physiological conditions may influence access selection and establishes testable scientific commitments.</p>
+      <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Predictive processing, precision weighting, allostasis, threshold regulation and ignition.</p>
+      <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
+        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="#" class="pill">DOWNLOAD PDF</a>
+        <a href="#cite" class="pill">CITATION</a>
+        <a href="#predictions" class="pill">RELATED PREDICTIONS</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="pill pill-cyan">Part II</span>
+      <h4>The Cortex Computes Like Water</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;"><strong>Focus:</strong> Candidate neural and computational implementations.</p>
+      <p>This manuscript examines how transient recurrent dynamics, reservoir computing and neural integration could implement the computational mechanisms proposed by APGI.</p>
+      <p>It investigates candidate mechanisms connecting continuous neural activity with nonlinear access transitions.</p>
+      <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Reservoir computing, recurrent dynamics, neural integration and attractor mechanisms.</p>
+      <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
+        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="#" class="pill">DOWNLOAD PDF</a>
+        <a href="#cite" class="pill">CITATION</a>
+        <a href="#playground" class="pill">RUN SIMULATIONS</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="pill pill-lime">Part III</span>
+      <h4>Consciousness Nests Across Time</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;"><strong>Focus:</strong> Temporal organization of conscious processing.</p>
+      <p>This manuscript investigates how processes operating across different timescales interact within the APGI architecture.</p>
+      <p>It examines temporal strata, cross-scale regulation and candidate oscillatory mechanisms without treating these analytical levels as fixed anatomical divisions.</p>
+      <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Temporal dynamics, cross-scale interactions, oscillations and hierarchical processing.</p>
+      <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
+        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="#" class="pill">DOWNLOAD PDF</a>
+        <a href="#cite" class="pill">CITATION</a>
+        <a href="#architecture" class="pill">EXPLORE TEMPORAL MODELS</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="pill pill-purple">Part IV</span>
+      <h4>Tiers, Bridges and Benchmarks</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;"><strong>Focus:</strong> Scientific boundaries, empirical evaluation and reproducibility.</p>
+      <p>This manuscript develops the distinction between thermodynamic, information-theoretic and algorithmic descriptions of cognition.</p>
+      <p>It examines bridge hypotheses, experimental protocols, falsification criteria and the conditions required for comparative scientific evaluation.</p>
+      <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Epistemic tiers, thermodynamic constraints, empirical protocols and benchmarks.</p>
+      <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
+        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="#" class="pill">DOWNLOAD PDF</a>
+        <a href="#cite" class="pill">CITATION</a>
+        <a href="#protocols" class="pill">EXPLORE PROTOCOLS</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Supporting research documents</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Document</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>APGI Single Source of Truth</td><td>Canonical scientific and technical reference</td></tr>
+        <tr><td>APGI Mathematical Specification</td><td>Equations, parameters and execution rules</td></tr>
+        <tr><td>APGI Dynamical Formulation</td><td>Dynamical mechanisms and extensions</td></tr>
+        <tr><td>APGI Protocols and Prediction Registry</td><td>Experimental designs and adjudication criteria</td></tr>
+        <tr><td>APGI Notation Appendix</td><td>Canonical symbols, units and definitions</td></tr>
+        <tr><td>APGI Bibliography</td><td>Scientific references</td></tr>
+        <tr><td>APGI Verification Reports</td><td>Formal and computational verification records</td></tr>
+        <tr><td>APGI Release Manifest</td><td>Version identifiers and artifact provenance</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Publication status</h3>
+  <p>Each publication record provides its version, release date, DOI, publication status, license and associated research materials.</p>
+  <p>Archival publication and preprint availability are distinguished from journal peer review and acceptance.</p>
+  <p><strong>Research archives:</strong></p>
+  <p>
+    <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener">Zenodo — APGI concept DOI</a> ·
+    <a href="https://osf.io/t5hcq" target="_blank" rel="noopener">OSF project</a> ·
+    <a href="https://osf.io/yk29g" target="_blank" rel="noopener">OSF registration</a> ·
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener">GitHub</a>
+  </p>
+</section>
+
+<!-- ============ #SPECIFICATION ============ -->
+<section class="page-section" id="specification" aria-labelledby="spec-title">
+  <span class="section-tag tag-research">Research · /specification</span>
+  <h2 id="spec-title">Mathematical Specification and SSOT <span class="slug">/specification</span></h2>
+
+  <h3>One canonical scientific reference</h3>
+  <p>The APGI Single Source of Truth consolidates the framework's scientific definitions, mathematical equations, parameter specifications, research commitments and governance rules.</p>
+  <p>It provides a consistent reference for manuscripts, computational implementations, experimental protocols and formal verification.</p>
+
+  <h3 style="margin-top:1.25rem;">Specification contents</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Scientific commitments</td><td>Definitions and scope of C1 and C2</td></tr>
+        <tr><td>Symbol registry</td><td>Canonical notation and units</td></tr>
+        <tr><td>Parameter registry</td><td>Defaults, admissible ranges and calibration status</td></tr>
+        <tr><td>Equation registry</td><td>Computational equations and identifiers</td></tr>
+        <tr><td>Execution sequence</td><td>Ordered computational operations</td></tr>
+        <tr><td>Configuration registry</td><td>Minimal and extended model configurations</td></tr>
+        <tr><td>Prediction registry</td><td>Registered scientific predictions</td></tr>
+        <tr><td>Falsification register</td><td>Criteria for disconfirmation</td></tr>
+        <tr><td>Evidence register</td><td>Claim-specific scientific support</td></tr>
+        <tr><td>Verification register</td><td>Proofs, tests, assumptions and unresolved obligations</td></tr>
+        <tr><td>Release control</td><td>Versioning, source authority and provenance</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Scientific source authority</h3>
+  <p>Registered experimental methods and decision criteria are governed by the corresponding OSF registration and amendments.</p>
+  <p>Canonical computational definitions are governed by the versioned specification and machine-readable registry.</p>
+  <p>Manuscripts explain and develop the framework. Software implements it. Neither silently overrides registered scientific criteria.</p>
+
+  <h3 style="margin-top:1.25rem;">Version integrity</h3>
+  <p>Every research result should identify the framework version, software revision, configuration, parameter values and applicable analysis plan.</p>
+  <p>Historical publications retain their original definitions. Corrections and scientific changes are documented through versioned updates.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-black">DOWNLOAD SSOT</a>
+    <a href="#" class="btn btn-secondary">MATHEMATICAL SPECIFICATION</a>
+    <a href="#" class="btn btn-cyan">EXPLORE THE REGISTRY</a>
+    <a href="#releases" class="btn btn-lime">VIEW CHANGELOG</a>
+  </div>
+</section>
+
+<!-- ============ #EVIDENCE ============ -->
+<section class="page-section" id="evidence" aria-labelledby="evidence-title">
+  <span class="section-tag tag-research">Research · /evidence</span>
+  <h2 id="evidence-title">Scientific Evidence Register <span class="slug">/evidence</span></h2>
+
+  <h3>Evidence for mechanisms. Evidence against predictions. Open questions.</h3>
+  <p>APGI evaluates scientific evidence at the level of individual claims rather than assigning a single confidence score to the entire framework.</p>
+  <p>The evidence register distinguishes direct tests of APGI from findings that support inherited mechanisms or motivate proposed extensions.</p>
+
+  <h3 style="margin-top:1.25rem;">Evidence classification</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grade</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill">E0</span></td><td>Evidence unspecified</td></tr>
+        <tr><td><span class="pill">E1</span></td><td>Conjecture</td></tr>
+        <tr><td><span class="pill pill-cyan">E2</span></td><td>Indirect evidence</td></tr>
+        <tr><td><span class="pill pill-lime">E3</span></td><td>Direct preliminary evidence</td></tr>
+        <tr><td><span class="pill pill-cream">E4</span></td><td>Independent replication</td></tr>
+        <tr><td><span class="pill pill-pink">E5</span></td><td>Robust multi-method evidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An evidence grade applies to a specific claim. It does not automatically transfer to related mechanisms or the complete framework.</p>
+
+  <h3 style="margin-top:1.25rem;">Research areas informing APGI</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Research area</th><th>Relevance</th></tr></thead>
+      <tbody>
+        <tr><td>Threshold-dependent perception</td><td>Candidate evidence concerning access transitions</td></tr>
+        <tr><td>Neural ignition</td><td>Candidate mechanisms of widespread information availability</td></tr>
+        <tr><td>Precision weighting</td><td>Regulation of prediction-error influence</td></tr>
+        <tr><td>Cardiac and interoceptive signals</td><td>Potential physiological modulation of perception</td></tr>
+        <tr><td>Metabolic regulation</td><td>Biological constraints on information processing</td></tr>
+        <tr><td>Recurrent dynamics</td><td>Candidate nonlinear computational implementations</td></tr>
+        <tr><td>Temporal organization</td><td>Interactions across processing timescales</td></tr>
+        <tr><td>Somatic markers</td><td>Potential bodily influences on decision-making</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Evidence categories</h3>
+  <ul>
+    <li><strong>Supporting evidence:</strong> findings consistent with a specific APGI claim or mechanism.</li>
+    <li><strong>Contradictory evidence:</strong> findings that conflict with a prediction, assumption or implementation hypothesis.</li>
+    <li><strong>Inconclusive evidence:</strong> findings that cannot distinguish APGI from alternative explanations or lack sufficient measurement precision.</li>
+    <li><strong>Unexamined evidence:</strong> relevant findings that have not yet undergone formal assessment.</li>
+  </ul>
+
+  <h3 style="margin-top:1.25rem;">What counts as direct validation?</h3>
+  <p>A result qualifies as direct empirical evidence for APGI when it addresses an identifiable APGI prediction through an appropriate measurement model and declared analysis procedure.</p>
+  <p>A simulation, mathematical proof or successful software test does not independently establish biological validity.</p>
+
+  <h3 style="margin-top:1.25rem;">Evidence record format</h3>
+  <p>Every record should contain:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Claim ID</td><td>Relevant APGI commitment or mechanism</td></tr>
+        <tr><td>Source</td><td>Publication, DOI or dataset</td></tr>
+        <tr><td>Finding</td><td>Observed result</td></tr>
+        <tr><td>Evidence relationship</td><td>Supporting, contradictory or inconclusive</td></tr>
+        <tr><td>Directness</td><td>Direct APGI test or indirect evidence</td></tr>
+        <tr><td>Methodological limitations</td><td>Measurement and inference constraints</td></tr>
+        <tr><td>Alternative explanations</td><td>Competing interpretations</td></tr>
+        <tr><td>Evidence grade</td><td>E0–E5</td></tr>
+        <tr><td>Review status</td><td>Reviewed or awaiting assessment</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">EXPLORE EVIDENCE</a>
+    <a href="#contact" class="btn btn-primary">SUBMIT CONTRADICTORY EVIDENCE</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD BIBLIOGRAPHY</a>
+  </div>
+</section>
+
+<!-- ============ #PREDICTIONS ============ -->
+<section class="page-section" id="predictions" aria-labelledby="pred-title">
+  <span class="section-tag tag-research">Research · /predictions</span>
+  <h2 id="pred-title">Predictions and Falsification Criteria <span class="slug">/predictions</span></h2>
+
+  <h3>A framework that can fail</h3>
+  <p>APGI makes scientific commitments that can be challenged through observation, experiment and comparative computational analysis.</p>
+  <p>Predictions are evaluated using declared methods and decision criteria rather than retrospective interpretation.</p>
+
+  <h3 style="margin-top:1.25rem;">Principal research questions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Research question</th><th>Scientific target</th></tr></thead>
+      <tbody>
+        <tr><td>Does conscious access exhibit a steep transition near a decision boundary?</td><td><span class="pill pill-pink">C1</span></td></tr>
+        <tr><td>Do metabolic conditions influence the access threshold?</td><td><span class="pill pill-cyan">C2</span></td></tr>
+        <tr><td>Does anticipated information value regulate access?</td><td><span class="pill pill-cyan">C2</span></td></tr>
+        <tr><td>Can bodily influences on access be separated from sensory sensitivity changes?</td><td>Measurement and mechanism</td></tr>
+        <tr><td>Do somatic-marker mechanisms improve adaptive agent performance?</td><td>Auxiliary mechanism</td></tr>
+        <tr><td>Do candidate neural dynamics exhibit predicted transition signatures?</td><td>Implementation hypothesis</td></tr>
+        <tr><td>Do temporal interactions improve explanatory performance?</td><td>Temporal extension</td></tr>
+        <tr><td>Do proposed biomarkers add predictive value in disorders of consciousness?</td><td>Clinical extension</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These are public-facing research questions. The canonical prediction registry provides the exact registered wording, numerical criteria and statistical procedures.</p>
+
+  <h3 style="margin-top:1.25rem;">Three classes of scientific claims</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-pink">Class I</span></td><td>Core commitments</td></tr>
+        <tr><td><span class="pill pill-cyan">Class II</span></td><td>Implementation and measurement specifications</td></tr>
+        <tr><td><span class="pill pill-lime">Class III</span></td><td>Explanatory extensions and consistency checks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Falsification severity</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Severity</th><th>Consequence</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-pink">A</span></td><td>Challenges a core commitment</td></tr>
+        <tr><td><span class="pill pill-cream">B</span></td><td>Challenges a component or mechanism</td></tr>
+        <tr><td><span class="pill">C</span></td><td>Challenges a peripheral or exploratory claim</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The severity assigned to a registered prediction cannot be changed after observing its results.</p>
+
+  <h3 style="margin-top:1.25rem;">Prediction status</h3>
+  <p>Each prediction is accompanied by a versioned record describing its registration, testing status, results, interpretation and applicable falsification criteria.</p>
+  <p>Predictions without qualifying empirical results remain untested or unresolved.</p>
+
+  <h3 style="margin-top:1.25rem;">Submit a challenge</h3>
+  <p>Researchers are invited to propose experiments that distinguish APGI from alternative explanations, identify inconsistent predictions or examine registered falsification conditions.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">VIEW PREDICTION REGISTRY</a>
+    <a href="#" class="btn btn-secondary">VIEW FALSIFICATION CRITERIA</a>
+    <a href="#collaborate" class="btn btn-primary">PROPOSE AN EXPERIMENT</a>
+  </div>
+</section>
+
+<!-- ============ #PROTOCOLS ============ -->
+<section class="page-section" id="protocols" aria-labelledby="proto-title">
+  <span class="section-tag tag-research">Research · /protocols</span>
+  <h2 id="proto-title">Experimental Protocols 0–7 <span class="slug">/protocols</span></h2>
+
+  <h3>From theoretical commitments to experimental tests</h3>
+  <p>APGI provides eight research protocols designed to investigate its scientific commitments, measurement assumptions, computational mechanisms and potential clinical extensions.</p>
+  <p>The protocols cover behavioral experiments, physiological measurements, computational simulations, neuroimaging and clinical research.</p>
+
+  <div style="margin-top:1rem;">
+    <article class="proto-card">
+      <span class="pill pill-pink">P0</span>
+      <h4>HEP Proxy Validation</h4>
+      <p class="meta">EEG · ECG · Measurement validation</p>
+      <p>Investigates the validity of heartbeat-evoked potentials as candidate measurements relevant to interoceptive precision. Establishes measurement requirements before stronger mechanistic interpretations are made.</p>
+      <p><strong>Scientific target:</strong> Measurement validity</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-cyan">P1</span>
+      <h4>Cardiac-EEG</h4>
+      <p class="meta">EEG · Cardiac activity · Psychophysics</p>
+      <p>Investigates relationships between cardiac signals, perceptual processing and conscious access. Examines candidate physiological influences on access-related mechanisms.</p>
+      <p><strong>Scientific target:</strong> Physiological modulation and access</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-lime">P2</span>
+      <h4>Somatic Agent Simulation</h4>
+      <p class="meta">Computational modeling · Active inference</p>
+      <p>Compares computational agents with and without somatic-marker mechanisms to investigate their contribution to adaptive decision-making under uncertainty.</p>
+      <p><strong>Scientific target:</strong> Somatic-marker extension</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-cream">P3</span>
+      <h4>Anticipation-fMRI</h4>
+      <p class="meta">Functional neuroimaging · Anticipatory processing</p>
+      <p>Investigates anticipatory signals, expected outcomes and their relationship to APGI's proposed regulatory mechanisms.</p>
+      <p><strong>Scientific target:</strong> Anticipatory regulation</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-purple">P4</span>
+      <h4>Metabolic State Crossover</h4>
+      <p class="meta">Physiological manipulation · EEG · Behavior</p>
+      <p>Examines how experimentally controlled metabolic conditions influence conscious-access dynamics and related behavioral or neural measurements.</p>
+      <p><strong>Scientific target:</strong> Allostatic threshold regulation</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-orange">P5</span>
+      <h4>Causal Insula-TMS</h4>
+      <p class="meta">Brain stimulation · Behavioral and physiological measurement</p>
+      <p>Investigates candidate causal contributions of interoceptive neural mechanisms to access-related processing.</p>
+      <p><strong>Scientific target:</strong> Causal mechanism testing</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-pink">P6</span>
+      <h4>Ignition-iEEG</h4>
+      <p class="meta">Intracranial EEG · Neural dynamics</p>
+      <p>Examines candidate neural signatures of access transitions using intracranial recordings obtained in appropriate clinical research settings.</p>
+      <p><strong>Scientific target:</strong> Ignition and implementation signatures</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+
+    <article class="proto-card">
+      <span class="pill pill-cyan">P7</span>
+      <h4>Disorders of Consciousness Biomarkers</h4>
+      <p class="meta">Clinical research · EEG · Biomarker evaluation</p>
+      <p>Investigates the potential incremental research value of candidate APGI-related biomarkers in disorders of consciousness.</p>
+      <p><strong>Scientific target:</strong> Exploratory clinical extension</p>
+      <details><summary>Protocol documentation & related predictions</summary><p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p></details>
+    </article>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Protocol documentation</h3>
+  <p>Each protocol record provides the applicable scientific questions, hypotheses, experimental design, measurement procedures, statistical analysis, exclusion criteria, dependencies, falsification criteria and research governance requirements.</p>
+
+  <h3 style="margin-top:1.25rem;">Research participation</h3>
+  <p>Protocols involving human participants, clinical populations, pharmacological interventions or brain stimulation require appropriate institutional, ethical and regulatory authorization.</p>
+  <p>Publication of a protocol does not establish that recruitment has begun or that an experiment has been completed.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-black">DOWNLOAD PROTOCOLS</a>
+    <a href="https://osf.io/yk29g" target="_blank" rel="noopener" class="btn btn-cyan">VIEW OSF REGISTRATION</a>
+    <a href="#replicate" class="btn btn-primary">PROPOSE A REPLICATION</a>
+  </div>
+</section>
+
+<!-- ============ #REPLICATE ============ -->
+<section class="page-section" id="replicate" aria-labelledby="rep-title">
+  <span class="section-tag tag-research">Research · /replicate</span>
+  <h2 id="rep-title">Independent Replication <span class="slug">/replicate</span></h2>
+
+  <h3>Independent testing is central to APGI</h3>
+  <p>APGI welcomes independent replication, computational reproduction, alternative model comparisons and attempts to falsify its scientific commitments.</p>
+  <p>Researchers do not need to agree with APGI to contribute to its evaluation.</p>
+
+  <h3 style="margin-top:1.25rem;">Four ways to replicate APGI</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Replication type</th><th>Objective</th></tr></thead>
+      <tbody>
+        <tr><td>Computational reproduction</td><td>Reproduce published simulations and numerical results</td></tr>
+        <tr><td>Formal verification</td><td>Independently check mathematical definitions and proofs</td></tr>
+        <tr><td>Empirical replication</td><td>Repeat an experimental investigation using the applicable protocol</td></tr>
+        <tr><td>Conceptual replication</td><td>Test the same scientific commitment through an alternative experimental design</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Replication workflow</h3>
+  <ol class="step-list">
+    <li><strong>Select a claim or prediction.</strong> Identify the specific scientific question and canonical reference.</li>
+    <li><strong>Freeze the framework version.</strong> Record the relevant specification, software revision and configuration.</li>
+    <li><strong>Review the registered criteria.</strong> Identify the applicable hypotheses, analysis methods and decision rules.</li>
+    <li><strong>Prepare the study.</strong> Declare the design, measurement procedures, statistical power and necessary approvals.</li>
+    <li><strong>Execute independently.</strong> Document deviations, implementation details and unexpected observations.</li>
+    <li><strong>Report all outcomes.</strong> Include positive, negative, null and inconclusive results.</li>
+    <li><strong>Archive the materials.</strong> Share permissible data, code, analysis and interpretation through a persistent research record.</li>
+  </ol>
+
+  <h3 style="margin-top:1.25rem;">Replication register</h3>
+  <p>The public replication register documents independent studies, their methods, associated predictions, outcomes and methodological limitations.</p>
+  <p>Completed replication claims require accessible supporting records.</p>
+
+  <h3 style="margin-top:1.25rem;">Scientific independence</h3>
+  <p>Independent researchers retain control over their methods, analysis and conclusions.</p>
+  <p>Participation in APGI does not require agreement with its theoretical commitments.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">REPLICATION GUIDE</a>
+    <a href="#" class="btn btn-secondary">REPRODUCIBILITY PACKAGE</a>
+    <a href="#contact" class="btn btn-primary">REGISTER A REPLICATION</a>
+  </div>
+</section>
+
+<!-- ============ #DATA ============ -->
+<section class="page-section" id="data" aria-labelledby="data-title">
+  <span class="section-tag tag-research">Research · /data</span>
+  <h2 id="data-title">Research Data and Reproducibility <span class="slug">/data</span></h2>
+
+  <h3>Research materials that can be independently examined</h3>
+  <p>APGI distinguishes simulated data, benchmark datasets, public empirical datasets and data collected through APGI research protocols.</p>
+  <p>These categories serve different scientific purposes and must remain identifiable.</p>
+
+  <h3 style="margin-top:1.25rem;">Data categories</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic data</td><td>Computational testing and educational demonstrations</td></tr>
+        <tr><td>Golden vectors</td><td>Deterministic implementation verification</td></tr>
+        <tr><td>Benchmark datasets</td><td>Comparative computational evaluation</td></tr>
+        <tr><td>Public neuroscience datasets</td><td>Independent empirical reanalysis</td></tr>
+        <tr><td>Protocol-generated datasets</td><td>Research conducted under declared experimental procedures</td></tr>
+        <tr><td>Exploratory assessment data</td><td>Research into candidate behavioral measurements</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Dataset documentation</h3>
+  <p>Every released dataset should identify its source, license, collection method, applicable consent conditions, preprocessing procedures, version, limitations and intended research use.</p>
+  <p class="note warn">Synthetic data must never be represented as empirical observations.</p>
+
+  <h3 style="margin-top:1.25rem;">Reproducibility requirements</h3>
+  <p>Computational results should include:</p>
+  <ul>
+    <li>Framework version and software commit.</li>
+    <li>Model configuration and parameter values.</li>
+    <li>Random seeds and execution environment.</li>
+    <li>Input data provenance.</li>
+    <li>Analysis scripts and output files.</li>
+    <li>Numerical tolerances and known deviations.</li>
+  </ul>
+
+  <h3 style="margin-top:1.25rem;">External research resources</h3>
+  <p>Researchers may investigate APGI-related questions using suitable datasets from repositories including <a href="https://openneuro.org" target="_blank" rel="noopener">OpenNeuro</a>, <a href="https://dandiarchive.org" target="_blank" rel="noopener">DANDI</a> and <a href="https://osf.io" target="_blank" rel="noopener">OSF</a>.</p>
+  <p>Dataset suitability depends on the measurements available and the scientific question being investigated.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">EXPLORE DATASETS</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD BENCHMARKS</a>
+    <a href="#contribute" class="btn btn-primary">CONTRIBUTE A DATASET</a>
+  </div>
+</section>
+
+<!-- ============ #LIMITATIONS ============ -->
+<section class="page-section" id="limitations" aria-labelledby="lim-title">
+  <span class="section-tag tag-research">Research · /limitations</span>
+  <h2 id="lim-title">Limitations and Open Scientific Questions <span class="slug">/limitations</span></h2>
+
+  <h3>What remains unresolved?</h3>
+  <p>APGI is a developing scientific framework. Its limitations, assumptions and outstanding questions form part of its research agenda.</p>
+
+  <h3 style="margin-top:1.25rem;">Scientific limitations</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Open question</th></tr></thead>
+      <tbody>
+        <tr><td>Phenomenal consciousness</td><td>APGI addresses conscious access rather than establishing subjective experience</td></tr>
+        <tr><td>Measurement validity</td><td>Several latent computational quantities require validated measurement models</td></tr>
+        <tr><td>Interoceptive precision</td><td>HEP is a candidate proxy, not an established direct measurement</td></tr>
+        <tr><td>Parameter identification</td><td>Different parameter combinations may explain similar observations</td></tr>
+        <tr><td>Biological implementation</td><td>The proposed equations do not establish that the brain literally computes them</td></tr>
+        <tr><td>Temporal organization</td><td>Analytical strata require empirical characterization</td></tr>
+        <tr><td>Cross-tier mappings</td><td>Algorithmic, information-theoretic and thermodynamic quantities require justified bridges</td></tr>
+        <tr><td>Metabolic calibration</td><td>Physical energy costs cannot be inferred directly from algorithmic units</td></tr>
+        <tr><td>Clinical applicability</td><td>Candidate biomarkers require independent clinical validation</td></tr>
+        <tr><td>Mathematical stability</td><td>Some coupled and stochastic dynamical systems retain open proof obligations</td></tr>
+        <tr><td>Comparative performance</td><td>APGI requires evaluation against competing models</td></tr>
+        <tr><td>Generalizability</td><td>Applicability across populations, tasks and physiological conditions remains to be established</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">What would change APGI?</h3>
+  <p>Results contradicting registered core predictions may require revision or rejection of a core commitment.</p>
+  <p>Failures of implementation hypotheses may require replacement of specific mechanisms.</p>
+  <p>Negative findings concerning exploratory extensions may require their modification or removal without invalidating the minimal computational core.</p>
+
+  <h3 style="margin-top:1.25rem;">Open questions are research opportunities</h3>
+  <p>APGI publishes unresolved problems to support independent criticism, collaboration and scientific development.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#challenges" class="btn btn-primary">EXPLORE OPEN PROBLEMS</a>
+    <a href="#contact" class="btn btn-secondary">SUBMIT A CRITIQUE</a>
+    <a href="#predictions" class="btn btn-cyan">VIEW FALSIFICATION REGISTER</a>
+  </div>
+</section>
+
+<!-- ============ #ECOSYSTEM ============ -->
+<section class="page-section" id="ecosystem" aria-labelledby="eco-title">
+  <span class="section-tag tag-technology">Technology · /ecosystem</span>
+  <h2 id="eco-title">APGI Research and Software Ecosystem <span class="slug">/ecosystem</span></h2>
+
+  <h3>One scientific framework. Multiple research tools.</h3>
+  <p>The APGI ecosystem connects scientific publications, mathematical specifications, computational implementations, formal verification and research participation.</p>
+
+  <div style="background:var(--pure-black); color:var(--pure-white); padding:1.25rem; border:3px solid var(--pure-black); box-shadow:var(--shadow); margin:1rem 0;">
+    <h4 style="color:var(--neo-cream);">APGI Scientific Framework</h4>
+    <p style="font-family:var(--font-mono); font-size:0.78rem; margin-bottom:0.75rem;">Manuscripts · SSOT · Scientific commitments</p>
+    <div class="grid-4" style="gap:0.5rem;">
+      <div style="background:var(--neo-lime); color:var(--pure-black); padding:0.6rem; border:2px solid var(--pure-white);">
+        <strong>Research</strong><br><span style="font-size:0.78rem;">Protocols · Evidence · Empirical data</span>
+      </div>
+      <div style="background:var(--neo-cyan); color:var(--pure-black); padding:0.6rem; border:2px solid var(--pure-white);">
+        <strong>Computation</strong><br><span style="font-size:0.78rem;">System · Implementation · API</span>
+      </div>
+      <div style="background:var(--neo-pink); color:var(--pure-white); padding:0.6rem; border:2px solid var(--pure-white);">
+        <strong>Verification</strong><br><span style="font-size:0.78rem;">Lean · Validation · Benchmarks</span>
+      </div>
+      <div style="background:var(--neo-cream); color:var(--pure-black); padding:0.6rem; border:2px solid var(--pure-white);">
+        <strong>Participation</strong><br><span style="font-size:0.78rem;">Playground · Assessment · Challenges · Collaboration</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Ecosystem components</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Purpose</th><th>Repository or resource</th></tr></thead>
+      <tbody>
+        <tr><td>APGI Framework</td><td>Canonical architecture and protocol definitions</td><td><a href="https://github.com/apgiframework/apgi-framework" target="_blank" rel="noopener">apgi-framework</a></td></tr>
+        <tr><td>APGI Research</td><td>Scientific research materials</td><td><a href="https://github.com/apgiframework/apgi-research" target="_blank" rel="noopener">apgi-research</a></td></tr>
+        <tr><td>APGI System</td><td>Integrated computational system</td><td><a href="https://github.com/apgiframework/apgi-system" target="_blank" rel="noopener">apgi-system</a></td></tr>
+        <tr><td>APGI Implementation</td><td>Computational model implementation</td><td><a href="https://github.com/apgiframework/apgi-implementation" target="_blank" rel="noopener">apgi-implementation</a></td></tr>
+        <tr><td>APGI Validation</td><td>Computational verification and benchmark tests</td><td><a href="https://github.com/apgiframework/apgi-validation" target="_blank" rel="noopener">apgi-validation</a></td></tr>
+        <tr><td>APGI Lean</td><td>Formal mathematical verification</td><td><a href="https://github.com/apgiframework/apgi-lean" target="_blank" rel="noopener">apgi-lean</a></td></tr>
+        <tr><td>APGI API</td><td>Programmatic access and integration</td><td><a href="https://github.com/apgiframework/apgi-api" target="_blank" rel="noopener">apgi-api</a></td></tr>
+        <tr><td>APGI Empirical Data Collection</td><td>Research data collection infrastructure</td><td><a href="https://github.com/apgiframework/APGI-Empirical-Data-Collection" target="_blank" rel="noopener">Empirical Data Collection</a></td></tr>
+        <tr><td>APGI Verify</td><td>Public verification and proof-status interface</td><td>Verification platform</td></tr>
+        <tr><td>APGI Assessment</td><td>Exploratory behavioral research tools</td><td>Assessment platform</td></tr>
+        <tr><td>APGI Website</td><td>Scientific documentation and research participation</td><td><a href="https://apgiframework.com" target="_blank" rel="noopener">apgiframework.com</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each component has a defined scientific or technical purpose. Availability, maturity, licensing and compatibility are documented in its corresponding release record.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-black">EXPLORE GITHUB</a>
+    <a href="#releases" class="btn btn-cyan">VIEW RELEASES</a>
+    <a href="#contribute" class="btn btn-primary">BECOME A CONTRIBUTOR</a>
+  </div>
+</section>
+
+<!-- ============ #VERIFY ============ -->
+<section class="page-section" id="verify" aria-labelledby="verify-title">
+  <span class="section-tag tag-technology">Technology · /verify</span>
+  <h2 id="verify-title">Formal Mathematical Verification <span class="slug">/verify</span></h2>
+
+  <h3>From mathematical definitions to machine-checked results</h3>
+  <p>APGI uses Lean to formalize selected mathematical definitions, establish properties of the computational architecture and check consistency between scientific specifications and formal implementations.</p>
+
+  <h3 style="margin-top:1.25rem;">What formal verification establishes</h3>
+  <p>Formal verification can establish that a mathematical statement follows from declared definitions and assumptions.</p>
+  <p>It can help identify inconsistent definitions, missing assumptions, invalid transformations and incorrect mathematical reasoning.</p>
+  <p>It cannot establish that a biological system implements those definitions or that a theory accurately describes consciousness.</p>
+
+  <h3 style="margin-top:1.25rem;">Verification status</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill pill-pink">Proved</span></td><td>Established by an audited formal theorem</td></tr>
+        <tr><td><span class="pill pill-cyan">Tested</span></td><td>Supported by a specified computational test</td></tr>
+        <tr><td><span class="pill pill-cream">Assumed</span></td><td>Adopted as a model assumption</td></tr>
+        <tr><td><span class="pill pill-lime">Empirically supported</span></td><td>Supported by qualifying scientific evidence</td></tr>
+        <tr><td><span class="pill">Unresolved</span></td><td>Requires further mathematical or empirical investigation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These statuses represent different kinds of knowledge. They are not interchangeable.</p>
+
+  <h3 style="margin-top:1.25rem;">Formal verification areas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Verification objective</th></tr></thead>
+      <tbody>
+        <tr><td>Canonical parameters</td><td>Check definitions, ranges and consistency</td></tr>
+        <tr><td>Mathematical equations</td><td>Formalize specified relationships</td></tr>
+        <tr><td>Numerical invariants</td><td>Establish properties under declared conditions</td></tr>
+        <tr><td>Stochastic ignition</td><td>Verify mathematical properties of event-generation rules</td></tr>
+        <tr><td>State transitions</td><td>Investigate preservation of admissible states</td></tr>
+        <tr><td>Stability</td><td>Establish conditional stability and boundedness results</td></tr>
+        <tr><td>Thermodynamic constraints</td><td>Check units, inequalities and consistency conditions</td></tr>
+        <tr><td>Registry integrity</td><td>Maintain correspondence between formal and canonical specifications</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Open mathematical challenges</h3>
+  <p>The APGI verification register identifies outstanding proof obligations, unresolved assumptions and implementation discrepancies.</p>
+  <p>One research area concerns stability and invariant preservation across continuous dynamics, discrete computational steps and stochastic access events.</p>
+  <p>A complete proof requires explicit assumptions about admissible inputs, transition behavior and feedback mechanisms.</p>
+
+  <h3 style="margin-top:1.25rem;">Participate in formal verification</h3>
+  <p>Mathematicians, formal-methods researchers and Lean developers can reproduce existing proofs, review assumptions or contribute to unresolved obligations.</p>
+
+  <p style="margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework/apgi-lean" target="_blank" rel="noopener" class="btn btn-cyan">EXPLORE APGI LEAN</a>
+    <a href="#" class="btn btn-secondary">VIEW PROOF REGISTER</a>
+    <a href="#challenges" class="btn btn-primary">SOLVE AN OPEN PROBLEM</a>
+  </p>
+</section>
+
+<!-- ============ #VALIDATION ============ -->
+<section class="page-section" id="validation" aria-labelledby="val-title">
+  <span class="section-tag tag-technology">Technology · /validation</span>
+  <h2 id="val-title">Computational Validation and Benchmarks <span class="slug">/validation</span></h2>
+
+  <h3>Does the software implement the scientific specification?</h3>
+  <p>APGI computational validation evaluates correspondence between canonical mathematical definitions and their software implementations.</p>
+  <p>It distinguishes implementation correctness from scientific validity.</p>
+
+  <h3 style="margin-top:1.25rem;">Validation dimensions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Objective</th></tr></thead>
+      <tbody>
+        <tr><td>Specification compliance</td><td>Check correspondence with canonical equations</td></tr>
+        <tr><td>Parameter consistency</td><td>Verify defaults, ranges and units</td></tr>
+        <tr><td>Numerical correctness</td><td>Compare outputs with reference calculations</td></tr>
+        <tr><td>Deterministic reproducibility</td><td>Reproduce outputs under identical conditions</td></tr>
+        <tr><td>Stochastic reproducibility</td><td>Evaluate statistical consistency across runs</td></tr>
+        <tr><td>Configuration integrity</td><td>Check active mechanisms and module dependencies</td></tr>
+        <tr><td>Stability and boundary behavior</td><td>Investigate numerical behavior under declared conditions</td></tr>
+        <tr><td>Cross-platform consistency</td><td>Compare implementations within specified tolerances</td></tr>
+        <tr><td>Integration</td><td>Test communication between system components</td></tr>
+        <tr><td>Comparative performance</td><td>Evaluate declared benchmarks against alternatives</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Validation reports</h3>
+  <p>Each validation report identifies the software revision, test environment, applicable requirements, results, tolerances and unresolved failures.</p>
+  <p>Passing computational tests supports implementation correctness under tested conditions. It does not independently establish biological accuracy.</p>
+
+  <h3 style="margin-top:1.25rem;">Reproduce the benchmarks</h3>
+  <p>Download the applicable configuration, reference inputs and expected outputs. Run the implementation and compare the results using the declared tolerances.</p>
+
+  <p style="margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework/apgi-validation" target="_blank" rel="noopener" class="btn btn-cyan">EXPLORE VALIDATION REPOSITORY</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD BENCHMARKS</a>
+    <a href="#contact" class="btn btn-primary">REPORT A DISCREPANCY</a>
+  </p>
+</section>
+
+<!-- ============ #PLAYGROUND (with interactive simulator) ============ -->
+<section class="page-section" id="playground" aria-labelledby="play-title">
+  <span class="section-tag tag-technology">Technology · /playground</span>
+  <h2 id="play-title">Interactive Computational Demonstrations <span class="slug">/playground</span></h2>
+
+  <h3>Explore the mechanisms behind APGI</h3>
+  <p>The APGI Playground provides interactive demonstrations of the framework's computational principles.</p>
+  <p>Adjust model inputs, examine changes in internal states and compare alternative configurations.</p>
+  <p>All demonstrations identify their model version, active assumptions and data provenance.</p>
+
+  <h3 style="margin-top:1.25rem;">Demonstration library</h3>
+  <div class="grid-3">
+    <div class="card"><h4>Adaptive Threshold Simulator</h4><p>Investigate how changing an access boundary influences event probability.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Prediction Error Explorer</h4><p>Compare expected and observed signals and examine their computational differences.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Precision Weighting Simulator</h4><p>Explore how reliability-related weighting changes the influence of incoming evidence.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Evidence Accumulator</h4><p>Examine how incoming evidence and decay interact over time.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Stochastic Ignition Explorer</h4><p>Compare access propensity with sampled access events.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Allostatic Regulation</h4><p>Investigate candidate effects of metabolic cost and information value.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Reservoir Dynamics</h4><p>Explore transient recurrent activity and candidate nonlinear transitions.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Temporal Organization</h4><p>Investigate interactions between processes operating at different timescales.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Somatic Agent Simulator</h4><p>Compare agents with and without somatic-marker modulation.</p><span class="pill">Computational demonstration</span></div>
+    <div class="card"><h4>Model Comparison</h4><p>Compare minimal and extended configurations under declared conditions.</p><span class="pill">Computational demonstration</span></div>
+  </div>
+
+  <h3 style="margin-top:1.5rem;">Example: threshold-dependent access propensity</h3>
+  <p style="font-family:var(--font-mono); font-size:0.78rem;">Interactive educational prototype</p>
+
+  <div class="simulator" role="group" aria-labelledby="sim-heading">
+    <h4 id="sim-heading">Evidence and access threshold</h4>
+    <div class="sim-grid">
+      <div class="controls">
+        <div class="ctrl">
+          <label for="sim-evidence">Evidence level <span class="val" id="sim-evidence-val">0.55</span></label>
+          <input type="range" id="sim-evidence" min="0" max="1" step="0.01" value="0.55" aria-describedby="sim-help">
+        </div>
+        <div class="ctrl">
+          <label for="sim-threshold">Access threshold <span class="val" id="sim-threshold-val">0.35</span></label>
+          <input type="range" id="sim-threshold" min="0" max="1" step="0.01" value="0.35" aria-describedby="sim-help">
+        </div>
+        <div class="ctrl">
+          <label for="sim-steepness">Transition steepness <span class="val" id="sim-steepness-val">10</span></label>
+          <input type="range" id="sim-steepness" min="1" max="40" step="1" value="10" aria-describedby="sim-help">
+        </div>
+        <button type="button" class="reset" id="sim-reset" aria-label="Reset simulator to defaults">Reset simulation</button>
+      </div>
+      <div class="sim-outputs">
+        <div class="out-block">
+          <div class="label">Access propensity</div>
+          <div class="value pink" id="propensity-out">88.1%</div>
+        </div>
+        <div class="out-block">
+          <div class="label">Evidence minus threshold</div>
+          <div class="value cyan" id="diff-out">0.20</div>
+        </div>
+        <div class="chart" aria-hidden="true">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none" id="sim-curve"></svg>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer" id="sim-help">This simplified logistic demonstration illustrates threshold-dependent propensity. It does not implement the complete APGI event-hazard mechanism or represent empirical measurements.</p>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Reproducible demonstrations</h3>
+  <p>Each production simulator should provide its equations, parameter definitions, source code and configuration export.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">EXPLORE SIMULATORS</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD NOTEBOOKS</a>
+    <a href="https://github.com/apgiframework/apgi-implementation" target="_blank" rel="noopener" class="btn btn-primary">VIEW SOURCE CODE</a>
+  </div>
+</section>
+
+<!-- ============ #DEVELOPERS ============ -->
+<section class="page-section" id="developers" aria-labelledby="dev-title">
+  <span class="section-tag tag-technology">Technology · /developers</span>
+  <h2 id="dev-title">API, Software and Integration <span class="slug">/developers</span></h2>
+
+  <h3>Build with APGI</h3>
+  <p>The APGI software ecosystem provides computational research implementations, machine-readable specifications and integration infrastructure.</p>
+  <p>Developers can use these resources to investigate adaptive information processing, reproduce simulations and develop experimental applications.</p>
+
+  <h3 style="margin-top:1.25rem;">Developer resources</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Resource</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Reference implementation</td><td>Computational execution of APGI mechanisms</td></tr>
+        <tr><td>API</td><td>Programmatic integration</td></tr>
+        <tr><td>Machine-readable registry</td><td>Canonical parameters, equations and metadata</td></tr>
+        <tr><td>Protocol definitions</td><td>Structured experimental specifications</td></tr>
+        <tr><td>Validation suite</td><td>Implementation and integration testing</td></tr>
+        <tr><td>Research notebooks</td><td>Reproducible computational examples</td></tr>
+        <tr><td>Lean specification</td><td>Formal definitions and proof obligations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Getting started</h3>
+  <ol class="step-list">
+    <li>Select the relevant APGI repository.</li>
+    <li>Review its current release and installation requirements.</li>
+    <li>Install the supported dependencies.</li>
+    <li>Run the reference example.</li>
+    <li>Execute the applicable validation tests.</li>
+    <li>Compare the results with documented reference outputs.</li>
+  </ol>
+
+  <h3 style="margin-top:1.25rem;">API documentation</h3>
+  <p>The APGI API documentation identifies supported operations, request and response schemas, authentication requirements, error handling, model versions and service limitations.</p>
+  <p>Only released and documented interfaces are considered supported.</p>
+
+  <h3 style="margin-top:1.25rem;">Integration principles</h3>
+  <p>Applications built on APGI should preserve model provenance, distinguish simulated and empirical data, disclose active assumptions and avoid presenting experimental outputs as validated clinical measurements.</p>
+
+  <h3 style="margin-top:1.25rem;">Developer support</h3>
+  <p>Report reproducible software issues through the corresponding GitHub repository. Include the software version, environment, configuration and steps required to reproduce the problem.</p>
+
+  <p style="margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework/apgi-api" target="_blank" rel="noopener" class="btn btn-cyan">API REPOSITORY</a>
+    <a href="https://github.com/apgiframework/apgi-implementation" target="_blank" rel="noopener" class="btn btn-secondary">REFERENCE IMPLEMENTATION</a>
+    <a href="#" class="btn btn-primary">DEVELOPER DOCUMENTATION</a>
+  </p>
+</section>
+
+<!-- ============ #ASSESSMENT ============ -->
+<section class="page-section" id="assessment" aria-labelledby="assess-title">
+  <span class="section-tag tag-technology">Technology · /assessment</span>
+  <h2 id="assess-title">Exploratory Research Assessment <span class="slug">/assessment</span></h2>
+
+  <h3>Investigating cognitive and behavioral processes</h3>
+  <p>The APGI Assessment is an exploratory research-oriented tool for investigating behavioral responses and candidate measurements relevant to the framework.</p>
+  <p>It provides an accessible way to interact with research concepts and experimental tasks.</p>
+
+  <h3 style="margin-top:1.25rem;">What the assessment explores</h3>
+  <p>Depending on the available assessment modules, research questions may concern perceptual responses, decision behavior, physiological context, information processing and state-dependent variation.</p>
+
+  <h3 style="margin-top:1.25rem;">Understanding your results</h3>
+  <p>Assessment outputs represent responses to specific tasks or exploratory measurement procedures.</p>
+  <p>They should not be interpreted as direct measurements of neural precision, metabolic cost, conscious-access thresholds or other latent computational quantities without an independently validated measurement model.</p>
+
+  <h3 style="margin-top:1.25rem;">What the assessment is not</h3>
+  <p class="note warn">The APGI Assessment is not a diagnostic instrument, medical examination, validated personality classification or treatment recommendation system.</p>
+
+  <h3 style="margin-top:1.25rem;">Research participation</h3>
+  <p>Participation in formal data collection requires an applicable research protocol, appropriate consent and any necessary institutional authorization.</p>
+  <p>Educational use and formal research participation are distinguished within the platform.</p>
+
+  <h3 style="margin-top:1.25rem;">Data handling</h3>
+  <p>Before starting an assessment, participants should receive clear information about data collection, storage, transmission, intended use and available privacy controls.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">EXPLORE THE ASSESSMENT</a>
+    <a href="#privacy" class="btn btn-secondary">READ THE RESEARCH INFORMATION</a>
+    <a href="#privacy" class="btn btn-primary">VIEW PRIVACY POLICY</a>
+  </div>
+</section>
+
+<!-- ============ #CONTRIBUTE ============ -->
+<section class="page-section" id="contribute" aria-labelledby="contr-title">
+  <span class="section-tag tag-participate">Participate · /contribute</span>
+  <h2 id="contr-title">Contribute to APGI <span class="slug">/contribute</span></h2>
+
+  <h3>Help build a framework that can be independently tested</h3>
+  <p>APGI welcomes contributions from researchers, mathematicians, software developers, students and independent investigators.</p>
+  <p>Contributions may support, challenge or revise the framework.</p>
+
+  <h3 style="margin-top:1.25rem;">Find your contribution path</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Your expertise</th><th>Contribution opportunities</th></tr></thead>
+      <tbody>
+        <tr><td>Neuroscience</td><td>Experimental design, neural measurements and empirical analysis</td></tr>
+        <tr><td>Psychology</td><td>Psychophysics, behavioral measurement and alternative explanations</td></tr>
+        <tr><td>Mathematics</td><td>Dynamical systems, stability and formal proofs</td></tr>
+        <tr><td>Statistics</td><td>Model identification, statistical inference and comparative evaluation</td></tr>
+        <tr><td>Computer science</td><td>Algorithms, simulations and reference implementations</td></tr>
+        <tr><td>Software engineering</td><td>Testing, integration, documentation and tooling</td></tr>
+        <tr><td>Philosophy</td><td>Conceptual analysis and theoretical boundaries</td></tr>
+        <tr><td>Clinical research</td><td>Appropriate investigation of exploratory biomarkers</td></tr>
+        <tr><td>Education</td><td>Tutorials, demonstrations and scientific communication</td></tr>
+        <tr><td>Independent research</td><td>Criticism, literature review and replication</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Contribution process</h3>
+  <ol class="step-list">
+    <li>Select an open issue, prediction, protocol or research question.</li>
+    <li>Review the relevant specification and contribution requirements.</li>
+    <li>Propose your approach through the appropriate repository or research channel.</li>
+    <li>Document your methods and findings.</li>
+    <li>Submit your contribution for review.</li>
+    <li>Receive attribution according to the nature of your contribution.</li>
+  </ol>
+  <p>Scientific authorship follows accepted authorship standards and substantive research contributions. Software contributions are recognized through repository records and release documentation.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-cyan">VIEW OPEN ISSUES</a>
+    <a href="#students" class="btn btn-secondary">RESEARCH OPPORTUNITIES</a>
+    <a href="#contact" class="btn btn-primary">SUBMIT A CONTRIBUTION</a>
+  </div>
+</section>
+
+<!-- ============ #CHALLENGES ============ -->
+<section class="page-section" id="challenges" aria-labelledby="chall-title">
+  <span class="section-tag tag-participate">Participate · /challenges</span>
+  <h2 id="chall-title">Open Scientific Challenges <span class="slug">/challenges</span></h2>
+
+  <h3>Don't believe APGI. Test it.</h3>
+  <p>The APGI Open Challenges program invites researchers to investigate unresolved problems, reproduce results and identify conditions under which the framework fails.</p>
+
+  <div style="margin-top:1rem;">
+    <article class="challenge-card">
+      <span class="pill pill-pink">CH-01</span> <span class="pill">Neuroscience</span> <span class="pill">Philosophy</span> <span class="pill">Experimental design</span>
+      <h4>The Falsification Challenge</h4>
+      <p>Identify an experimental result or research design capable of disconfirming a registered APGI core commitment.</p>
+      <p><strong>Expected contribution:</strong> Documented falsification analysis or experimental proposal</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-cyan">CH-02</span> <span class="pill">Psychophysics</span> <span class="pill">Statistics</span>
+      <h4>Threshold versus Sensitivity</h4>
+      <p>Develop an experimental or statistical approach that distinguishes access-threshold regulation from changes in sensory sensitivity and decision processes.</p>
+      <p><strong>Expected contribution:</strong> Preregistered analysis or experimental design</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-lime">CH-03</span> <span class="pill">EEG</span> <span class="pill">ECG</span> <span class="pill">Interoception</span>
+      <h4>Interoceptive Measurement Challenge</h4>
+      <p>Evaluate the validity and limitations of candidate interoceptive precision proxies, including heartbeat-evoked potentials.</p>
+      <p><strong>Expected contribution:</strong> Measurement validation report</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-cream">CH-04</span> <span class="pill">Mathematics</span> <span class="pill">Lean</span>
+      <h4>The APGI Proof Challenge</h4>
+      <p>Investigate unresolved mathematical obligations concerning invariance, stability, stochastic dynamics or cross-scale coupling.</p>
+      <p><strong>Expected contribution:</strong> Formal proof, counterexample or revised assumptions</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-purple">CH-05</span> <span class="pill">Data science</span> <span class="pill">Neuroscience</span>
+      <h4>The Open Data Challenge</h4>
+      <p>Identify suitable public datasets and investigate a clearly defined APGI prediction using transparent analysis methods.</p>
+      <p><strong>Expected contribution:</strong> Reproducible analysis notebook and research report</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-orange">CH-06</span> <span class="pill">Computational neuroscience</span> <span class="pill">AI</span>
+      <h4>The Model Comparison Challenge</h4>
+      <p>Compare APGI with simpler or competing computational models under equivalent experimental conditions.</p>
+      <p><strong>Expected contribution:</strong> Comparative benchmark and model evaluation</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-pink">CH-07</span> <span class="pill">Physics</span> <span class="pill">Information theory</span>
+      <h4>The Cross-Tier Bridge Challenge</h4>
+      <p>Develop or critically evaluate mappings between algorithmic, information-theoretic and thermodynamic quantities.</p>
+      <p><strong>Expected contribution:</strong> Mathematical formulation and validation requirements</p>
+    </article>
+    <article class="challenge-card">
+      <span class="pill pill-cyan">CH-08</span> <span class="pill">Software engineering</span> <span class="pill">Computational research</span>
+      <h4>The Reproducibility Challenge</h4>
+      <p>Independently reproduce a specified computational result and identify discrepancies between documentation and implementation.</p>
+      <p><strong>Expected contribution:</strong> Reproduction report and executable materials</p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Recognition and research support</h3>
+  <p>Accepted contributions may receive public attribution, inclusion in research records and opportunities for further collaboration.</p>
+  <p>Where financial rewards or research funding are available, the applicable eligibility requirements, evaluation criteria and funding commitments are published separately.</p>
+  <p>Rewards are never conditional on producing results favorable to APGI.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-primary">EXPLORE CHALLENGES</a>
+    <a href="#contact" class="btn btn-secondary">SUBMIT A PROPOSAL</a>
+    <a href="#contact" class="btn btn-cyan">PROPOSE A NEW CHALLENGE</a>
+  </div>
+</section>
+
+<!-- ============ #COLLABORATE (with form) ============ -->
+<section class="page-section" id="collaborate" aria-labelledby="collab-title">
+  <span class="section-tag tag-participate">Participate · /collaborate</span>
+  <h2 id="collab-title">Research Collaboration <span class="slug">/collaborate</span></h2>
+
+  <h3>Investigate APGI independently or collaboratively</h3>
+  <p>APGI invites research collaboration with universities, laboratories, research institutes, independent investigators and open-source scientific communities.</p>
+
+  <h3 style="margin-top:1.25rem;">Priority collaboration areas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Research area</th><th>Potential collaboration</th></tr></thead>
+      <tbody>
+        <tr><td>Conscious access</td><td>Experimental testing of threshold-dependent transitions</td></tr>
+        <tr><td>Interoception</td><td>Validation of candidate physiological measurements</td></tr>
+        <tr><td>Metabolic regulation</td><td>Controlled investigations of state-dependent access</td></tr>
+        <tr><td>Computational neuroscience</td><td>Alternative implementations and model comparison</td></tr>
+        <tr><td>Neuroimaging</td><td>Evaluation of candidate neural mechanisms</td></tr>
+        <tr><td>Formal mathematics</td><td>Stability, invariance and stochastic dynamics</td></tr>
+        <tr><td>Open data</td><td>Independent reanalysis of existing datasets</td></tr>
+        <tr><td>Clinical neuroscience</td><td>Appropriately governed exploratory biomarker studies</td></tr>
+        <tr><td>Scientific methodology</td><td>Adversarial evaluation and falsification design</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Collaboration principles</h3>
+  <p>APGI supports scientific independence, transparent methodology, reproducibility, appropriate research ethics and publication of negative findings.</p>
+  <p>Collaboration does not require endorsement of the framework.</p>
+
+  <h3 style="margin-top:1.25rem;">Propose a research collaboration</h3>
+  <p style="font-family:var(--font-mono); font-size:0.78rem;">Proposed website form</p>
+
+  <form class="proto-form" id="collab-form" aria-label="Research collaboration inquiry" onsubmit="return false;">
+    <div>
+      <label for="cf-name">Name</label>
+      <input type="text" id="cf-name" name="name" autocomplete="name">
+    </div>
+    <div>
+      <label for="cf-inst">Institution or affiliation</label>
+      <input type="text" id="cf-inst" name="institution">
+    </div>
+    <div>
+      <label for="cf-email">Professional email</label>
+      <input type="email" id="cf-email" name="email" autocomplete="email">
+    </div>
+    <div>
+      <label for="cf-area">Research area</label>
+      <select id="cf-area" name="area">
+        <option>Empirical research</option>
+        <option>Computational neuroscience</option>
+        <option>Formal mathematics</option>
+        <option>Clinical research</option>
+        <option>Software development</option>
+        <option>Independent replication</option>
+      </select>
+    </div>
+    <div>
+      <label for="cf-question">Proposed research question or contribution</label>
+      <textarea id="cf-question" name="question" rows="4"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="cf-copy">Copy collaboration inquiry</button>
+    </div>
+    <p id="cf-status" style="font-family:var(--font-mono); font-size:0.78rem;" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">This prototype prepares an inquiry for copying. It does not transmit personal information or submit an application.</p>
+</section>
+
+<!-- ============ #STUDENTS ============ -->
+<section class="page-section" id="students" aria-labelledby="stud-title">
+  <span class="section-tag tag-participate">Participate · /students</span>
+  <h2 id="stud-title">Student Research Opportunities <span class="slug">/students</span></h2>
+
+  <h3>Turn open scientific questions into research projects</h3>
+  <p>APGI provides research questions suitable for independent study, undergraduate projects, master's dissertations and doctoral research proposals.</p>
+  <p>Projects vary in scope, technical difficulty and required resources.</p>
+
+  <h3 style="margin-top:1.25rem;">Proposed research projects</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Project</th><th>Suggested level</th></tr></thead>
+      <tbody>
+        <tr><td>Reproduce a minimal APGI simulation</td><td><span class="pill">Undergraduate</span></td></tr>
+        <tr><td>Visualize adaptive threshold dynamics</td><td><span class="pill">Undergraduate</span></td></tr>
+        <tr><td>Develop an educational APGI simulator</td><td><span class="pill">Undergraduate</span></td></tr>
+        <tr><td>Review physiological influences on conscious access</td><td><span class="pill pill-cyan">Undergraduate / Master's</span></td></tr>
+        <tr><td>Compare fixed and adaptive threshold models</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Investigate parameter identifiability</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Analyze public psychophysics datasets</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Reproduce somatic-agent simulations</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Evaluate reservoir-based implementations</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Formalize selected mathematical properties in Lean</td><td><span class="pill pill-lime">Master's</span></td></tr>
+        <tr><td>Investigate cross-scale dynamical stability</td><td><span class="pill pill-pink">Doctoral</span></td></tr>
+        <tr><td>Develop validated interoceptive measurement models</td><td><span class="pill pill-pink">Doctoral</span></td></tr>
+        <tr><td>Design an adversarial theory comparison</td><td><span class="pill pill-pink">Doctoral</span></td></tr>
+        <tr><td>Investigate allostatic threshold regulation</td><td><span class="pill pill-pink">Doctoral</span></td></tr>
+        <tr><td>Evaluate candidate clinical biomarkers</td><td><span class="pill pill-purple">Doctoral / Clinical research</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Project documentation</h3>
+  <p>Each research opportunity should provide its scientific question, background reading, required skills, applicable datasets, methodology, expected deliverables and estimated scope.</p>
+  <p>APGI research opportunities do not constitute accredited academic programs or guaranteed supervision arrangements.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">EXPLORE STUDENT PROJECTS</a>
+    <a href="#contact" class="btn btn-primary">PROPOSE A THESIS TOPIC</a>
+  </div>
+</section>
+
+<!-- ============ #COMMUNITY ============ -->
+<section class="page-section" id="community" aria-labelledby="comm-title">
+  <span class="section-tag tag-participate">Participate · /community</span>
+  <h2 id="comm-title">Events and Scientific Discussions <span class="slug">/community</span></h2>
+
+  <h3>A community for research, criticism and collaboration</h3>
+  <p>APGI brings together people interested in conscious access, computational neuroscience, mathematical modeling and open scientific research.</p>
+  <p>The community welcomes competing theoretical perspectives and independent criticism.</p>
+
+  <h3 style="margin-top:1.25rem;">Community activities</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Activity</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Research discussions</td><td>Examine scientific claims and evidence</td></tr>
+        <tr><td>Journal club</td><td>Discuss relevant publications and competing theories</td></tr>
+        <tr><td>Research office hours</td><td>Explore experimental and computational questions</td></tr>
+        <tr><td>Developer discussions</td><td>Improve software and documentation</td></tr>
+        <tr><td>Verification workshops</td><td>Investigate mathematical definitions and proofs</td></tr>
+        <tr><td>Replication meetings</td><td>Coordinate reproducibility and independent testing</td></tr>
+        <tr><td>Research presentations</td><td>Share results and methodological insights</td></tr>
+        <tr><td>Open symposium</td><td>Review scientific progress and unresolved questions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Discussion standards</h3>
+  <p>Contributions should distinguish observations from interpretations, identify sources, state assumptions and engage with competing explanations.</p>
+  <p>Scientific disagreement is encouraged. Personal attacks, misrepresentation and unsupported claims are not.</p>
+
+  <h3 style="margin-top:1.25rem;">Stay informed</h3>
+  <p>The APGI research newsletter provides publication updates, new evidence assessments, open challenges, software releases and collaboration opportunities.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-cyan">JOIN GITHUB DISCUSSIONS</a>
+    <a href="#" class="btn btn-secondary">SUBSCRIBE TO RESEARCH UPDATES</a>
+    <a href="#" class="btn btn-primary">VIEW EVENTS</a>
+  </div>
+</section>
+
+<!-- ============ #ABOUT ============ -->
+<section class="page-section" id="about" aria-labelledby="about-title">
+  <span class="section-tag tag-resources">Resources · /about</span>
+  <h2 id="about-title">About the APGI Project <span class="slug">/about</span></h2>
+
+  <h3>An open scientific research program</h3>
+  <p>APGI is an independently developed computational research framework investigating the mechanisms of conscious access.</p>
+  <p>The project connects theoretical neuroscience, cognitive science, mathematical modeling, computational implementation and empirical research design.</p>
+
+  <h3 style="margin-top:1.25rem;">Mission</h3>
+  <p>To develop a scientifically testable computational framework for investigating how adaptive thresholds, precision-weighted evidence and allostatic regulation contribute to conscious access.</p>
+
+  <h3 style="margin-top:1.25rem;">Research principles</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Principle</th><th>Commitment</th></tr></thead>
+      <tbody>
+        <tr><td>Scientific transparency</td><td>Publish assumptions, definitions and limitations</td></tr>
+        <tr><td>Falsifiability</td><td>Specify conditions under which claims can fail</td></tr>
+        <tr><td>Reproducibility</td><td>Provide sufficient materials for independent examination</td></tr>
+        <tr><td>Scientific independence</td><td>Welcome supporting and contradictory findings</td></tr>
+        <tr><td>Mathematical clarity</td><td>Distinguish definitions, assumptions and formal results</td></tr>
+        <tr><td>Empirical accountability</td><td>Evaluate biological claims through appropriate evidence</td></tr>
+        <tr><td>Open development</td><td>Support versioned research and software contributions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Project author</h3>
+  <div class="card accent-cream">
+    <h4>Dimitry Pesochin</h4>
+    <p>Author and developer of the APGI Framework.</p>
+    <p>Research interests include computational cognition, conscious access, predictive processing, interoceptive inference, adaptive information processing and formal scientific modeling.</p>
+    <p>
+      <a href="https://orcid.org/0009-0005-0328-2896" target="_blank" rel="noopener">ORCID</a> ·
+      <a href="https://github.com/apgiframework" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://osf.io/t5hcq" target="_blank" rel="noopener">OSF</a>
+    </p>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Project infrastructure</h3>
+  <p>APGI maintains scientific manuscripts, canonical specifications, experimental protocols, computational implementations and formal verification resources through an interconnected open-science infrastructure.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#ecosystem" class="btn btn-cyan">EXPLORE THE ECOSYSTEM</a>
+    <a href="#papers" class="btn btn-secondary">READ THE PUBLICATIONS</a>
+    <a href="#contact" class="btn btn-primary">CONTACT THE PROJECT</a>
+  </div>
+</section>
+
+<!-- ============ #FAQ (accordion) ============ -->
+<section class="page-section" id="faq" aria-labelledby="faq-title">
+  <span class="section-tag tag-resources">Resources · /faq</span>
+  <h2 id="faq-title">Frequently Asked Questions <span class="slug">/faq</span></h2>
+
+  <h3>Understanding APGI</h3>
+  <div class="accordion" style="margin-top:0.75rem;">
+    <details><summary>What is APGI?</summary><div class="body"><p>APGI is a computational research framework investigating how precision-weighted evidence, adaptive thresholds and allostatic regulation contribute to conscious access.</p></div></details>
+    <details><summary>What is conscious access?</summary><div class="body"><p>Conscious access refers to the availability of information for flexible report, decision-making and deliberate control.</p></div></details>
+    <details><summary>Does APGI explain subjective experience?</summary><div class="body"><p>APGI primarily addresses access consciousness. It does not establish a complete explanation of phenomenal consciousness or subjective experience.</p></div></details>
+    <details><summary>Is APGI another personality test?</summary><div class="body"><p>No. APGI is a computational scientific framework. Its variables describe proposed information-processing mechanisms rather than personality types.</p></div></details>
+    <details><summary>How does APGI differ from predictive processing?</summary><div class="body"><p>APGI incorporates prediction-error processing and precision weighting while adding explicit commitments concerning thresholded access and allostatic threshold regulation.</p></div></details>
+    <details><summary>Is APGI an alternative to Global Neuronal Workspace Theory?</summary><div class="body"><p>APGI addresses related questions concerning access and ignition. Its distinctive emphasis is adaptive threshold regulation. The relationship requires explicit comparative investigation.</p></div></details>
+    <details><summary>Has APGI been scientifically validated?</summary><div class="body"><p>APGI draws on established research traditions and provides computational models and experimental protocols. Its distinctive scientific commitments require direct empirical testing and independent evaluation.</p></div></details>
+    <details><summary>Are the papers peer-reviewed?</summary><div class="body"><p>The publication record for each manuscript identifies its current status. Preprint publication and archival availability are distinct from peer-reviewed journal acceptance.</p></div></details>
+    <details><summary>Does Lean prove that APGI is correct?</summary><div class="body"><p>Lean establishes formal mathematical results under declared definitions and assumptions. It cannot independently establish that the brain implements the proposed mechanisms.</p></div></details>
+    <details><summary>Can APGI be falsified?</summary><div class="body"><p>Yes. The framework defines registered scientific commitments and falsification criteria. Its prediction register identifies the applicable experimental and statistical conditions.</p></div></details>
+    <details><summary>Can APGI diagnose neurological or psychological conditions?</summary><div class="body"><p>No. Candidate clinical applications remain research questions and require appropriate independent validation.</p></div></details>
+    <details><summary>Can APGI determine if an AI system is conscious?</summary><div class="body"><p>No. APGI may inform research into adaptive computational architectures, but implementation of its mechanisms does not establish subjective experience or consciousness in artificial systems.</p></div></details>
+    <details><summary>Can I use APGI without a neuroscience background?</summary><div class="body"><p>Yes. The introductory materials and educational demonstrations provide accessible explanations. Scientific and technical documentation is available for advanced investigation.</p></div></details>
+    <details><summary>Is APGI open-source?</summary><div class="body"><p>The project provides public research and software resources. Applicable licenses are identified in the corresponding publication and repository records.</p></div></details>
+    <details><summary>Can I reproduce the simulations?</summary><div class="body"><p>Released computational resources identify the applicable model version, configuration and execution requirements. The reproducibility materials provide reference procedures.</p></div></details>
+    <details><summary>Can I contribute evidence against APGI?</summary><div class="body"><p>Yes. Contradictory findings, alternative explanations, mathematical counterexamples and independent criticism are welcomed.</p></div></details>
+    <details><summary>Can I collaborate without endorsing APGI?</summary><div class="body"><p>Yes. Scientific collaboration does not require agreement with the framework.</p></div></details>
+    <details><summary>How do I cite APGI?</summary><div class="body"><p>Use the version-specific citation for the manuscript, specification or software release relevant to your work. Citation records are available through the publications and citation pages. See the <a href="#cite">citation page</a>.</p></div></details>
+  </div>
+</section>
+
+<!-- ============ #GLOSSARY ============ -->
+<section class="page-section" id="glossary" aria-labelledby="gloss-title">
+  <span class="section-tag tag-resources">Resources · /glossary</span>
+  <h2 id="gloss-title">Scientific Terms and Notation <span class="slug">/glossary</span></h2>
+
+  <h3>Understanding the language of APGI</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>Access consciousness</td><td>Availability of information for flexible report, decision and deliberate control</td></tr>
+        <tr><td>Allostasis</td><td>Regulation based on current and anticipated physiological needs</td></tr>
+        <tr><td>Prediction error</td><td>Difference between predicted and observed signals</td></tr>
+        <tr><td>Precision</td><td>Inverse uncertainty or reliability-related weighting, as defined by the model</td></tr>
+        <tr><td>Exteroception</td><td>Processing of signals originating outside the body</td></tr>
+        <tr><td>Interoception</td><td>Processing of internal bodily signals</td></tr>
+        <tr><td>Evidence accumulation</td><td>Integration of relevant computational signals over time</td></tr>
+        <tr><td>Dynamic threshold</td><td>An evolving state regulating the access boundary</td></tr>
+        <tr><td>Effective threshold</td><td>The threshold used in the current comparison operation</td></tr>
+        <tr><td>Ignition propensity</td><td>Model quantity describing the tendency toward an access event</td></tr>
+        <tr><td>Ignition event</td><td>Sampled discrete event in the computational model</td></tr>
+        <tr><td>Refractory mechanism</td><td>Temporary post-event regulation of subsequent event generation</td></tr>
+        <tr><td>Reservoir computing</td><td>Computation using transient recurrent system dynamics</td></tr>
+        <tr><td>Somatic marker</td><td>Bodily signal or representation associated with anticipated outcomes</td></tr>
+        <tr><td>Temporal stratum</td><td>Analytical sampling point along a temporal processing gradient</td></tr>
+        <tr><td>Epistemic tier</td><td>Category distinguishing physical, informational and algorithmic descriptions</td></tr>
+        <tr><td>Bridge hypothesis</td><td>Explicit proposed relationship between quantities from different tiers</td></tr>
+        <tr><td>Latent variable</td><td>Model quantity not directly observed and requiring a measurement model</td></tr>
+        <tr><td>Falsification</td><td>Evaluation of conditions that contradict a scientific claim</td></tr>
+        <tr><td>Formal verification</td><td>Mathematical establishment of properties under declared assumptions</td></tr>
+        <tr><td>Computational validation</td><td>Evaluation of software behavior against specified requirements</td></tr>
+        <tr><td>Empirical validation</td><td>Evaluation of scientific claims using observed data</td></tr>
+        <tr><td>SSOT</td><td>Single Source of Truth governing canonical scientific and technical definitions</td></tr>
+        <tr><td>Golden vector</td><td>Reference input and expected output used for implementation verification</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#specification" class="btn btn-secondary">COMPLETE NOTATION APPENDIX</a>
+    <a href="#specification" class="btn btn-cyan">MATHEMATICAL SPECIFICATION</a>
+  </div>
+</section>
+
+<!-- ============ #PRESS ============ -->
+<section class="page-section" id="press" aria-labelledby="press-title">
+  <span class="section-tag tag-resources">Resources · /press</span>
+  <h2 id="press-title">Media and Press Resources <span class="slug">/press</span></h2>
+
+  <h3>APGI: An open computational framework for conscious access</h3>
+  <p>APGI investigates how precision-weighted prediction errors, adaptive thresholds and physiological regulation may contribute to conscious access.</p>
+  <p>The project connects scientific theory, computational modeling, formal mathematical verification and experimental research design.</p>
+
+  <h3 style="margin-top:1.25rem;">Project fact sheet</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Project</td><td>APGI Framework</td></tr>
+        <tr><td>Author</td><td>Dimitry Pesochin</td></tr>
+        <tr><td>Scientific domain</td><td>Computational neuroscience and cognitive science</td></tr>
+        <tr><td>Primary research target</td><td>Access consciousness</td></tr>
+        <tr><td>Scientific manuscripts</td><td>Four-part research series</td></tr>
+        <tr><td>Experimental protocols</td><td>Eight, numbered 0–7</td></tr>
+        <tr><td>Core commitments</td><td>Thresholded access and allostatic threshold regulation</td></tr>
+        <tr><td>Mathematical architecture</td><td>Minimal computational core and optional extensions</td></tr>
+        <tr><td>Scientific infrastructure</td><td>Zenodo, OSF and GitHub</td></tr>
+        <tr><td>Framework version</td><td>v1.2</td></tr>
+        <tr><td>Planned release</td><td>December 7, 2026</td></tr>
+        <tr><td>Website</td><td>apgiframework.com</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Short description</h3>
+  <p>APGI is an open computational research framework investigating how adaptive thresholds and precision-weighted evidence regulate conscious access. It provides mathematical specifications, experimental protocols, software implementations and explicit scientific commitments that researchers can independently test.</p>
+
+  <h3 style="margin-top:1.25rem;">Extended description</h3>
+  <p>APGI develops a computational account of conscious access based on interactions between prediction errors, precision weighting, evidence accumulation and allostatic threshold regulation.</p>
+  <p>The framework distinguishes its core scientific commitments from candidate neural implementations and explanatory extensions. Its research program includes four scientific manuscripts, eight experimental protocols, computational simulations and formal verification resources.</p>
+  <p>APGI invites independent researchers to reproduce its results, compare its predictions with competing theories and identify conditions under which its proposed mechanisms fail.</p>
+
+  <h3 style="margin-top:1.25rem;">Suggested interview topics</h3>
+  <ul>
+    <li>Why only some information becomes consciously accessible.</li>
+    <li>How physiological conditions may influence perception.</li>
+    <li>Why conscious-access thresholds might change.</li>
+    <li>What computational models can explain about consciousness.</li>
+    <li>The relationship between predictive processing and conscious access.</li>
+    <li>What formal mathematical verification can establish.</li>
+    <li>How scientific theories of consciousness can be falsified.</li>
+    <li>The potential role of adaptive information processing in AI.</li>
+  </ul>
+
+  <h3 style="margin-top:1.25rem;">Media resources</h3>
+  <p>The APGI media package includes available logos, scientific illustrations, author information, publication summaries, screenshots, citation records and presentation materials.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">DOWNLOAD MEDIA KIT</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD FACT SHEET</a>
+    <a href="#contact" class="btn btn-primary">REQUEST AN INTERVIEW</a>
+  </div>
+</section>
+
+<!-- ============ #ROADMAP ============ -->
+<section class="page-section" id="roadmap" aria-labelledby="rm-title">
+  <span class="section-tag tag-resources">Resources · /roadmap</span>
+  <h2 id="rm-title">Research and Development Roadmap <span class="slug">/roadmap</span></h2>
+
+  <h3>From theoretical formulation to independent scientific evaluation</h3>
+  <p>APGI develops through versioned scientific and technical releases.</p>
+  <p>The roadmap identifies planned research activities and development priorities. Planned milestones are distinguished from completed achievements.</p>
+
+  <ol class="roadmap" style="margin-top:1rem;">
+    <li><span class="when">December 2026</span><br><strong>Scientific release</strong><br>Publish APGI v1.2 materials, update scientific archives, synchronize specifications and software, and open research participation.</li>
+    <li><span class="when">Q1 2027</span><br><strong>Independent evaluation</strong><br>Recruit scientific reviewers, expand formal verification, initiate reproducibility challenges and develop public-data reanalysis projects.</li>
+    <li><span class="when">Q2 2027</span><br><strong>Empirical research preparation</strong><br>Develop laboratory collaborations, refine measurement models, prepare appropriate research approvals and pursue comparative experimental proposals.</li>
+    <li><span class="when">Q3 2027</span><br><strong>Research and software expansion</strong><br>Develop additional computational benchmarks, investigate suitable datasets, improve research tools and support external contributions.</li>
+    <li><span class="when">Q4 2027</span><br><strong>Scientific progress assessment</strong><br>Review independent findings, evaluate unresolved commitments, publish research progress and define priorities for subsequent releases.</li>
+  </ol>
+
+  <h3 style="margin-top:1.25rem;">Long-term objectives</h3>
+  <p>The APGI research program aims to establish independently evaluated computational mechanisms, improve empirical measurement models, develop comparative benchmarks and investigate the scientific boundaries of its core commitments.</p>
+  <p>Future releases depend on scientific results rather than predetermined conclusions.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#" class="btn btn-cyan">VIEW DEVELOPMENT TASKS</a>
+    <a href="#releases" class="btn btn-secondary">VIEW RELEASE HISTORY</a>
+    <a href="#contribute" class="btn btn-primary">PARTICIPATE</a>
+  </div>
+</section>
+
+<!-- ============ #RELEASES ============ -->
+<section class="page-section" id="releases" aria-labelledby="rel-title">
+  <span class="section-tag tag-resources">Resources · /releases</span>
+  <h2 id="rel-title">Versions and Release History <span class="slug">/releases</span></h2>
+
+  <h3>Transparent scientific and software versioning</h3>
+  <p>APGI maintains versioned research documents, specifications, computational implementations and verification records.</p>
+  <p>Each release identifies its scientific changes, technical changes, known limitations and associated research materials.</p>
+
+  <h3 style="margin-top:1.25rem;">Framework releases</h3>
+  <div class="grid-2" style="margin-top:0.75rem;">
+    <div class="card accent-pink">
+      <h4>APGI v1.2</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;"><strong>Planned release:</strong> December 7, 2026</p>
+      <p>Consolidation of the scientific specification, canonical registry, research governance, computational architecture and formal verification infrastructure.</p>
+      <p>Release artifacts and version-specific DOI will be linked to the finalized release manifest.</p>
+    </div>
+    <div class="card accent-cream">
+      <h4>APGI v1.1</h4>
+      <p style="font-family:var(--font-mono); font-size:0.78rem;">October 22, 2026</p>
+      <p>Earlier scientific release containing the consolidated framework and associated research materials.</p>
+      <p><a href="https://doi.org/10.5281/zenodo.23551315" target="_blank" rel="noopener">Archived release — DOI 10.5281/zenodo.23551315</a></p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Release record requirements</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Record</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Framework version</td><td>Identify the scientific baseline</td></tr>
+        <tr><td>Release date</td><td>Establish publication chronology</td></tr>
+        <tr><td>Version-specific DOI</td><td>Persistent citation of a specific release</td></tr>
+        <tr><td>Concept DOI</td><td>Persistent reference across versions</td></tr>
+        <tr><td>Git commit and tag</td><td>Identify software and registry revisions</td></tr>
+        <tr><td>File hashes</td><td>Verify artifact integrity</td></tr>
+        <tr><td>Changelog</td><td>Document scientific and technical changes</td></tr>
+        <tr><td>Verification report</td><td>Record computational and formal checks</td></tr>
+        <tr><td>Known limitations</td><td>Disclose unresolved issues</td></tr>
+        <tr><td>Licenses</td><td>Define permitted reuse</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Historical integrity</h3>
+  <p>Historical versions remain accessible. Scientific revisions are documented through new releases rather than silent replacement of earlier records.</p>
+
+  <p style="margin-top:0.75rem;">
+    <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener" class="btn btn-cyan">ZENODO ARCHIVE</a>
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-secondary">GITHUB ORGANIZATION</a>
+    <a href="#" class="btn btn-primary">CHANGELOG</a>
+  </p>
+</section>
+
+<!-- ============ #CITE ============ -->
+<section class="page-section" id="cite" aria-labelledby="cite-title">
+  <span class="section-tag tag-resources">Resources · /cite</span>
+  <h2 id="cite-title">How to Cite APGI <span class="slug">/cite</span></h2>
+
+  <h3>Cite the specific research artifact you use</h3>
+  <p>APGI includes scientific manuscripts, mathematical specifications, experimental protocols, software implementations and research datasets.</p>
+  <p>Use the citation associated with the particular artifact and version relevant to your work.</p>
+
+  <h3 style="margin-top:1.25rem;">General project reference</h3>
+  <div class="card">
+    <p style="font-family:var(--font-mono);">Pesochin, D. <em>APGI Framework</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.21632263</a></p>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Author information</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Author</td><td>Dimitry Pesochin</td></tr>
+        <tr><td>ORCID</td><td><a href="https://orcid.org/0009-0005-0328-2896" target="_blank" rel="noopener">0009-0005-0328-2896</a></td></tr>
+        <tr><td>Project</td><td>APGI Framework</td></tr>
+        <tr><td>Website</td><td><a href="https://apgiframework.com" target="_blank" rel="noopener">https://apgiframework.com</a></td></tr>
+        <tr><td>Research archive</td><td>Zenodo</td></tr>
+        <tr><td>Research registration</td><td><a href="https://osf.io/yk29g" target="_blank" rel="noopener">OSF</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Citation formats</h3>
+  <p>Each released artifact should provide its official citation in commonly used formats, including APA, BibTeX and RIS, where available.</p>
+
+  <h3 style="margin-top:1.25rem;">Software citation</h3>
+  <p>When using an APGI software component, cite the applicable software release and relevant scientific specification. Include the version or commit used in your research.</p>
+
+  <h3 style="margin-top:1.25rem;">Protocol citation</h3>
+  <p>When conducting research based on an APGI protocol, identify the applicable protocol version, registration and amendments.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#papers" class="btn btn-cyan">VIEW PUBLICATIONS</a>
+    <a href="#" class="btn btn-secondary">DOWNLOAD CITATION RECORDS</a>
+    <a href="#releases" class="btn btn-primary">EXPLORE RELEASES</a>
+  </div>
+</section>
+
+<!-- ============ #CONTACT ============ -->
+<section class="page-section" id="contact" aria-labelledby="ct-title">
+  <span class="section-tag tag-resources">Resources · /contact</span>
+  <h2 id="ct-title">Contact and Research Inquiries <span class="slug">/contact</span></h2>
+
+  <h3>Connect with the APGI project</h3>
+  <p>APGI welcomes scientific inquiries, research proposals, independent criticism, software contributions and media requests.</p>
+
+  <div class="table-wrap" style="margin-top:0.75rem;">
+    <table>
+      <thead><tr><th>Inquiry type</th><th>Contact method</th></tr></thead>
+      <tbody>
+        <tr><td>Scientific questions</td><td>Research inquiry</td></tr>
+        <tr><td>Laboratory collaboration</td><td>Collaboration proposal</td></tr>
+        <tr><td>Mathematical verification</td><td>APGI Lean repository</td></tr>
+        <tr><td>Software development</td><td>Relevant GitHub repository</td></tr>
+        <tr><td>Experimental protocols</td><td>Research inquiry</td></tr>
+        <tr><td>Independent replication</td><td>Replication proposal</td></tr>
+        <tr><td>Media and interviews</td><td>Media inquiry</td></tr>
+        <tr><td>General correspondence</td><td>Project email</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Project contact</h3>
+  <p><strong>Email:</strong> <a href="mailto:dimitry@apgiframework.com">dimitry@apgiframework.com</a></p>
+  <p><strong>Research resources:</strong>
+    <a href="https://osf.io/t5hcq" target="_blank" rel="noopener">OSF</a> ·
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener">Zenodo</a>
+  </p>
+  <p>For research inquiries, include the relevant APGI manuscript, prediction, protocol or computational mechanism where applicable.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#collaborate" class="btn btn-cyan">PROPOSE A COLLABORATION</a>
+    <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-secondary">REPORT A SOFTWARE ISSUE</a>
+    <a href="mailto:dimitry@apgiframework.com" class="btn btn-primary">SUBMIT SCIENTIFIC FEEDBACK</a>
+  </div>
+</section>
+
+<!-- ============ #PRIVACY ============ -->
+<section class="page-section" id="privacy" aria-labelledby="priv-title">
+  <span class="section-tag tag-resources">Resources · /privacy</span>
+  <h2 id="priv-title">Research Data and Privacy <span class="slug">/privacy</span></h2>
+
+  <h3>Responsible handling of research information</h3>
+  <p>APGI distinguishes public scientific resources, educational demonstrations, software usage and formal research participation.</p>
+  <p>Different services may involve different data-handling procedures.</p>
+
+  <h3 style="margin-top:1.25rem;">Data transparency</h3>
+  <p>Before collecting personal or research information, the relevant service should disclose:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Information</th><th>Required disclosure</th></tr></thead>
+      <tbody>
+        <tr><td>Data collected</td><td>Types of information requested or generated</td></tr>
+        <tr><td>Purpose</td><td>Reason for collecting the information</td></tr>
+        <tr><td>Storage</td><td>Where and how the information is retained</td></tr>
+        <tr><td>Transmission</td><td>Information transferred to external services</td></tr>
+        <tr><td>Access</td><td>Parties authorized to access the information</td></tr>
+        <tr><td>Retention</td><td>Applicable retention periods</td></tr>
+        <tr><td>Research use</td><td>Intended scientific use and applicable consent</td></tr>
+        <tr><td>Sharing</td><td>Conditions governing data disclosure</td></tr>
+        <tr><td>Participant rights</td><td>Applicable access, withdrawal and deletion procedures</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Research participation</h3>
+  <p>Formal research participation is governed by the applicable protocol, consent documentation and institutional requirements.</p>
+  <p>Access to educational materials does not constitute consent to participate in scientific research.</p>
+
+  <h3 style="margin-top:1.25rem;">Clinical and sensitive information</h3>
+  <p class="note warn">Participants should not submit medical records, identifiable clinical information or other sensitive personal information through general-purpose research contact forms.</p>
+
+  <h3 style="margin-top:1.25rem;">Service-specific privacy documentation</h3>
+  <p>The applicable privacy notice and research consent information must be available before a service collects personal information.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#assessment" class="btn btn-cyan">RESEARCH INFORMATION</a>
+    <a href="#contact" class="btn btn-primary">CONTACT THE PROJECT</a>
+  </div>
+</section>
+
+<!-- ============ #GOVERNANCE ============ -->
+<section class="page-section" id="governance" aria-labelledby="gov-title">
+  <span class="section-tag tag-resources">Resources · /governance</span>
+  <h2 id="gov-title">Scientific Governance and Transparency <span class="slug">/governance</span></h2>
+
+  <h3>Scientific integrity through explicit rules</h3>
+  <p>APGI maintains a governance architecture designed to preserve consistency between scientific commitments, mathematical definitions, experimental protocols and software implementations.</p>
+
+  <h3 style="margin-top:1.25rem;">Governance principles</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Principle</th><th>Application</th></tr></thead>
+      <tbody>
+        <tr><td>Canonical source authority</td><td>Identify the governing source for each scientific or technical definition</td></tr>
+        <tr><td>Prospective registration</td><td>Declare confirmatory methods before examining applicable results</td></tr>
+        <tr><td>Version control</td><td>Record changes to definitions, equations and implementations</td></tr>
+        <tr><td>Evidence traceability</td><td>Associate scientific claims with identifiable supporting records</td></tr>
+        <tr><td>Falsification integrity</td><td>Preserve registered decision criteria</td></tr>
+        <tr><td>Independent review</td><td>Welcome external scientific and technical evaluation</td></tr>
+        <tr><td>Conflict disclosure</td><td>Document relevant financial and scientific conflicts</td></tr>
+        <tr><td>Contribution attribution</td><td>Recognize substantive research and technical contributions</td></tr>
+        <tr><td>Research ethics</td><td>Apply appropriate requirements to human and clinical research</td></tr>
+        <tr><td>Correction transparency</td><td>Preserve historical records and publish corrections</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:1.25rem;">Scientific change control</h3>
+  <ol class="step-list">
+    <li>Identify a discrepancy or scientific problem</li>
+    <li>Document the affected claims and sources</li>
+    <li>Evaluate scientific and technical consequences</li>
+    <li>Review the proposed change</li>
+    <li>Update the appropriate canonical records</li>
+    <li>Synchronize implementations and tests</li>
+    <li>Publish a versioned correction or release</li>
+  </ol>
+  <p>Changes affecting registered confirmatory analyses require the appropriate prospective registration or amendment. Historical results remain associated with their original methods and definitions.</p>
+
+  <h3 style="margin-top:1.25rem;">Scientific corrections</h3>
+  <p>Researchers can submit mathematical inconsistencies, implementation discrepancies, citation errors, methodological concerns and contradictory evidence.</p>
+  <p>Corrections are evaluated according to their scientific significance and documented through the applicable research or software record.</p>
+
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+    <a href="#specification" class="btn btn-cyan">VIEW SSOT</a>
+    <a href="#contact" class="btn btn-primary">SUBMIT A CORRECTION</a>
+    <a href="#releases" class="btn btn-secondary">VIEW CHANGELOG</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <h4>APGI Framework</h4>
+      <p style="font-size:0.85rem; color:#d4d4d4;">An open computational research framework for conscious access.</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--neo-cream); margin-top:0.5rem;">Understanding the mechanisms of conscious access.</p>
+      <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--neo-cream);">A computational framework. Testable commitments. Open research.</p>
+      <p style="font-family:var(--font-head); font-weight:800; font-size:0.95rem; color:var(--pure-white); margin-top:0.5rem;">Read it. Run it. Test it. Challenge it.</p>
+    </div>
+    <div>
+      <h4>Science</h4>
+      <a href="#papers">Publications</a>
+      <a href="#specification">Specification</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#predictions">Predictions</a>
+      <a href="#protocols">Protocols</a>
+    </div>
+    <div>
+      <h4>Technology</h4>
+      <a href="#ecosystem">Implementation</a>
+      <a href="#developers">API</a>
+      <a href="#verify">Lean verification</a>
+      <a href="#validation">Validation</a>
+      <a href="#playground">Playground</a>
+    </div>
+    <div>
+      <h4>Participate</h4>
+      <a href="#collaborate">Research collaboration</a>
+      <a href="#challenges">Open challenges</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#students">Student opportunities</a>
+      <a href="#community">Community</a>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <a href="#about">About</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#releases">Releases</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="external-row">
+      <a href="https://github.com/apgiframework" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener">Zenodo</a>
+      <a href="https://osf.io/t5hcq" target="_blank" rel="noopener">OSF</a>
+      <a href="https://orcid.org/0009-0005-0328-2896" target="_blank" rel="noopener">ORCID</a>
+    </div>
+    <p style="margin-top:0.75rem;">Scientific governance · Privacy · Licensing · Citation</p>
+    <p>© 2026 APGI Framework. Applicable research and software licenses are specified in the corresponding release records.</p>
+    <p>APGI is a developing scientific framework. Its research tools and proposed applications do not constitute validated clinical instruments.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* ============ Embedded JavaScript ============ */
+
+/* Mobile nav toggle */
+(function() {
+  var btn = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Close menu when a link is clicked
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+
+/* Back to top */
+(function() {
+  var btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 600) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+/* Content search: highlight matching sections, hide non-matching */
+(function() {
+  var input = document.getElementById('site-search');
+  var btn = document.getElementById('search-btn');
+  if (!input) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section.page-section, main section.hero'));
+
+  function clearSearch() {
+    sections.forEach(function(s) {
+      s.classList.remove('search-hidden');
+      Array.prototype.slice.call(s.querySelectorAll('.search-hit')).forEach(function(el) {
+        el.classList.remove('search-hit');
+      });
+    });
+  }
+
+  function runSearch() {
+    var q = (input.value || '').trim().toLowerCase();
+    if (!q) { clearSearch(); return; }
+    var firstMatch = null;
+    sections.forEach(function(s) {
+      var text = (s.textContent || '').toLowerCase();
+      if (text.indexOf(q) !== -1) {
+        s.classList.remove('search-hidden');
+        if (!firstMatch) firstMatch = s;
+      } else {
+        s.classList.add('search-hidden');
+      }
+    });
+    if (firstMatch) {
+      firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      alert('No APGI content matched "' + input.value + '".');
+    }
+  }
+
+  btn.addEventListener('click', runSearch);
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
+  });
+  input.addEventListener('input', function() {
+    if (!input.value.trim()) clearSearch();
+  });
+})();
+
+/* Interactive threshold-dependent access simulator */
+(function() {
+  var evidenceEl = document.getElementById('sim-evidence');
+  var thresholdEl = document.getElementById('sim-threshold');
+  var steepnessEl = document.getElementById('sim-steepness');
+  var propOut = document.getElementById('propensity-out');
+  var diffOut = document.getElementById('diff-out');
+  var curveSvg = document.getElementById('sim-curve');
+  var resetBtn = document.getElementById('sim-reset');
+  if (!evidenceEl || !thresholdEl || !steepnessEl || !propOut || !diffOut) return;
+
+  var defaults = { evidence: 0.55, threshold: 0.35, steepness: 10 };
+
+  function sigmoid(x, k) {
+    // Numerically stable logistic 1 / (1 + exp(-k * x))
+    var z = k * x;
+    if (z > 35) return 1;
+    if (z < -35) return 0;
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  function fmt(v, digits) {
+    digits = digits == null ? 2 : digits;
+    return v.toFixed(digits);
+  }
+
+  function drawCurve(threshold, steepness, evidence) {
+    if (!curveSvg) return;
+    var w = 400, h = 140;
+    var pad = 8;
+    var innerW = w - pad * 2;
+    var innerH = h - pad * 2;
+    var pts = [];
+    for (var i = 0; i <= 100; i++) {
+      var e = i / 100; // evidence level on x
+      var p = sigmoid(e - threshold, steepness);
+      var x = pad + e * innerW;
+      var y = pad + innerH - p * innerH;
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    }
+    // Markers: vertical at current evidence, horizontal at current propensity
+    var curP = sigmoid(evidence - threshold, steepness);
+    var curX = pad + evidence * innerW;
+    var curY = pad + innerH - curP * innerH;
+
+    var svgContent = ''
+      + '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#ffffff"/>'
+      + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1.5"/>'
+      + '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1.5"/>'
+      + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#f43f5e" stroke-width="2.5"/>'
+      + '<line x1="' + curX + '" y1="' + pad + '" x2="' + curX + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>'
+      + '<line x1="' + pad + '" y1="' + curY + '" x2="' + (w - pad) + '" y2="' + curY + '" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>'
+      + '<circle cx="' + curX + '" cy="' + curY + '" r="4" fill="#000"/>'
+      + '<text x="' + (w - pad) + '" y="' + (h - 1) + '" class="x-axis" text-anchor="end">evidence</text>'
+      + '<text x="' + (pad + 2) + '" y="' + (pad + 8) + '" class="x-axis">propensity</text>';
+    curveSvg.innerHTML = svgContent;
+  }
+
+  function update() {
+    var e = parseFloat(evidenceEl.value);
+    var th = parseFloat(thresholdEl.value);
+    var k = parseFloat(steepnessEl.value);
+    document.getElementById('sim-evidence-val').textContent = fmt(e, 2);
+    document.getElementById('sim-threshold-val').textContent = fmt(th, 2);
+    document.getElementById('sim-steepness-val').textContent = String(Math.round(k));
+    var prop = sigmoid(e - th, k);
+    var diff = e - th;
+    propOut.textContent = (prop * 100).toFixed(1) + '%';
+    diffOut.textContent = (diff >= 0 ? '+' : '') + fmt(diff, 2);
+    drawCurve(th, k, e);
+  }
+
+  evidenceEl.addEventListener('input', update);
+  thresholdEl.addEventListener('input', update);
+  steepnessEl.addEventListener('input', update);
+  resetBtn.addEventListener('click', function() {
+    evidenceEl.value = defaults.evidence;
+    thresholdEl.value = defaults.threshold;
+    steepnessEl.value = defaults.steepness;
+    update();
+  });
+
+  // initial render
+  update();
+})();
+
+/* Collaboration form: copy prepared inquiry to clipboard */
+(function() {
+  var btn = document.getElementById('cf-copy');
+  var status = document.getElementById('cf-status');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var name = (document.getElementById('cf-name').value || '').trim();
+    var inst = (document.getElementById('cf-inst').value || '').trim();
+    var email = (document.getElementById('cf-email').value || '').trim();
+    var area = (document.getElementById('cf-area').value || '').trim();
+    var q = (document.getElementById('cf-question').value || '').trim();
+    var text = 'APGI Research Collaboration Inquiry\n'
+      + '------------------------------------\n'
+      + 'Name: ' + (name || '(not provided)') + '\n'
+      + 'Institution or affiliation: ' + (inst || '(not provided)') + '\n'
+      + 'Professional email: ' + (email || '(not provided)') + '\n'
+      + 'Research area: ' + (area || '(not provided)') + '\n'
+      + 'Proposed research question or contribution:\n' + (q || '(not provided)') + '\n';
+    function ok() { if (status) status.textContent = 'Inquiry copied to clipboard. Paste it into an email to dimitry@apgiframework.com'; }
+    function fail() { if (status) status.textContent = 'Could not copy automatically. Select and copy the prepared text manually.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function() {
+        // fallback
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+
+/* Close nav dropdowns when clicking outside */
+(function() {
+  document.addEventListener('click', function(e) {
+    document.querySelectorAll('nav.primary details[open]').forEach(function(d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
