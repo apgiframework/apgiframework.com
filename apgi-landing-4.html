@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>APGI Framework — When Does Consciousness Turn On?</title>
   <meta name="description" content="APGI — When Consciousness Turns On. A computational framework unifying predictive processing, global workspace theory, and allostatic regulation." />
-  <link rel="canonical" href="https://www.apgiframework.com/landing-5.html" />
+  <link rel="canonical" href="https://www.apgiframework.com/apgi-landing-4.html" />
   <meta property="og:title" content="APGI — When Consciousness Turns On" />
   <meta property="og:description" content="APGI — When Consciousness Turns On. A computational framework unifying predictive processing, global workspace theory, and allostatic regulation." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.apgiframework.com/landing-5.html" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:url" content="https://www.apgiframework.com/apgi-landing-4.html" />
+  <link rel="icon" type="image/png" href="/assets/images/apgi-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,8 +42,8 @@
       --window-util: #ffffff;
       
       /* Parameter Colors */
-      --param-threshold: #00B4FF;
-      --param-precision: #FF3366;
+      --param-threshold: #0584F5;
+      --param-precision: #EF282B;
       --param-error: #FFCC00;
       --param-workspace: #9966FF;
       --param-neuro: #00CC99;
@@ -620,8 +620,8 @@
       flex-shrink: 0;
     }
     .ig-icon--error { background: rgba(255, 204, 0, 0.2); color: var(--param-error); }
-    .ig-icon--precision { background: rgba(255, 51, 102, 0.2); color: var(--param-precision); }
-    .ig-icon--threshold { background: rgba(0, 180, 255, 0.2); color: var(--param-threshold); }
+    .ig-icon--precision { background: rgba(239,40,43, 0.2); color: var(--param-precision); }
+    .ig-icon--threshold { background: rgba(5,132,245, 0.2); color: var(--param-threshold); }
     .ig-icon--workspace { background: rgba(153, 102, 255, 0.2); color: var(--param-workspace); }
     
     .ig-text-label {
@@ -723,8 +723,8 @@
       padding: 0.25rem 0.5rem;
       border: 1px solid;
     }
-    .sw-tag--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(0, 180, 255, 0.1); }
-    .sw-tag--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(255, 51, 102, 0.1); }
+    .sw-tag--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(5,132,245, 0.1); }
+    .sw-tag--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(239,40,43, 0.1); }
     .sw-tag--error { color: var(--param-error); border-color: var(--param-error); background: rgba(255, 204, 0, 0.1); }
     .sw-tag--workspace { color: var(--param-workspace); border-color: var(--param-workspace); background: rgba(153, 102, 255, 0.1); }
     .sw-tag--neuro { color: var(--param-neuro); border-color: var(--param-neuro); background: rgba(0, 204, 153, 0.1); }
@@ -894,9 +894,9 @@
       color: var(--text-muted);
       line-height: 1;
     }
-    .paper-card[data-series="1"] .paper-num { color: rgba(255, 51, 102, 0.5); }
+    .paper-card[data-series="1"] .paper-num { color: rgba(239,40,43, 0.5); }
     .paper-card[data-series="2"] .paper-num { color: rgba(255, 204, 0, 0.5); }
-    .paper-card[data-series="3"] .paper-num { color: rgba(0, 180, 255, 0.5); }
+    .paper-card[data-series="3"] .paper-num { color: rgba(5,132,245, 0.5); }
     .paper-card[data-series="4"] .paper-num { color: rgba(153, 102, 255, 0.5); }
     .paper-card[data-series="supp"] .paper-num { color: rgba(0, 204, 153, 0.5); }
     
@@ -1102,8 +1102,8 @@
       letter-spacing: 0.05em;
       border: 1.5px solid;
     }
-    .p-chip--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(0, 180, 255, 0.1); }
-    .p-chip--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(255, 51, 102, 0.1); }
+    .p-chip--threshold { color: var(--param-threshold); border-color: var(--param-threshold); background: rgba(5,132,245, 0.1); }
+    .p-chip--precision { color: var(--param-precision); border-color: var(--param-precision); background: rgba(239,40,43, 0.1); }
     .p-chip--error { color: var(--param-error); border-color: var(--param-error); background: rgba(255, 204, 0, 0.1); }
     
     .chip-dot {
@@ -1398,20 +1398,19 @@
     @keyframes gauge-in {
       from { width: 0% !important; }
     }
-  </style>
+
+/* APGI logo asset; existing page layout and other palette colors are preserved. */
+.apgi-brand-logo { display: inline-block; width: 76px; height: 48px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; background: #fff; }
+</style>
 </head>
-<body>
+<body id="top">
 
 <!-- ═════════════════════════════════════════════════════════════ NAV -->
 <nav class="site-nav">
   <div class="container">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">
-        <div class="nav-dots">
-          <div class="nav-dot nav-dot--precision"></div>
-          <div class="nav-dot nav-dot--error"></div>
-          <div class="nav-dot nav-dot--threshold"></div>
-        </div>
+      <a href="/" class="nav-logo">
+        <img class="apgi-brand-logo" src="/assets/images/apgi-logo.png" alt="APGI logo" width="76" height="48">
         <span class="nav-wordmark">APGI Framework</span>
       </a>
       <ul class="nav-links">
@@ -1849,7 +1848,7 @@
     </div>
     
     <div class="software-grid">
-      <a href="#" class="sw-card">
+      <a href="https://github.com/apgiframework/apgi-framework" class="sw-card">
         <div class="sw-card-head">
           <div class="sw-icon">🔬</div>
           <div class="sw-tag sw-tag--threshold">Open Source</div>
@@ -1866,7 +1865,7 @@
         </div>
       </a>
       
-      <a href="#" class="sw-card">
+      <a href="https://github.com/apgiframework/apgi-research" class="sw-card">
         <div class="sw-card-head">
           <div class="sw-icon">🧪</div>
           <div class="sw-tag sw-tag--precision">Research Tool</div>
@@ -1883,7 +1882,7 @@
         </div>
       </a>
       
-      <a href="#" class="sw-card">
+      <a href="https://github.com/apgiframework/apgi-framework/tree/main/notebooks" class="sw-card">
         <div class="sw-card-head">
           <div class="sw-icon">📊</div>
           <div class="sw-tag sw-tag--error">Interactive</div>
@@ -1900,7 +1899,7 @@
         </div>
       </a>
       
-      <a href="#" class="sw-card">
+      <a href="https://api.apgiframework.com/docs" class="sw-card">
         <div class="sw-card-head">
           <div class="sw-icon">⚡</div>
           <div class="sw-tag sw-tag--workspace">API</div>
@@ -2029,7 +2028,7 @@
         </div>
       </div>
       
-      <a href="APGI-Consciousness-Quiz.html" class="btn-quiz">
+      <a href="/consciousness-quiz.html" class="btn-quiz">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
           <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
           <path d="M7 10l2.5 2.5L14 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2173,7 +2172,7 @@
         </div>
         <div class="paper-actions">
           <a href="#" class="paper-link">Download →</a>
-          <a href="#" class="paper-link">GitHub →</a>
+          <a href="https://github.com/apgiframework/apgi-research" class="paper-link">GitHub →</a>
         </div>
       </div>
     </div>
@@ -2211,7 +2210,7 @@
         current Π, |ε|, and B<sub>t</sub> profile — how alert your body is, how 
         sensitive to surprise, and how high your awareness threshold sits. 
         Evidence-based. Takes under 5 minutes.</div>
-        <a class="resource-link" href="#">Take the Quiz →</a>
+        <a class="resource-link" href="/consciousness-quiz.html">Take the Quiz →</a>
       </div>
       
       <div class="resource-card">
@@ -2222,7 +2221,7 @@
         fitting model parameters to behavioral or neural data, and running the 
         experimental paradigms described in Papers II and III. Full documentation 
         and worked examples on GitHub.</div>
-        <a class="resource-link" href="#">View on GitHub →</a>
+        <a class="resource-link" href="https://github.com/apgiframework/apgi-implementation">View on GitHub →</a>
       </div>
       
       <div class="resource-card">
@@ -2365,11 +2364,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="nav-logo" style="margin-bottom:0">
-          <div class="nav-dots">
-            <div class="nav-dot nav-dot--precision"></div>
-            <div class="nav-dot nav-dot--error"></div>
-            <div class="nav-dot nav-dot--threshold"></div>
-          </div>
+          <img class="apgi-brand-logo" src="/assets/images/apgi-logo.png" alt="APGI logo" width="76" height="48">
           <span class="nav-wordmark" style="color:var(--industrial-gray)">APGI Framework</span>
         </div>
         <p>A mathematical model of consciousness as threshold crossing. Based on predictive processing neuroscience.</p>
@@ -2454,7 +2449,11 @@ setTimeout(() => {
 /* ── Smooth scroll for anchor links ────────────────────────────────── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    let id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (_) { return; }
+    const target = document.getElementById(id);
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });

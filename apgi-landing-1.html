@@ -9,6 +9,7 @@
 <meta name="author" content="Dimitry Pesochin">
 <meta name="version" content="APGI v1.2">
 <meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="/assets/images/apgi-logo.png" />
 <link rel="canonical" href="https://apgiframework.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="APGI — A Computational Framework for Conscious Access">
@@ -48,8 +49,8 @@
 /* ============ APGI Neo-Brutalist Stylesheet ============ */
 :root {
   --neo-cream: #fef08a;
-  --neo-pink: #f43f5e;
-  --neo-cyan: #38bdf8;
+  --neo-pink: #EF282B;
+  --neo-cyan: #0584F5;
   --neo-lime: #84cc16;
   --purple-brutal: #a855f7;
   --orange-brutal: #f97316;
@@ -79,8 +80,8 @@ body {
   background: var(--pure-white);
   background-image:
     linear-gradient(45deg, rgba(254,240,138,0.15) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(56,189,248,0.10) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(244,63,94,0.10) 75%),
+    linear-gradient(-45deg, rgba(5,132,245,0.10) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(239,40,43,0.10) 75%),
     linear-gradient(-45deg, transparent 75%, rgba(132,204,22,0.10) 75%);
   background-size: 60px 60px;
   background-position: 0 0, 0 30px, 30px -30px, -30px 0;
@@ -553,6 +554,9 @@ footer.site-footer .external-row a {
   body { background: white; }
   section.page-section { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; }
 }
+
+/* APGI logo asset; existing page layout and other palette colors are preserved. */
+.apgi-brand-logo { display: inline-block; width: 76px; height: 48px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; background: #fff; }
 </style>
 </head>
 <body>
@@ -561,8 +565,8 @@ footer.site-footer .external-row a {
 
 <!-- ============ HEADER / NAV ============ -->
 <header class="site-header" role="banner">
-  <a href="#home" class="brand" aria-label="APGI home">
-    <span class="logo-mark" aria-hidden="true"></span>
+  <a href="/" class="brand" aria-label="APGI home">
+    <img class="apgi-brand-logo" src="/assets/images/apgi-logo.png" alt="APGI logo" width="76" height="48">
     <span>APGI</span>
     <span class="ver">v1.2</span>
   </a>
@@ -885,7 +889,7 @@ footer.site-footer .external-row a {
         </marker>
       </defs>
       <!-- Inputs -->
-      <rect x="10" y="20" width="140" height="40" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+      <rect x="10" y="20" width="140" height="40" fill="#0584F5" stroke="#ffffff" stroke-width="2"/>
       <text x="80" y="45" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Exteroception</text>
       <rect x="10" y="80" width="140" height="40" fill="#84cc16" stroke="#ffffff" stroke-width="2"/>
       <text x="80" y="105" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Interoception</text>
@@ -896,7 +900,7 @@ footer.site-footer .external-row a {
       <rect x="370" y="50" width="140" height="40" fill="#fef08a" stroke="#ffffff" stroke-width="2"/>
       <text x="440" y="75" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#000000">Precision Π</text>
       <!-- Accumulation -->
-      <rect x="550" y="20" width="140" height="40" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+      <rect x="550" y="20" width="140" height="40" fill="#EF282B" stroke="#ffffff" stroke-width="2"/>
       <text x="620" y="45" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" fill="#ffffff">Evidence Sₜ</text>
       <!-- Threshold -->
       <rect x="550" y="100" width="140" height="40" fill="#a855f7" stroke="#ffffff" stroke-width="2"/>
@@ -1071,7 +1075,7 @@ footer.site-footer .external-row a {
       <p>It examines how metabolic constraints, information value and physiological conditions may influence access selection and establishes testable scientific commitments.</p>
       <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Predictive processing, precision weighting, allostasis, threshold regulation and ignition.</p>
       <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
-        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="/framework-paper.html" class="pill">READ MANUSCRIPT</a>
         <a href="#" class="pill">DOWNLOAD PDF</a>
         <a href="#cite" class="pill">CITATION</a>
         <a href="#predictions" class="pill">RELATED PREDICTIONS</a>
@@ -1085,7 +1089,7 @@ footer.site-footer .external-row a {
       <p>It investigates candidate mechanisms connecting continuous neural activity with nonlinear access transitions.</p>
       <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Reservoir computing, recurrent dynamics, neural integration and attractor mechanisms.</p>
       <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
-        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="/liquid-networks-paper.html" class="pill">READ MANUSCRIPT</a>
         <a href="#" class="pill">DOWNLOAD PDF</a>
         <a href="#cite" class="pill">CITATION</a>
         <a href="#playground" class="pill">RUN SIMULATIONS</a>
@@ -1099,7 +1103,7 @@ footer.site-footer .external-row a {
       <p>It examines temporal strata, cross-scale regulation and candidate oscillatory mechanisms without treating these analytical levels as fixed anatomical divisions.</p>
       <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Temporal dynamics, cross-scale interactions, oscillations and hierarchical processing.</p>
       <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
-        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="/multi-scale-consciousness-paper.html" class="pill">READ MANUSCRIPT</a>
         <a href="#" class="pill">DOWNLOAD PDF</a>
         <a href="#cite" class="pill">CITATION</a>
         <a href="#architecture" class="pill">EXPLORE TEMPORAL MODELS</a>
@@ -1113,7 +1117,7 @@ footer.site-footer .external-row a {
       <p>It examines bridge hypotheses, experimental protocols, falsification criteria and the conditions required for comparative scientific evaluation.</p>
       <p style="font-family:var(--font-mono); font-size:0.75rem;"><strong>Topics:</strong> Epistemic tiers, thermodynamic constraints, empirical protocols and benchmarks.</p>
       <div style="margin-top:0.5rem; display:flex; gap:0.35rem; flex-wrap:wrap;">
-        <a href="#" class="pill">READ MANUSCRIPT</a>
+        <a href="/epistemic-architecture-paper.html" class="pill">READ MANUSCRIPT</a>
         <a href="#" class="pill">DOWNLOAD PDF</a>
         <a href="#cite" class="pill">CITATION</a>
         <a href="#protocols" class="pill">EXPLORE PROTOCOLS</a>
@@ -1190,8 +1194,8 @@ footer.site-footer .external-row a {
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
     <a href="#" class="btn btn-black">DOWNLOAD SSOT</a>
-    <a href="#" class="btn btn-secondary">MATHEMATICAL SPECIFICATION</a>
-    <a href="#" class="btn btn-cyan">EXPLORE THE REGISTRY</a>
+    <a href="https://github.com/apgiframework/apgi-framework/blob/main/specifications/model/equations.yaml" class="btn btn-secondary">MATHEMATICAL SPECIFICATION</a>
+    <a href="https://github.com/apgiframework/apgi-framework/tree/main/specifications" class="btn btn-cyan">EXPLORE THE REGISTRY</a>
     <a href="#releases" class="btn btn-lime">VIEW CHANGELOG</a>
   </div>
 </section>
@@ -1270,7 +1274,7 @@ footer.site-footer .external-row a {
   </div>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">EXPLORE EVIDENCE</a>
+    <a href="https://github.com/apgiframework/apgi-framework/blob/main/docs/validation/evidence-index.yaml" class="btn btn-cyan">EXPLORE EVIDENCE</a>
     <a href="#contact" class="btn btn-primary">SUBMIT CONTRADICTORY EVIDENCE</a>
     <a href="#" class="btn btn-secondary">DOWNLOAD BIBLIOGRAPHY</a>
   </div>
@@ -1336,8 +1340,8 @@ footer.site-footer .external-row a {
   <p>Researchers are invited to propose experiments that distinguish APGI from alternative explanations, identify inconsistent predictions or examine registered falsification conditions.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">VIEW PREDICTION REGISTRY</a>
-    <a href="#" class="btn btn-secondary">VIEW FALSIFICATION CRITERIA</a>
+    <a href="https://github.com/apgiframework/apgi-framework/blob/main/traceability/predictions.yaml" class="btn btn-cyan">VIEW PREDICTION REGISTRY</a>
+    <a href="/how-to-falsify-apgi.html" class="btn btn-secondary">VIEW FALSIFICATION CRITERIA</a>
     <a href="#collaborate" class="btn btn-primary">PROPOSE AN EXPERIMENT</a>
   </div>
 </section>
@@ -1481,7 +1485,7 @@ footer.site-footer .external-row a {
   <p>Participation in APGI does not require agreement with its theoretical commitments.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">REPLICATION GUIDE</a>
+    <a href="https://github.com/apgiframework/apgi-framework/blob/main/CONTRIBUTING.md" class="btn btn-cyan">REPLICATION GUIDE</a>
     <a href="#" class="btn btn-secondary">REPRODUCIBILITY PACKAGE</a>
     <a href="#contact" class="btn btn-primary">REGISTER A REPLICATION</a>
   </div>
@@ -1531,7 +1535,7 @@ footer.site-footer .external-row a {
   <p>Dataset suitability depends on the measurements available and the scientific question being investigated.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">EXPLORE DATASETS</a>
+    <a href="https://github.com/apgiframework/apgi-framework/tree/main/data" class="btn btn-cyan">EXPLORE DATASETS</a>
     <a href="#" class="btn btn-secondary">DOWNLOAD BENCHMARKS</a>
     <a href="#contribute" class="btn btn-primary">CONTRIBUTE A DATASET</a>
   </div>
@@ -1620,7 +1624,7 @@ footer.site-footer .external-row a {
         <tr><td>APGI Validation</td><td>Computational verification and benchmark tests</td><td><a href="https://github.com/apgiframework/apgi-validation" target="_blank" rel="noopener">apgi-validation</a></td></tr>
         <tr><td>APGI Lean</td><td>Formal mathematical verification</td><td><a href="https://github.com/apgiframework/apgi-lean" target="_blank" rel="noopener">apgi-lean</a></td></tr>
         <tr><td>APGI API</td><td>Programmatic access and integration</td><td><a href="https://github.com/apgiframework/apgi-api" target="_blank" rel="noopener">apgi-api</a></td></tr>
-        <tr><td>APGI Empirical Data Collection</td><td>Research data collection infrastructure</td><td><a href="https://github.com/apgiframework/APGI-Empirical-Data-Collection" target="_blank" rel="noopener">Empirical Data Collection</a></td></tr>
+        <tr><td>APGI Empirical Data Collection</td><td>Research data collection infrastructure</td><td><a href="https://github.com/apgiframework/apgi-research" target="_blank" rel="noopener">Empirical Data Collection</a></td></tr>
         <tr><td>APGI Verify</td><td>Public verification and proof-status interface</td><td>Verification platform</td></tr>
         <tr><td>APGI Assessment</td><td>Exploratory behavioral research tools</td><td>Assessment platform</td></tr>
         <tr><td>APGI Website</td><td>Scientific documentation and research participation</td><td><a href="https://apgiframework.com" target="_blank" rel="noopener">apgiframework.com</a></td></tr>
@@ -1691,7 +1695,7 @@ footer.site-footer .external-row a {
 
   <p style="margin-top:0.75rem;">
     <a href="https://github.com/apgiframework/apgi-lean" target="_blank" rel="noopener" class="btn btn-cyan">EXPLORE APGI LEAN</a>
-    <a href="#" class="btn btn-secondary">VIEW PROOF REGISTER</a>
+    <a href="https://github.com/apgiframework/apgi-lean" class="btn btn-secondary">VIEW PROOF REGISTER</a>
     <a href="#challenges" class="btn btn-primary">SOLVE AN OPEN PROBLEM</a>
   </p>
 </section>
@@ -1804,7 +1808,7 @@ footer.site-footer .external-row a {
   <p>Each production simulator should provide its equations, parameter definitions, source code and configuration export.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">EXPLORE SIMULATORS</a>
+    <a href="#playground" class="btn btn-cyan">EXPLORE SIMULATORS</a>
     <a href="#" class="btn btn-secondary">DOWNLOAD NOTEBOOKS</a>
     <a href="https://github.com/apgiframework/apgi-implementation" target="_blank" rel="noopener" class="btn btn-primary">VIEW SOURCE CODE</a>
   </div>
@@ -1858,7 +1862,7 @@ footer.site-footer .external-row a {
   <p style="margin-top:0.75rem;">
     <a href="https://github.com/apgiframework/apgi-api" target="_blank" rel="noopener" class="btn btn-cyan">API REPOSITORY</a>
     <a href="https://github.com/apgiframework/apgi-implementation" target="_blank" rel="noopener" class="btn btn-secondary">REFERENCE IMPLEMENTATION</a>
-    <a href="#" class="btn btn-primary">DEVELOPER DOCUMENTATION</a>
+    <a href="https://api.apgiframework.com/docs" class="btn btn-primary">DEVELOPER DOCUMENTATION</a>
   </p>
 </section>
 
@@ -1889,7 +1893,7 @@ footer.site-footer .external-row a {
   <p>Before starting an assessment, participants should receive clear information about data collection, storage, transmission, intended use and available privacy controls.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">EXPLORE THE ASSESSMENT</a>
+    <a href="/apgi-assessment.html" class="btn btn-cyan">EXPLORE THE ASSESSMENT</a>
     <a href="#privacy" class="btn btn-secondary">READ THE RESEARCH INFORMATION</a>
     <a href="#privacy" class="btn btn-primary">VIEW PRIVACY POLICY</a>
   </div>
@@ -2006,7 +2010,7 @@ footer.site-footer .external-row a {
   <p>Rewards are never conditional on producing results favorable to APGI.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-primary">EXPLORE CHALLENGES</a>
+    <a href="#challenges" class="btn btn-primary">EXPLORE CHALLENGES</a>
     <a href="#contact" class="btn btn-secondary">SUBMIT A PROPOSAL</a>
     <a href="#contact" class="btn btn-cyan">PROPOSE A NEW CHALLENGE</a>
   </div>
@@ -2119,7 +2123,7 @@ footer.site-footer .external-row a {
   <p>APGI research opportunities do not constitute accredited academic programs or guaranteed supervision arrangements.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">EXPLORE STUDENT PROJECTS</a>
+    <a href="#students" class="btn btn-cyan">EXPLORE STUDENT PROJECTS</a>
     <a href="#contact" class="btn btn-primary">PROPOSE A THESIS TOPIC</a>
   </div>
 </section>
@@ -2368,7 +2372,7 @@ footer.site-footer .external-row a {
   <p>Future releases depend on scientific results rather than predetermined conclusions.</p>
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-    <a href="#" class="btn btn-cyan">VIEW DEVELOPMENT TASKS</a>
+    <a href="https://github.com/apgiframework/apgi-framework/issues" class="btn btn-cyan">VIEW DEVELOPMENT TASKS</a>
     <a href="#releases" class="btn btn-secondary">VIEW RELEASE HISTORY</a>
     <a href="#contribute" class="btn btn-primary">PARTICIPATE</a>
   </div>
@@ -2424,7 +2428,7 @@ footer.site-footer .external-row a {
   <p style="margin-top:0.75rem;">
     <a href="https://doi.org/10.5281/zenodo.21632263" target="_blank" rel="noopener" class="btn btn-cyan">ZENODO ARCHIVE</a>
     <a href="https://github.com/apgiframework" target="_blank" rel="noopener" class="btn btn-secondary">GITHUB ORGANIZATION</a>
-    <a href="#" class="btn btn-primary">CHANGELOG</a>
+    <a href="https://github.com/apgiframework/apgi-framework/blob/main/CHANGELOG.md" class="btn btn-primary">CHANGELOG</a>
   </p>
 </section>
 
@@ -2468,7 +2472,7 @@ footer.site-footer .external-row a {
 
   <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
     <a href="#papers" class="btn btn-cyan">VIEW PUBLICATIONS</a>
-    <a href="#" class="btn btn-secondary">DOWNLOAD CITATION RECORDS</a>
+    <a href="https://github.com/apgiframework/apgi-framework/raw/refs/heads/main/CITATION.cff" class="btn btn-secondary">DOWNLOAD CITATION RECORDS</a>
     <a href="#releases" class="btn btn-primary">EXPLORE RELEASES</a>
   </div>
 </section>
@@ -2613,6 +2617,7 @@ footer.site-footer .external-row a {
 <footer class="site-footer" role="contentinfo">
   <div class="footer-grid">
     <div>
+      <img class="apgi-brand-logo" src="/assets/images/apgi-logo.png" alt="APGI logo" width="76" height="48">
       <h4>APGI Framework</h4>
       <p style="font-size:0.85rem; color:#d4d4d4;">An open computational research framework for conscious access.</p>
       <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--neo-cream); margin-top:0.5rem;">Understanding the mechanisms of conscious access.</p>
@@ -2795,7 +2800,7 @@ footer.site-footer .external-row a {
       + '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="#ffffff"/>'
       + '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1.5"/>'
       + '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1.5"/>'
-      + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#f43f5e" stroke-width="2.5"/>'
+      + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#EF282B" stroke-width="2.5"/>'
       + '<line x1="' + curX + '" y1="' + pad + '" x2="' + curX + '" y2="' + (h - pad) + '" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>'
       + '<line x1="' + pad + '" y1="' + curY + '" x2="' + (w - pad) + '" y2="' + curY + '" stroke="#000" stroke-width="1" stroke-dasharray="3,3"/>'
       + '<circle cx="' + curX + '" cy="' + curY + '" r="4" fill="#000"/>'

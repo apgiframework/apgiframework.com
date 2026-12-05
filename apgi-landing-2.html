@@ -12,6 +12,9 @@
   <meta property="og:url" content="https://apgiframework.com">
   <meta property="og:type" content="website">
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/images/apgi-logo.png" />
+
   <!-- Google Fonts: Rebus Edition Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +30,8 @@
             parchment: '#f5f0e6',
             'parchment-dark': '#e7dfd1',
             'enigma-ink': '#1c1917',
-            'cipher-red': '#991b1b',
-            'cipher-red-hover': '#7f1d1d',
+            'cipher-red': '#EF282B',
+            'cipher-red-hover': '#EF282B',
             'clue-gold': '#b45309',
             'widget-rebus': '#ffffff',
             'widget-hover': '#fffcf7',
@@ -42,7 +45,7 @@
             'text-placeholder': '#8c8273',
             'emerald-enigma': '#166534',
             'purple-puzzle': '#6b21a8',
-            'blue-enigma': '#1e40af',
+            'blue-enigma': '#0584F5',
             'slate-cipher': '#334155',
           },
           fontFamily: {
@@ -138,7 +141,7 @@
       appearance: none;
       width: 16px;
       height: 16px;
-      background: #991b1b;
+      background: #EF282B;
       border: 1.5px solid #1c1917;
       border-radius: 2px;
       cursor: pointer;
@@ -146,7 +149,7 @@
     input[type="range"]::-moz-range-thumb {
       width: 16px;
       height: 16px;
-      background: #991b1b;
+      background: #EF282B;
       border: 1.5px solid #1c1917;
       border-radius: 2px;
       cursor: pointer;
@@ -167,7 +170,10 @@
     details > summary::-webkit-details-marker {
       display: none;
     }
-  </style>
+
+/* APGI logo asset; existing page layout and other palette colors are preserved. */
+.apgi-brand-logo { display: inline-block; width: 76px; height: 48px; object-fit: contain; flex: 0 0 auto; vertical-align: middle; background: #fff; }
+</style>
 </head>
 <body class="antialiased selection:bg-cipher-red selection:text-parchment">
   <!-- Background Watermark -->
@@ -184,16 +190,8 @@
       <div class="flex items-center justify-between h-16 gap-3">
         
         <!-- Brand Logo: Monospace cipher code beside riddle-box DNA icon -->
-        <a href="#home" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-cipher-red rounded-[4px] p-1" aria-label="APGI Home">
-          <div class="w-9 h-9 bg-enigma-ink text-parchment rounded-[4px] flex items-center justify-center border border-enigma-ink shadow-btn-primary group-hover:bg-cipher-red transition-colors">
-            <!-- Riddle-box DNA / Threshold Helix SVG Icon -->
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="2" stroke-dasharray="4 2"/>
-              <path d="M7 6c3 0 3 6 5 6s2-6 5-6"/>
-              <path d="M7 18c3 0 3-6 5-6s2 6 5 6"/>
-              <line x1="6" y1="12" x2="18" y2="12" stroke="#b45309" stroke-width="2"/>
-            </svg>
-          </div>
+        <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-cipher-red rounded-[4px] p-1" aria-label="APGI Home">
+          <img class="apgi-brand-logo" src="/assets/images/apgi-logo.png" alt="APGI logo" width="76" height="48">
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5">
               <span class="font-mono font-extrabold text-base sm:text-lg tracking-wider text-enigma-ink">APGI</span>
@@ -391,7 +389,7 @@
         <div class="bg-surface-inset p-3 rounded-[6px] border border-border-control">
           <div class="font-mono font-bold text-cipher-red uppercase mb-2">I. Understand APGI</div>
           <ul class="space-y-1.5 font-bold">
-            <li><a href="#home" class="mobile-nav-link block hover:text-cipher-red">/ — Homepage</a></li>
+            <li><a href="/" class="mobile-nav-link block hover:text-cipher-red">/ — Homepage</a></li>
             <li><a href="#start" class="mobile-nav-link block hover:text-cipher-red">/start — APGI in Five Minutes</a></li>
             <li><a href="#theory" class="mobile-nav-link block hover:text-cipher-red">/theory — Scientific Commitments</a></li>
             <li><a href="#architecture" class="mobile-nav-link block hover:text-cipher-red">/architecture — From Prediction Error</a></li>
@@ -1032,7 +1030,7 @@
 
               <!-- Evidence Accumulator St -->
               <rect x="240" y="62" width="165" height="76" rx="4" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
-              <text x="252" y="86" font-size="11" font-weight="bold" fill="#991b1b">EVIDENCE STATE (Sₜ)</text>
+              <text x="252" y="86" font-size="11" font-weight="bold" fill="#EF282B">EVIDENCE STATE (Sₜ)</text>
               <text x="252" y="104" font-size="10" fill="#1c1917">Precision-weighted</text>
               <text x="252" y="118" font-size="10" fill="#1c1917">temporal integration</text>
 
@@ -1047,16 +1045,16 @@
               <line x1="527" y1="79" x2="527" y2="104" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
 
               <!-- Stochastic Ignition -->
-              <rect x="460" y="108" width="165" height="72" rx="4" fill="#ffffff" stroke="#991b1b" stroke-width="2"/>
-              <text x="470" y="130" font-size="11" font-weight="bold" fill="#991b1b">IGNITION GATE</text>
+              <rect x="460" y="108" width="165" height="72" rx="4" fill="#ffffff" stroke="#EF282B" stroke-width="2"/>
+              <text x="470" y="130" font-size="11" font-weight="bold" fill="#EF282B">IGNITION GATE</text>
               <text x="470" y="148" font-size="10" fill="#1c1917">Propensity: Bₜ = σ(Sₜ - θ_eff)</text>
               <text x="470" y="164" font-size="10" fill="#57524e">Stochastic boundary</text>
 
               <!-- Arrow to Binary Event -->
-              <line x1="625" y1="144" x2="665" y2="144" stroke="#991b17" stroke-width="2" marker-end="url(#arrow)"/>
+              <line x1="625" y1="144" x2="665" y2="144" stroke="#EF282B" stroke-width="2" marker-end="url(#arrow)"/>
 
               <!-- Binary Ignition Event B(t) -->
-              <rect x="670" y="108" width="140" height="72" rx="4" fill="#991b1b" stroke="#1c1917" stroke-width="2"/>
+              <rect x="670" y="108" width="140" height="72" rx="4" fill="#EF282B" stroke="#1c1917" stroke-width="2"/>
               <text x="682" y="132" font-size="11" font-weight="bold" fill="#f5f0e6">ACCESS EVENT</text>
               <text x="682" y="150" font-size="12" font-weight="bold" fill="#ffffff">B(t) ∈ {0, 1}</text>
               <text x="682" y="166" font-size="9" fill="#ebdcc5">Report & Control</text>
@@ -1346,7 +1344,7 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
               <button type="button" data-doc-title="Part I — Thresholds Make Consciousness Selective" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">[READ MANUSCRIPT]</button>
               <button type="button" data-doc-title="Part I PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[DOWNLOAD PDF]</button>
-              <a href="#cite" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
+              <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
               <a href="#predictions" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[RELATED PREDICTIONS]</a>
             </div>
           </article>
@@ -1370,7 +1368,7 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
               <button type="button" data-doc-title="Part II — The Cortex Computes Like Water" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">[READ MANUSCRIPT]</button>
               <button type="button" data-doc-title="Part II PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[DOWNLOAD PDF]</button>
-              <a href="#cite" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
+              <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
               <a href="#playground" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[RUN SIMULATIONS]</a>
             </div>
           </article>
@@ -1394,7 +1392,7 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
               <button type="button" data-doc-title="Part III — Consciousness Nests Across Time" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">[READ MANUSCRIPT]</button>
               <button type="button" data-doc-title="Part III PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[DOWNLOAD PDF]</button>
-              <a href="#cite" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
+              <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
               <a href="#architecture" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[EXPLORE TEMPORAL MODELS]</a>
             </div>
           </article>
@@ -1418,7 +1416,7 @@
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
               <button type="button" data-doc-title="Part IV — Tiers, Bridges and Benchmarks" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">[READ MANUSCRIPT]</button>
               <button type="button" data-doc-title="Part IV PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[DOWNLOAD PDF]</button>
-              <a href="#cite" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
+              <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[CITATION]</a>
               <a href="#protocols" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">[EXPLORE PROTOCOLS]</a>
             </div>
           </article>
@@ -2889,14 +2887,14 @@ def apgi_step(S_t, eps_ext, pi_ext, eps_int, pi_int, theta_0, V_t, M_t, alpha=0.
             if (v >= threshold && i % 4 === 0) {
               const x = (i / (history.length - 1)) * w;
               const y = h * (1 - v);
-              ctx.fillStyle = '#991b1b';
+              ctx.fillStyle = '#EF282B';
               ctx.beginPath();
               ctx.arc(x, y, 3.5, 0, Math.PI * 2);
               ctx.fill();
             }
           });
 
-          ctx.fillStyle = '#991b1b';
+          ctx.fillStyle = '#EF282B';
           ctx.fillText('B(t)=1 IGNITION ZONE', 8, 16);
 
           requestAnimationFrame(draw);
@@ -3050,7 +3048,7 @@ def apgi_step(S_t, eps_ext, pi_ext, eps_int, pi_int, theta_0, V_t, M_t, alpha=0.
           ctx.setLineDash([]);
 
           // Plot Accumulated Evidence S_t
-          ctx.strokeStyle = '#1e40af';
+          ctx.strokeStyle = '#0584F5';
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           sHist.forEach((v, i) => {
@@ -3065,11 +3063,11 @@ def apgi_step(S_t, eps_ext, pi_ext, eps_int, pi_int, theta_0, V_t, M_t, alpha=0.
           ignHist.forEach((ig, i) => {
             if (ig === 1) {
               const x = (i / (traceLen - 1)) * w;
-              ctx.strokeStyle = 'rgba(153, 27, 27, 0.35)';
+              ctx.strokeStyle = 'rgba(239,40,43, 0.35)';
               ctx.lineWidth = 2;
               ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
 
-              ctx.fillStyle = '#991b1b';
+              ctx.fillStyle = '#EF282B';
               ctx.fillRect(x - 3, 6, 6, 10);
             }
           });
