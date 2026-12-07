@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APGI Series Corpus: Integrated Manuscript Template (Papers 1–4)</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --paper-bg: #ffffff;
+      --main-text: #1a1a1a;
+      --muted-text: #4a5568;
+      --border-color: #111111;
+      --subtle-border: #dbdbdb;
+      --link-color: #0044cc;
+      --header-bg: #f1f3f5;
+      --accent-bg: #e9ecef;
+      --font-primary: 'Inter', sans-serif;
+      --font-secondary: 'Georgia', serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      background-color: var(--bg-color);
+      color: var(--main-text);
+      font-family: var(--font-secondary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 2.5rem;
+      box-sizing: border-box;
+      border: 1px solid var(--subtle-border);
+      background-color: var(--paper-bg);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .header {
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .series-tag {
+      font-family: var(--font-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-text);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .header h1 {
+      font-family: var(--font-primary);
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem 0;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .authors {
+      font-family: var(--font-secondary);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted-text);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .meta-links {
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-links a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    /* Paper Selector Tabs */
+    .paper-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .paper-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .paper-tab {
+      background: var(--header-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 0.5rem;
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--main-text);
+    }
+
+    .paper-tab:hover {
+      background: var(--accent-bg);
+    }
+
+    .paper-tab.active {
+      background: var(--border-color);
+      color: var(--paper-bg);
+    }
+
+    .paper-tab span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Section Controls */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+    }
+
+    .paper-title-banner {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--main-text);
+    }
+
+    .control-btns button {
+      background: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .control-btns button:hover {
+      background: var(--header-bg);
+    }
+
+    .paper-view {
+      display: none;
+    }
+
+    .paper-view.active {
+      display: block;
+    }
+
+    /* Collapsible Sections */
+    .section {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--paper-bg);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      background-color: var(--header-bg);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .section-header:hover, .section-header:focus {
+      background-color: var(--accent-bg);
+      outline: none;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .toggle-button {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      color: var(--main-text);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .collapsible-content {
+      max-height: 3000px;
+      overflow: hidden;
+      transition: max-height 0.35s ease-in-out, padding 0.3s ease-in-out;
+      box-sizing: border-box;
+      padding: 1.5rem;
+    }
+
+    .collapsible-content.hidden {
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    .collapsible-content p, .collapsible-content li {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    .collapsible-content h3 {
+      font-family: var(--font-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.6rem 0;
+      border-bottom: 1px solid var(--subtle-border);
+      padding-bottom: 0.25rem;
+    }
+
+    .collapsible-content blockquote {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--header-bg);
+      border-left: 4px solid var(--border-color);
+      font-size: 1.05rem;
+      overflow-x: auto;
+    }
+
+    .placeholder-box {
+      border: 1px dashed #888;
+      background: #fafafa;
+      padding: 1rem;
+      font-family: var(--font-primary);
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-family: var(--font-primary);
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--header-bg);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--border-color);
+      background: var(--header-bg);
+      margin-right: 4px;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 280px;
+      width: 100%;
+      margin-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="series-tag">Allostatic Precision-Gated Ignition (APGI) Series Corpus</span>
+      <h1>Unified Manuscript Architecture: Papers 1–4</h1>
+      <p class="authors">Dimitry Pesochin</p>
+      <div class="meta-links">
+        Independent Researcher, New York City, USA &bull; ORCID: 0009-0005-0328-2896 &bull; 
+        Repository: <a href="https://osf.io/t5hcq" target="_blank">OSF (t5hcq)</a> | Zenodo DOI: 10.5281/zenodo.21632264
+      </div>
+    </div>
+
+    <!-- Navigation across Papers 1 to 4 -->
+    <div class="paper-nav" role="tablist">
+      <button class="paper-tab active" data-paper="paper1" role="tab" aria-selected="true">
+        PAPER 1: FRAMEWORK
+        <span>Thresholds Make Consciousness Selective</span>
+      </button>
+      <button class="paper-tab" data-paper="paper2" role="tab" aria-selected="false">
+        PAPER 2: SUBSTRATE
+        <span>The Cortex Computes Like Water</span>
+      </button>
+      <button class="paper-tab" data-paper="paper3" role="tab" aria-selected="false">
+        PAPER 3: MULTI-SCALE
+        <span>Consciousness Nests Across Time</span>
+      </button>
+      <button class="paper-tab" data-paper="paper4" role="tab" aria-selected="false">
+        PAPER 4: EPISTEMIC
+        <span>Tiers, Bridges &amp; Benchmarks</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 1: THRESHOLDS MAKE CONSCIOUSNESS SELECTIVE (CORE FRAMEWORK)     -->
+    <!-- ===================================================================== -->
+    <div id="paper1" class="paper-view active">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 1: Thresholds Make Consciousness Selective</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper1', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper1', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Core Commitments</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p1-abstract" class="collapsible-content">
+          <p>
+            Conscious access is rare, selective, metabolically expensive, and biased toward bodily state. The Allostatic Precision-Gated Ignition (APGI) framework formalizes conscious access as a discrete, non-linear phase transition governed by an allostatically regulated threshold $\theta_t$.
+          </p>
+          <div class="placeholder-box">
+            <strong>Load-Bearing Demarcation:</strong> APGI inherits eight established mechanisms as scaffolding (predictive coding, precision weighting, recurrent attractors, oscillatory gating, neuromodulation, criticality, reservoir substrate, active inference) and introduces <strong>two load-bearing commitments</strong>: (1) discrete suprathreshold ignition ($S_t > \theta_t$) as the correlate of access, and (2) an allostatically regulated threshold $\theta_t$.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction: The Selectivity Problem</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec1" class="collapsible-content hidden">
+          <p>
+            Why does only a fraction of sensory and internal information cross into global conscious availability? Existing models illuminate parts of the problem but leave the selection rule underspecified. Consciousness in APGI functions as an allostatic control system: signals are broadcast when the expected value of globally updating the brain's self-world model exceeds the metabolic expense of ignition.
+          </p>
+          <h3>1.1 The Selectivity Puzzle</h3>
+          <p>
+            At any moment, the brain receives information from millions of sensory receptors, interoceptive signals from the body, and internal predictions from memory and affect systems. Yet conscious access is <em>rare</em>: only a small fraction of this information becomes available for verbal report, reasoning, long-term memory encoding, and voluntary motor control. Consider a typical visual scene: the eye captures ~10 Mbit/s of raw photons, but conscious visual awareness accesses perhaps 30–50 bits/s—a compression factor of ~$10^5$. This selectivity is not a limitation; it is a feature. Broadcasting all incoming information to global networks would exhaust the brain's energy budget, produce intractable noise, and prevent the focused, goal-directed behavior that defines adaptive cognition.
+          </p>
+          <p>
+            Existing theories explain <em>where</em> consciousness resides (workspace neurons, thalamocortical hubs, default-mode networks) and <em>when</em> it occurs (after recurrent feedback, during high-amplitude oscillations, in specific brain states). But they do not explain <em>why</em> a signal is selected over competitors—what is the decision rule? APGI proposes: signals are selected and broadcast when precision-weighted prediction error exceeds an allostatically regulated threshold. This criterion balances two competing demands: (1) <em>sensitivity</em> to errors that require global revision (novel threats, unexpected rewards, internal contradictions), and (2) <em>metabolic efficiency</em>, conserving energy by filtering out noise and routine updates that can be handled locally.
+          </p>
+          <h3>1.2 Allostasis as an Organizing Principle</h3>
+          <p>
+            Allostasis—the process of maintaining stability through change—differs from homeostasis by anticipating demands rather than merely reacting to perturbations (Sterling &amp; Eyer, 1988). An allostatic system adjusts its setpoints and gains based on predictions about upcoming challenges. For example, heart rate rises <em>before</em> exercise in anticipation of increased oxygen demand, not <em>after</em> hypoxia is detected.
+          </p>
+          <p>
+            Applied to consciousness: the threshold $\theta_t$ is not fixed. Instead, it rises during low-energy states (fatigue, depletion), metabolic stress, or anesthesia—protecting the remaining energy budget. It falls during high-arousal states, task engagement, or when interoceptive signals predict rich payoffs (reward opportunity, threat proximity). This dynamic regulation explains classic phenomena:
+          </p>
+          <ul>
+            <li><strong>Sleep Deprivation:</strong> Overnight fasting or sustained vigilance elevates $\theta_t$, narrowing the window of conscious access and impairing performance on near-threshold detection tasks (AX-CPT, oddball paradigms).</li>
+            <li><strong>Affect and Mood:</strong> High negative affect (anxiety, depression) may elevate $\theta_t$ globally (anhedonia, numbness) or selectively (threat-detection lowered, reward-detection raised), reshaping what becomes conscious.</li>
+            <li><strong>Flow States and Expertise:</strong> Skilled performance, practiced in well-understood domains, lowers local thresholds through learned precision weights, allowing unconscious processing of routine aspects while conscious access remains available for novel problems.</li>
+          </ul>
+          <h3>1.3 Structure of the Paper</h3>
+          <p>
+            Section 2 reviews four foundational frameworks (Free Energy Principle, GNWT, interoceptive inference, somatic markers) and their explanatory gaps. Section 3 presents APGI's core synthesis: how precision weighting, somatic markers, and allostatic control integrate into a unified ignition rule. Section 4 formalizes this rule mathematically. Section 5 derives falsifiable predictions spanning three epistemic tiers (thermodynamic, information-theoretic, computational) and maps them onto empirical protocols. Section 6 discusses scope, measurement gaps, and limitations. The paper is strictly a theory of <em>access consciousness</em> and does not address qualia, phenomenal consciousness, or the hard problem.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Background and Theoretical Foundations</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec2" class="collapsible-content hidden">
+          <h3>2.1 The Free Energy Principle and Active Inference</h3>
+          <p>
+            The Free Energy Principle (Friston, 2010) formalizes brain function as minimization of Kullback–Leibler divergence between an internal generative model $q(\mathbf{s})$ and an unknown external distribution $p(\mathbf{s}|\mathbf{o})$, expressed via variational free energy:
+          </p>
+          <blockquote>
+            $$ F[q(\mathbf{s}), \mathbf{o}] = \mathbb{E}_{q(\mathbf{s})} [-\log p(\mathbf{o}|\mathbf{s})] + D_{\text{KL}}[q(\mathbf{s}) || p(\mathbf{s})] $$
+          </blockquote>
+          <p>
+            This quantity, measured in nats, provides a principled normative currency for neural inference. The first term represents prediction error; the second term encodes model complexity. Minimizing $F$ is equivalent to minimizing surprise under a hierarchical generative model.
+          </p>
+          <p>
+            <strong>Critical Gap:</strong> The Free Energy Principle specifies the <em>objective function</em> that brains minimize but does not specify the <em>access gate</em> that determines which information becomes globally available. Under pure FEP, all prediction-error signals contribute equally to free-energy minimization, with no mechanism for selectivity or consciousness. APGI bridges this gap by introducing an allostatically regulated threshold: only errors that exceed $\theta_t$ (weighted by precision) trigger global broadcast and conscious access.
+          </p>
+          <h3>2.2 Global Neuronal Workspace Theory (GNWT)</h3>
+          <p>
+            Dehaene and colleagues propose that conscious access requires entry into a global workspace—a network of long-range, mutually connected neurons (primarily in frontoparietal cortex and L5 pyramidal populations) that broadcast information widely once activated (Dehaene &amp; Changeux, 2011). Key empirical supports include:
+          </p>
+          <ul>
+            <li><strong>P3b and Late Positivity:</strong> Conscious detection of near-threshold visual stimuli (40–100 ms post-stimulus) is marked by a large, frontoparietal event-related potential (P3b, 200–600 ms) absent when identical stimuli remain subliminal (backward masking paradigms).</li>
+            <li><strong>Global Ignition:</strong> The P3b correlates with sudden, synchronized activation across distant cortical regions, consistent with a phase transition into global broadcast.</li>
+            <li><strong>Recurrent Processing:</strong> The timing of conscious access (~300 ms) matches the latency for recurrent feedback from workspace neurons back to sensory cortex.</li>
+          </ul>
+          <p>
+            <strong>Critical Gap:</strong> GNWT specifies the <em>neural correlate</em> (workspace neurons, long-range connections, recurrent dynamics) but leaves the <em>ignition criterion</em> underspecified. Why does a signal reach the workspace on some trials but not others, even when sensory input is identical? GNWT invokes attentional modulation and "biasing signals," but these remain vague and lack a principled integration with metabolic or homeostatic costs. APGI formalizes this criterion: signals reach the workspace (and trigger broadcast) when precision-weighted error exceeds the allostatically regulated threshold $\theta_t$.
+          </p>
+          <h3>2.3 Interoceptive Inference and Predictive Interoception</h3>
+          <p>
+            Recent work (Barrett, Quoidbach) reframes emotional and bodily experience as predictions about visceral state, rather than simple feedback. Heart-rate variability (HRV), vagal tone, and hemodynamic changes are encoded in hierarchical generative models, with mismatch between predicted and observed interoceptive signals constituting prediction error ($\varepsilon^i$).
+          </p>
+          <p>
+            Key evidence:
+          </p>
+          <ul>
+            <li><strong>Heartbeat-evoked potential (HEP):</strong> A central-nervous-system response (frontoinsular cortex) occurring 50–100 ms after heartbeats, strongest during cardiac uncertainty and anxiety. The HEP reflects active predictive inference about cardiac state, not passive feedback.</li>
+            <li><strong>HRV-Attention Coupling:</strong> Individuals with high vagal tone (high resting HRV) show better sustained attention and broader conscious access, suggesting that interoceptive prediction precision boosts global broadcast capacity.</li>
+            <li><strong>Affect as Allostatic Gradient:</strong> Emotions (fear, desire, fatigue) may reflect mismatch between allostatic prediction and current physiological state, driving corrective action and reshaping attention/consciousness.</li>
+          </ul>
+          <p>
+            <strong>Critical Gap:</strong> Interoceptive inference establishes that bodily state <em>influences</em> conscious access but does not explain the <em>mechanism</em> by which visceral prediction errors gate global broadcast. The relative weighting of exteroceptive vs. interoceptive error, and how this weighting is learned/regulated, remains unclear. APGI provides a formal answer: interoceptive precision $\Pi^i_{\text{eff}}$ is modulated allostatically and enters the ignition criterion multiplicatively, $S_t = \Pi^e|z^e| + \Pi^i_{\text{eff}}|z^i|$.
+          </p>
+          <h3>2.4 Somatic-Marker Hypothesis and Affect Guidance of Decision</h3>
+          <p>
+            Damasio's somatic-marker hypothesis (Damasio, 1996) proposes that emotional decisions are guided by visceral signals ("gut feelings") that become associated with particular choices over development and experience. The ventromedial prefrontal cortex (vmPFC) integrates these somatic signals and drives behavior. Key evidence:
+          </p>
+          <ul>
+            <li><strong>Iowa Gambling Task:</strong> Healthy subjects develop betting patterns that maximize long-term gain by ~trial 50, guided by HRV and skin-conductance changes preceding conscious awareness of card-deck probabilities. Lesions to vmPFC or insula abolish this somatic guidance.</li>
+            <li><strong>Emotion-Decision Linkage:</strong> Decisions made under emotional arousal (fear, excitement) show systematic biases; individuals who cannot access or integrate somatic signals (alexithymia, insula damage) make suboptimal choices.</li>
+            <li><strong>vmPFC-Insula Connectivity:</strong> White-matter tracts and functional coupling between vmPFC and anterior insula show task-dependent modulation and predict individual differences in emotional decision-making.</li>
+          </ul>
+          <p>
+            <strong>Critical Gap:</strong> The somatic-marker hypothesis explains how bodily state <em>biases</em> choices but not how bodily state modulates <em>conscious access</em> itself. If a somatic marker is weak, does the signal remain subliminal, or does it reach consciousness but exert weak influence? The precision-weighting formalism is missing. APGI integrates somatic markers into the threshold dynamics: $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}} \cdot \exp(\beta_{\text{SM}} \cdot M(c,a))$, where $M(c,a)$ indexes the learned somatic marker strength for context $c$ and action $a$. This makes somatic guidance quantitatively tractable and testable.
+          </p>
+          <h3>2.5 Oscillatory Gating and Gamma-Band Synchrony</h3>
+          <p>
+            Conscious access correlates with transient increases in gamma-band (30–100 Hz) power and long-range coherence between sensory and workspace regions (Tallon-Baudry, Llinás). Slower oscillations (alpha, theta) modulate the phase at which gamma bursts occur, implementing a form of temporal gating. Key mechanisms:
+          </p>
+          <ul>
+            <li><strong>Gamma and Recurrent Feedback:</strong> Gamma bursts are thought to reflect recurrent loops between superficial and deep cortical layers (L2/3 ↔ L5), consistent with workspace ignition.</li>
+            <li><strong>Phase–Amplitude Coupling:</strong> Pre-stimulus alpha phase predicts whether a near-threshold stimulus reaches consciousness (Mathewson et al.), suggesting that slower oscillations gate faster dynamics.</li>
+            <li><strong>Neuromodulatory Tuning:</strong> Cholinergic (ACh) and noradrenergic (NE) inputs shift the frequency tuning of local circuits, modulating gamma-band properties and effective thresholds.</li>
+          </ul>
+          <p>
+            <strong>Critical Gap:</strong> While oscillatory dynamics clearly correlate with consciousness, they do not fully explain the ignition criterion. Gamma activity can occur without consciousness (in deep anesthesia under certain conditions) and consciousness can occur without sustained gamma (e.g., slow-wave sleep, anesthesia transitions). APGI treats oscillations as a <em>substrate</em> for implementing threshold dynamics, not as the threshold itself. The precision-weighting rule and metabolic allostasis operate above the timescale of individual oscillatory cycles.
+          </p>
+          <h3>2.6 Synthesis: From Theoretical Gaps to APGI Integration (Table 1)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Framework</th>
+                <th>Core Contribution</th>
+                <th>Explanatory Gap</th>
+                <th>APGI Resolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free Energy Principle</strong></td>
+                <td>Variational inference scaffold ($F$)</td>
+                <td>No ignition mechanism; no dynamic threshold</td>
+                <td>$S_t$ ignition criterion; $\theta_t$ ODE; $\Pi^i_{\text{eff}}$ asymmetry</td>
+              </tr>
+              <tr>
+                <td><strong>Interoceptive Inference</strong></td>
+                <td>Visceral predictive coding</td>
+                <td>No exteroceptive channel integration</td>
+                <td>$S_t = \Pi^e|z^e| + \Pi^i_{\text{eff}}|z^i|$ unifies channels</td>
+              </tr>
+              <tr>
+                <td><strong>Somatic Markers</strong></td>
+                <td>Bodily-state history modulates decisions</td>
+                <td>No precision-weighting formalism or circuit</td>
+                <td>$\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}} \cdot \exp(\beta_{\text{SM}} \cdot M(c,a))$; vmPFC $\to$ insula $\to$ VIP</td>
+              </tr>
+              <tr>
+                <td><strong>GNWT</strong></td>
+                <td>Global broadcast via L5 workspace neurons</td>
+                <td>Threshold underspecified; no metabolic gate</td>
+                <td>$S_t > \theta_t$ gating; $\theta_t$ regulated by $c_\theta$ and $V_{\text{info}}$</td>
+              </tr>
+              <tr>
+                <td><strong>Oscillatory Gating</strong></td>
+                <td>Phase–amplitude coupling gates consciousness</td>
+                <td>Oscillations correlate but do not specify criterion</td>
+                <td>Oscillations implement threshold dynamics across strata; not explanatory base</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. The APGI Framework &amp; Three Integration Moves</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec3" class="collapsible-content hidden">
+          <ol>
+            <li><strong>FEP + Interoceptive Asymmetry:</strong> $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}} \cdot \exp(\beta_{\text{SM}} \cdot M(c,a))$</li>
+            <li><strong>Somatic Markers + Precision Weighting:</strong> $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+ \to \text{L2/3 pyramidal disinhibition}$</li>
+            <li><strong>GNWT + Allostatic Thresholding:</strong> Dynamic threshold $\theta_t$ balancing metabolic cost against information gain.</li>
+          </ol>
+          <p><strong>Neuromodulatory Mapping:</strong> ACh $\to$ sensory precision ($\Pi^e$); NE $\to$ arousal/threshold ($\gamma_{\text{NE}}$); DA $\to$ additive interoceptive/value bias; 5-HT $\to$ additive threshold offset.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4. Mathematical Formalization</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec4" class="collapsible-content hidden">
+          <h3>Canonical Access Criterion</h3>
+          <blockquote>
+            $$ S_t = \Pi^e |z^e| + \Pi^i_{\text{eff}} |z^i| > \theta_t $$
+          </blockquote>
+          <h3>Continuous Allostatic Threshold ODE</h3>
+          <blockquote>
+            $$ \frac{d\theta_t}{dt} = -\frac{\theta_t - \theta_0}{\tau_\theta} + c_\theta C_t - \Delta_{\text{info}} V_{\text{info},t} + \gamma_{\text{NE}} \text{NE}(t) $$
+          </blockquote>
+          <h3>Thermodynamic Bridge Target ($\kappa$)</h3>
+          <p>Benchmark overhead $\kappa \approx 10^2\text{ ATP/bit}$ above the Landauer floor ($E_{\min} \ge N_{\text{erase}} k_B T \ln 2$), serving as a conditional calibration target pending bit-count-fixing measurements.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>5. Falsifiable Predictions and Empirical Protocols (Protocols 0–4)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec5" class="collapsible-content hidden">
+          <p>
+            Predictions map onto three epistemic tiers: <strong>Tier 1</strong> (Thermodynamic), <strong>Tier 2</strong> (Information-Theoretic), and <strong>Tier 3</strong> (Computational).
+          </p>
+          <ul>
+            <li><strong>Criterion 1 (Tier 1 Proxy):</strong> Overnight fast &amp; sustained vigilance (AX-CPT) selectively modulate ignition proxies ($d'$, P3b) across $N \ge 60$ per site across two labs ($\text{BF}_{01} \ge 6$ null falsifies).</li>
+            <li><strong>Criterion 2 (Tier 2):</strong> Interoceptive precision (HEP/HRV-indexed $\Pi^i_{\text{baseline}}$) predicts near-threshold $d'$ independently of exteroceptive precision.</li>
+            <li><strong>Criterion 3 (Tier 3):</strong> Somatic-marker term $M(c,a)$ contributes incremental variance to vmPFC $\to$ anterior-insula PPI coupling over exteroceptive error in Protocol 3.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Discussion &amp; Scope Boundaries</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec6" class="collapsible-content hidden">
+          <h3>6.1–6.3 Paradigm Adjudication &amp; Structured Comparisons</h3>
+          <p>Comparison with GNWT, IIT, and generic predictive processing, including reconciliation with Cogitate Consortium (2025) findings.</p>
+          <h3>6.4 Scope (Access vs. Phenomenal Boundary)</h3>
+          <p>
+            APGI is strictly a theory of <strong>access consciousness</strong> (Block, 1995). Phenomenal consciousness, qualia, and the hard problem ($\Phi$-boundary) lie explicitly outside APGI's explanatory scope.
+          </p>
+          <h3>6.5–6.7 Measurement Gaps, Limitations &amp; Conclusion</h3>
+          <h4>6.5 Instrumentation Gaps and Current Limitations</h4>
+          <p>
+            The primary falsifiable gap in APGI lies at <strong>Tier 1 (thermodynamic)</strong>: direct, single-trial measurement of metabolic energy expenditure during conscious versus subliminal processing. While the framework is computationally and information-theoretically tractable, its thermodynamic bridge parameter $\kappa$ (cost in ATP molecules per bit of information access) remains unmeasured by calorimetry or high-resolution phosphate nuclear magnetic resonance ($^{31}\text{P-MRS}$) in vivo.
+          </p>
+          <p>
+            Current methodological barriers include:
+          </p>
+          <ul>
+            <li><strong>Temporal Resolution:</strong> Conventional whole-brain $^{31}\text{P-MRS}$ integrates over 30–60 second epochs, far exceeding the ~200–500 ms ignition window. Single-voxel protocols offer better temporal fidelity but require precise placement within workspace-circuit regions (L5 pyramidal populations) and anterior insula. Motion artifacts during rapid behavioral responses remain a significant confound.</li>
+            <li><strong>Spatial Localization:</strong> Distinguishing energy costs of local predictive-error encoding ($\varepsilon^e, \varepsilon^i$) from global broadcast ignition ($S_t > \theta_t$) requires simultaneous measurement at &gt;3 non-overlapping brain compartments (primary sensory cortex, insula, frontoparietal workspace). Current magnet bore diameters and coil designs do not support this multiplexing.</li>
+            <li><strong>Chemical Separation:</strong> $^{31}\text{P-MRS}$ distinguishes ATP, ADP, and phosphocreatine pools but does not decompose phosphorylation rates by circuit or functional state. Combining $^{31}\text{P-MRS}$ with two-photon microscopy of mitochondrial membrane potential (via TMRM or JC-1 dyes) in anesthetized animal models offers a complementary path to validation.</li>
+            <li><strong>Ethical and Practical Constraints:</strong> High-field ($\ge 7\text{ T}$) human MR scanners are expensive and scarce; animal work (rodent, macaque) can achieve higher resolution but raises questions of cross-species scaling of $\kappa$ and interpretability of anesthesia effects on ignition thresholds.</li>
+          </ul>
+          <h4>6.6 Scope Boundaries and What APGI Does Not Explain</h4>
+          <p>
+            APGI is a theory of <strong>access consciousness</strong>—the ability of information to be globally broadcast and available for reasoning, memory formation, and motor planning. The framework is fundamentally silent on:
+          </p>
+          <ul>
+            <li><strong>Phenomenal Consciousness (the Hard Problem):</strong> Why any ignition event is accompanied by subjective experience or specific qualitative character ($\Phi$-boundary). APGI offers no bridge between the mathematics of access and the felt quality of "redness," pain, or agency. This gap is acknowledged as permanent within the current framework.</li>
+            <li><strong>Sleep, Anesthesia, and Pathological Unconsciousness:</strong> While APGI predicts that threshold elevation ($\theta_t \uparrow$) should accompany loss of consciousness, the full mechanistic mapping—including REM-NREM cycling, general anesthetic pharmacology, and disorders of consciousness (coma, minimally conscious state)—lies primarily in Paper 3 and requires extensive empirical work beyond the scope of this paper.</li>
+            <li><strong>Conscious Volition and Intention:</strong> APGI treats conscious access as driven by the magnitude of prediction error and metabolic efficiency, not by top-down intention or goal-setting per se. Whether conscious will plays a causal role (libertarian free will) or is epiphenomenal remains orthogonal to APGI's predictive success.</li>
+            <li><strong>Language and Metacognition:</strong> The relationship between linguistic/conceptual scaffolding and the core ignition mechanism is speculative and deferred to the Forward Programme (Paper 3, Section 6.3).</li>
+          </ul>
+          <h4>6.7 Conclusion and Future Directions</h4>
+          <p>
+            The Allostatic Precision-Gated Ignition framework unifies predictive coding, interoceptive inference, somatic-marker theory, and Global Neuronal Workspace Theory under a single quantitative criterion: conscious access occurs when precision-weighted prediction error crosses an allostatically regulated threshold. This synthesis resolves four key explanatory gaps (Table 1) and generates twelve pre-registered, falsifiable predictions spanning three epistemic tiers.
+          </p>
+          <p>
+            Over the next 24–36 months, Protocols 0–4 (behavioral + fMRI + electrocorticography) should establish whether Tier-3 (computational) predictions hold in humans. Protocols 5–6 (TMS, iEEG) will test substrate claims and bifurcation dynamics. By 18 months post-launch, if effect sizes align with predictions (Bayes factors $\text{BF}_{01} \ge 6$), the framework will have survived its most severe pre-registered tests.
+          </p>
+          <p>
+            The harder challenge—Tier-1 measurement—requires instrumental development (high-field $^{31}\text{P-MRS}$ multiplexing, two-photon microscopy in awake animals, or novel calorimetric approaches). These are engineering problems, not fundamental obstacles. Absent major surprises at Tier 3, APGI's progression to Tier-1 validation represents a tractable roadmap for consciousness science.
+          </p>
+          <p>
+            Crucially, APGI does not claim to solve the hard problem or explain phenomenal consciousness. It offers a mechanistic, testable account of <em>access</em>—which information reaches global availability. The relationship between access and qualia remains open and may require conceptual frameworks beyond neuroscience. This humility about scope is deliberate and grounded in the logical structure of the problem.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 2: THE CORTEX COMPUTES LIKE WATER (LIQUID NETWORK SUBSTRATE)    -->
+    <!-- ===================================================================== -->
+    <div id="paper2" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 2: The Cortex Computes Like Water</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper2', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper2', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p2-abstract" class="collapsible-content">
+          <p>
+            Conscious access emerges as a global ignition phase transition within cortical networks operating as Liquid State Machines (LSMs) — the biological instantiation of continuous-time Liquid Neural Networks (LNNs). Within a ~20 W whole-brain metabolic budget, cortical reservoirs satisfy four joint biological constraints required to implement APGI's accumulation, dynamic thresholding, and bifurcation dynamics across strata L1–L2 (~100 ms–2 s).
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction: The Substrate Problem</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec1" class="collapsible-content hidden">
+          <p>
+            Abstract constructs like "precision" and "threshold" remain experimentally intractable unless mapped onto wetware constraints: slow conduction, stochastic synapses, and strict ATP budgets.
+          </p>
+          <h3>1.1 From Computation to Biology</h3>
+          <p>
+            Paper 1 established APGI's computational logic: conscious access is gated by precision-weighted prediction error crossing an allostatically regulated threshold. This formalization is mathematically sound but neurobiologically silent. What neural tissue implements the accumulation of prediction error? Where are the precision weights computed? How is the threshold physically stored and updated?
+          </p>
+          <p>
+            Answer: Cortical networks implement these operations via a substrate known as a Liquid State Machine (LSM)—the biological instantiation of Liquid Neural Networks (LNNs). LSMs satisfy four joint constraints critical to APGI:
+          </p>
+          <ol>
+            <li><strong>High-dimensional Transient Dynamics:</strong> Recurrent cortical circuitry generates a space of decaying, nonlinear trajectories sufficient to separate prediction errors (exteroceptive vs. interoceptive, signal vs. noise).</li>
+            <li><strong>Fading Memory (~200–500 ms):</strong> The characteristic timescale of information decay in cortical reservoirs matches the temporal window over which errors are accumulated before ignition.</li>
+            <li><strong>Nonlinear Separability:</strong> Readout neurons (L5 pyramidal populations) can linearly classify high-dimensional, nonlinearly transformed inputs, implementing the ignition probability sigmoid $\gamma_{\text{sig}}(S_t - \theta_t)$.</li>
+            <li><strong>Sparse, Event-Driven Activity:</strong> Cortical firing is sparse (~1–10 Hz baseline in many regions), conserving energy. Ignition is a discrete, transient burst, not a sustained elevation—consistent with a threshold crossing.</li>
+          </ol>
+          <h3>1.2 Relationship to Competing Substrates</h3>
+          <p>
+            Why cortical LSMs rather than other candidate architectures?
+          </p>
+          <ul>
+            <li><strong>Feedforward Networks:</strong> Fail constraint 2 (fading memory); each layer is a memoryless nonlinearity. Information decay is determined by the number of layers (bounded ~6–10 in cortex due to noise accumulation), not by a tunable timescale. Insufficient for integrating errors over 200–500 ms.</li>
+            <li><strong>Attractors (Hopfield Networks, Ring Attractors):</strong> Fail constraint 2 (memory is too long); once a stable attractor is entered, the system exhibits infinite memory. Transitions between attractors are sharp but do not exhibit the continuous, fading dynamics required for accumulation and bifurcation near threshold.</li>
+            <li><strong>Transformers and Self-Attention:</strong> Fail constraints 2 and 4. Attention scales as O(n²) in sequence length, requiring positional encoding and dense computation. Fail sparse, event-driven activity. No biological correlate of learned position embeddings. Transformers excel at abstract pattern discovery over long sequences, but each token is processed at full capacity, inconsistent with metabolic allostasis and sparse gating.</li>
+            <li><strong>Hippocampal Sequences and Temporal Hierarchies:</strong> Hippocampal networks excel at storing discrete sequences and episodic memories but lack the high-dimensional transient dynamics of cortical LSMs. Hippocampal theta-gamma coupling is important for binding but operates at longer timescales (1–10 s) than the ~200–500 ms window of perceptual ignition (Paper 1, Level L1).</li>
+          </ul>
+          <h3>1.3 Outline of Paper 2</h3>
+          <p>
+            Section 2 defines the four biological constraints and compares cortical reservoirs to competing architectures. Section 3 maps APGI's theoretical constructs ($\Pi$, $\varepsilon$, $\theta_t$) onto known cortical microcircuits. Section 4 formalizes the dynamics as a continuous-time recurrent neural network, deriving the relationship between spectral radius, fading memory, and ignition bifurcation. Section 5 generates falsifiable predictions testable via TMS, iEEG, and perturbational experiments. Section 6 clarifies the scope boundary: LSM dynamics account for sub-second-to-~2-second conscious moments (L1–L2); longer timescales and narrative integration are addressed in Paper 3.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Four Biological Constraints &amp; Substrate Comparison</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec2" class="collapsible-content hidden">
+          <h3>2.1 Terminological Distinction</h3>
+          <p>
+            Terminology in the reservoir-computing literature can be confusing. We adopt the following hierarchy:
+          </p>
+          <ul>
+            <li><strong>Reservoir Computing:</strong> A broad class of machine-learning approaches in which a fixed, random recurrent network (the "reservoir") transduces input into a high-dimensional space, and a simple linear readout layer is trained to solve tasks. The reservoir is not trained; only the readout weights are learned.</li>
+            <li><strong>Liquid State Machine (LSM):</strong> A specific type of spiking recurrent network, introduced by Maass (2002), in which neurons obey leaky-integrate-and-fire dynamics and spikes are sparse. LSMs are discrete-time formal models, typically simulated at 1 ms resolution.</li>
+            <li><strong>Liquid Neural Network (LNN):</strong> A continuous-time extension of LSMs, formalized via ordinary differential equations (ODEs). LNNs replace discrete spike timing with continuous membrane potentials and smooth nonlinearities. This is the formulation most relevant to cortical tissue, where population-level neural dynamics can be approximated by continuous, smooth trajectories.</li>
+          </ul>
+          <p>
+            APGI uses the LNN formulation because (1) cortical populations exhibit smooth, collective dynamics at the resolution of fMRI and local-field potentials (LFPs), and (2) continuous time permits straightforward analysis of bifurcations and threshold crossings, which are central to the ignition concept.
+          </p>
+          <h3>2.2 Constraint 1: High-Dimensional Transient Dynamics</h3>
+          <p>
+            Conscious access requires separating signal from noise and distinguishing different sources of error. For example, when you misread a word on a page (exteroceptive error) versus misread an internal bodily signal (interoceptive error), different aspects of consciousness are engaged. The brain must represent these distinctions.
+          </p>
+          <p>
+            Cortical networks achieve this through <em>high-dimensional population coding</em>. Each small cortical patch (~1 mm³) contains ~10⁵ neurons with diverse tuning properties. Even simple visual tasks activate thousands of distinct neural patterns; the dimensionality of the neural space far exceeds the dimensionality of the task. This seems wasteful but is actually optimal: high-dimensional spaces allow the network to transform nonlinearly in ways that render different error signals linearly separable. This is the core insight of kernel methods and support-vector machines applied to neural coding.
+          </p>
+          <p>
+            <strong>Quantification:</strong> Local cortical populations achieve dimensionality $D \approx 10$–100, meaning the effective number of independent "channels" is 10–100 (Ebisch et al., 2012; Saxena et al., 2019). This is sufficient to represent multiple error signals and their interactions (exteroceptive × interoceptive, signal × context, error magnitude × error type).
+          </p>
+          <h3>2.3 Constraint 2: Fading Memory (~200–500 ms)</h3>
+          <p>
+            Conscious access requires temporal integration: accumulating evidence over a characteristic window before committing to a global broadcast. Too short a window, and noise dominates; too long, and the system lacks reactivity to changing circumstances.
+          </p>
+          <p>
+            Cortical networks exhibit <em>fading memory</em>: information about past inputs decays over a characteristic timescale $\tau_S$ (~200–500 ms). This decay is not uniform; some aspects of the past persist longer, while others fade quickly. The fading-memory property can be formalized via the kernel rank of the Volterra series expansion of the network's input-output map or via the exponential decay of the input-history dependence (Steil, 2007).
+          </p>
+          <p>
+            <strong>Mechanism:</strong> Fading memory arises from a combination of factors: (1) synaptic depression (high-frequency inputs trigger synaptic fatigue, reducing transmission efficiency), (2) spike-frequency adaptation (neurons increase their threshold after firing, reducing responsiveness), and (3) neuromodulatory influences (e.g., dopamine-dependent D1/D2 receptor signaling modulates decay rates). The effective timescale is tunable by arousal state and task demands.
+          </p>
+          <p>
+            <strong>Quantification:</strong> The fading-memory kernel $h(t) = e^{-t/\tau_S}$ decays with $\tau_S \approx 200–500$ ms in awake cortex (Murray et al., 2014). During sleep, anesthesia, or high fatigue, $\tau_S$ shortens, reducing the temporal window and effectively raising thresholds.
+          </p>
+          <h3>2.4 Constraint 3: Nonlinear Separability</h3>
+          <p>
+            Once prediction errors are transduced into high-dimensional neural patterns and accumulated over the fading-memory window, the network must implement the ignition criterion: a decision rule that determines whether accumulated error crosses the threshold. Mathematically, the network must implement the sigmoid $B_t = \sigma(\gamma_{\text{sig}} \cdot (S_t - \theta_t))$, where $S_t$ is the accumulated signal and $\gamma_{\text{sig}}$ sets the steepness of the transition.
+          </p>
+          <p>
+            Cortical networks achieve this via a <em>readout layer</em> that linearly combines high-dimensional, nonlinearly transformed neural states. This is possible because the reservoir has already performed nonlinear dimensionality reduction, rendering previously non-separable patterns linearly separable. This is the essence of the kernel method in machine learning: the reservoir implicitly computes a high-dimensional kernel of the input, making linear readout sufficient for complex decision boundaries.
+          </p>
+          <p>
+            <strong>Neural Implementation:</strong> L5 thick-tufted pyramidal neurons (the primary output neurons of cortical columns) receive inputs from superficial pyramidal cells (L2/3) encoding prediction errors, as well as from long-range feedback connections implementing top-down context. These L5 neurons sum their inputs and fire if the total exceeds their threshold. The collective firing rate of an L5 population encodes $B_t$, the probability of global ignition.
+          </p>
+          <h3>2.5 Constraint 4: Sparse, Event-Driven Activity</h3>
+          <p>
+            The brain operates under a strict energy budget. The whole brain (~1300 g) consumes ~20 W at rest, with cortex consuming ~12 W. The vast majority of this (~80%) goes to maintaining ion gradients (Na+/K+ ATPase pumps) and synaptic transmission, not spike generation (Lennie, 2003). Sparse firing is thus not a limitation but a necessity: neurons in awake cortex fire at ~1–10 Hz baseline, with brief bursts (~50–200 Hz) during strong stimulation or task engagement.
+          </p>
+          <p>
+            Conscious ignition is <em>not</em> a gradual, sustained elevation of firing rate. Instead, it is a transient, coordinated burst: within ~200–500 ms, workspace neurons (L5 pyramids, thalamic reticular nuclei, frontoparietal nodes) synchronize their firing, reaching ~50–100 Hz. This burst broadcasts the ignited information to global networks, then terminates. The post-ignition recovery (~500 ms–2 s) allows the threshold to re-stabilize and the system to integrate the results of the broadcast.
+          </p>
+          <p>
+            <strong>Energy Cost:</strong> A single ignition event (200–500 ms burst) is estimated to consume ~1–10 ATP molecules per bit of information accessed (depending on circuit efficiency). This is 10–100× above the thermodynamic Landauer limit ($E_{\min} = k_B T \ln 2 \approx 10^{-21}$ J/bit at 37°C), leaving room for biological overhead (imperfect energy conversion, cooling, error correction) while remaining energetically plausible.
+          </p>
+          <h3>2.6 Architectural Comparison (Figure 1)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Constraint</th>
+                <th>APGI Requirement</th>
+                <th>Cortical LSM</th>
+                <th>Attractor</th>
+                <th>Transformer</th>
+                <th>Feedforward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C1: High-D Transient</strong></td>
+                <td>Yes</td>
+                <td>✓</td>
+                <td>✗ (fixed attractors)</td>
+                <td>✗ (each token independent)</td>
+                <td>✗ (each layer destroys info)</td>
+              </tr>
+              <tr>
+                <td><strong>C2: Fading Memory (~200–500 ms)</strong></td>
+                <td>Yes</td>
+                <td>✓</td>
+                <td>✗ (infinite memory)</td>
+                <td>✗ (requires pos. encoding)</td>
+                <td>✗ (no memory)</td>
+              </tr>
+              <tr>
+                <td><strong>C3: Nonlinear Separability</strong></td>
+                <td>Yes</td>
+                <td>✓</td>
+                <td>✓ (but no integrator)</td>
+                <td>✓ (but dense, not sparse)</td>
+                <td>✓ (but no memory)</td>
+              </tr>
+              <tr>
+                <td><strong>C4: Sparse, Event-Driven</strong></td>
+                <td>Yes</td>
+                <td>✓</td>
+                <td>✓ (but no accumulation)</td>
+                <td>✗ (all tokens active)</td>
+                <td>✓ (feedforward is sparse)</td>
+              </tr>
+              <tr>
+                <td><strong>Joint Satisfaction</strong></td>
+                <td>All four</td>
+                <td>✓✓✓✓</td>
+                <td>✓✗✓✓</td>
+                <td>✗✗✓✗</td>
+                <td>✗✗✓✓</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>2.7 Spectral Radius &amp; Fading-Memory Horizon</h3>
+          <p>
+            The fading-memory property is closely related to the <em>spectral radius</em> of the recurrent weight matrix $\mathbf{W}_{\text{res}}$. The spectral radius $\rho(\mathbf{W}_{\text{res}})$ is the largest eigenvalue (in absolute value) of the weight matrix. When $\rho &lt; 1$, the system is <em>contracting</em>: nearby trajectories converge, and information from the past decays exponentially. When $\rho &gt; 1$, the system is <em>expanding</em>: initial conditions diverge, and the network can sustain memory over long timescales (but loses fading memory). When $\rho \approx 1$, the system is <em>critical</em>: behavior is on the edge between stability and chaos, permitting both transient dynamics and sustained activity.
+          </p>
+          <p>
+            Cortical networks operate near (but below) criticality at baseline: $\rho_{\text{res}} \approx 0.8–0.95$. This ensures fading memory and prevents runaway feedback loops. However, during task engagement and conscious access, the <em>instantaneous</em> spectral radius (computed from the current firing rates and effective gains) transiently approaches $\rho(t) \to 1$, implementing a bifurcation toward higher-dimensional, longer-memory dynamics. This bifurcation is what enables the transition from local processing to global broadcast.
+          </p>
+          <p>
+            <strong>Critical Slowing:</strong> As the system approaches criticality ($\rho \to 1$), observable signatures emerge: (1) lag-1 autocorrelation (AC1) of local-field potentials increases, (2) power-spectral slope flattens (more low-frequency power), and (3) variance in neural fluctuations increases. These "critical slowing" signatures are predicted to appear ~50 ms before ignition (Protocol 6 in Paper 2, Section 5), making them candidate biomarkers of impending conscious access.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. Mapping APGI to Wetware: Biological Implementation</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec3" class="collapsible-content hidden">
+          <p>Anatomical and physiological mapping of APGI constructs onto cortical microcircuits:</p>
+          <h3>3.1 Precision-Weighted Error Computation (L2/3 and Local Interneurons)</h3>
+          <ul>
+            <li><strong>Exteroceptive Prediction Error ($\varepsilon^e$):</strong> Layer 2/3 pyramidal neurons in sensory cortices (V1, A1, etc.) receive feedforward input from thalamus (prediction) and feedback from layer 5 (top-down prior). Mismatch between these signals generates $\varepsilon^e$. Parvalbumin-positive (PV+) fast-spiking interneurons in L2/3 gate this computation via somatic inhibition, with their own firing controlled by ACh (acetylcholine) from cholinergic afferents. High ACh → high $\Pi^e$ (sharpened filtering); low ACh → low $\Pi^e$ (broadened filtering).</li>
+            <li><strong>Interoceptive Prediction Error ($\varepsilon^i$):</strong> Anterior insular cortex (granular insular cortex, anterior insula in humans) receives direct input from the brainstem (via ventral medial medulla, nucleus tractus solitarius) carrying signals about heart rate, blood pressure, temperature, and visceral state. VIP-positive (VIP+) interneurons in insula receive input from vmPFC (via somatic-marker route) and modulate the gain of SST+ interneurons, which in turn inhibit pyramidal neurons. This creates a precision-modulation circuit: when somatic markers are strong (high $M(c,a)$), VIP activity increases, SST+ inhibition decreases, and $\Pi^i_{\text{eff}}$ rises.</li>
+          </ul>
+          <h3>3.2 Accumulation and Signal Integration (L2/3 Recurrent Dynamics)</h3>
+          <p>
+            L2/3 pyramidal populations form dense local recurrent connections (~40% of their inputs are from other L2/3 pyramids within the same millimeter-cube). These recurrent loops sustain activity over 200–500 ms, integrating prediction errors. The effective time constant $\tau_S$ of this integration is modulated by NE (norepinephrine) via α1-adrenergic receptors on pyramidal dendrites: high NE increases excitability and $\tau_S$, prolonging the accumulation window; low NE shortens $\tau_S$. This provides a mechanistic link between arousal state and conscious access window width.
+          </p>
+          <h3>3.3 Global Broadcast (L5 Thick-Tufted Pyramids)</h3>
+          <p>
+            When accumulated error $S_t$ crosses the threshold $\theta_t$, L5 thick-tufted pyramidal neurons (the principal output of cortical columns) synchronously fire at high rates (~100 Hz), triggering action potentials that propagate via long-range axons to frontoparietal cortex, thalamic reticular nuclei, and striatum. L5 thick-tufts integrate inputs from L2/3 (local prediction error) with long-range feedback from frontoparietal networks (top-down gating). This integration ensures that ignition is not reflexive but is modulated by task context and goal state.
+          </p>
+          <h3>3.4 Threshold Regulation (Neuromodulatory Hubs)</h3>
+          <ul>
+            <li><strong>Norepinephrine (NE, Locus Coeruleus):</strong> NE gates overall arousal and shapes the threshold $\theta_t$ via α1-adrenergic signaling. High NE (high arousal) lowers $\theta_t$ (conscious access more likely); low NE (fatigue, depletion) raises $\theta_t$ (conscious access more selective). NE also increases the timescale $\tau_S$ (longer accumulation window). This implements the allostatic modulation: NE integrates signals about metabolic state, threat, and opportunity, adjusting ignition sensitivity accordingly.</li>
+            <li><strong>Dopamine (DA, Ventral Tegmental Area and Substantia Nigra):</strong> DA modulates the value-weighting of prediction errors, particularly in the context of reward and decision-making. High DA increases the effective magnitude of prediction errors related to expected value, shifting which signals reach consciousness. This is the computational basis of reward-biased attention and the phenomenon of "tunnel vision" in highly motivated states.</li>
+            <li><strong>Serotonin (5-HT, Dorsal and Median Raphe):</strong> 5-HT via 5-HT1A and 5-HT2A receptors modulates overall cortical gain and temporal dynamics. 5-HT1A activation (via SSRIs or other agonists) tends to stabilize predictions and raise thresholds, potentially explaining the initial increase in emotional numbness when starting antidepressants. 5-HT2A agonists (psychedelics) globally increase gain, lowering thresholds and broadening conscious access.</li>
+            <li><strong>Acetylcholine (ACh, Basal Forebrain):</strong> ACh modulates sensory precision $\Pi^e$ and enhances L2/3 layer circuits. High ACh (learning states, attention) increases $\Pi^e$. This tunes the brain for detailed discrimination. Low ACh (rest, low-vigilance states) reduces $\Pi^e$, allowing abstraction and generalization.</li>
+          </ul>
+          <h3>3.5 Somatic Marker Integration (vmPFC-to-Insula Pathway)</h3>
+          <p>
+            The ventromedial prefrontal cortex (vmPFC, including anterior cingulate and orbitofrontal cortex) tracks the learned affective value of contexts and actions. During decision-making or threat assessment, vmPFC neurons activate and send descending projections to the anterior insula, modulating the precision weight on interoceptive signals. When a context predicts danger or reward (high $M(c,a)$), vmPFC activity increases, strengthening insula processing, thereby raising $\Pi^i_{\text{eff}}$ and amplifying the effect of bodily prediction errors on conscious access. This circuit instantiates the mathematical form: $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}} \cdot \exp(\beta_{\text{SM}} \cdot M(c,a))$.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4. Dynamical Systems &amp; APGI-LNN State Equations</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec4" class="collapsible-content hidden">
+          <h3>4.1 Continuous-Time Reservoir ODE</h3>
+          <blockquote>
+            $$ \frac{d\mathbf{x}}{dt} = -\frac{\mathbf{x}(t)}{\tau_{\text{eff}}(t)} + \tanh\big(\mathbf{W}_{\text{res}}\mathbf{x}(t) + \mathbf{W}_{\text{in}}\mathbf{u}(t)\big) $$
+          </blockquote>
+          <p>
+            This is the standard continuous-time recurrent neural network (cRNN) equation used to model cortical population dynamics. Breaking down the terms:
+          </p>
+          <ul>
+            <li>$\mathbf{x}(t) \in \mathbb{R}^D$ is the hidden-state vector (population firing rates or membrane potentials), with $D \sim 100$–1000 representing the network size.</li>
+            <li>$\tau_{\text{eff}}(t)$ is the effective time constant, governed by synaptic and membrane time constants. It is state- and time-dependent, controlled by neuromodulatory inputs (NE, 5-HT, ACh). Shorter $\tau$ → faster dynamics, shorter memory; longer $\tau$ → slower dynamics, longer memory.</li>
+            <li>$\mathbf{W}_{\text{res}}$ is the recurrent weight matrix (cortical internal connections), which is not learned during development but is "wired in" with a specific connectivity structure (sparse, with scale-free or small-world topology).</li>
+            <li>$\mathbf{W}_{\text{in}}$ is the input weight matrix (thalamic or feedforward afferents).</li>
+            <li>$\mathbf{u}(t)$ is the input vector (sensory signal, top-down prior, interoceptive signal).</li>
+            <li>$\tanh(\cdot)$ is the neural activation function (approximating the input-output relationship of a population of neurons).</li>
+          </ul>
+          <p>
+            <strong>Important Caveat:</strong> Homogeneous $\tau_{\text{eff}}$ is an analytical simplification. Real cortex has heterogeneous time constants across cell types and locations (~10–100 ms range). For simulation fidelity and for replicating phenomena like critical slowing and phase-amplitude coupling, heterogeneous $\tau$ is essential. All computational predictions in Paper 2 assume heterogeneous $\tau$.
+          </p>
+          <h3>4.2 Unified APGI-LSM Ignition Law</h3>
+          <blockquote>
+            $$ B_t = \sigma\big(\gamma_{\text{sig}} \cdot (S_t - \theta_t)\big) = \frac{1}{1 + \exp\big(-\gamma_{\text{sig}}(S_t - \theta_t)\big)}, \quad \gamma_{\text{sig}} \in [2, 7.5] $$
+          </blockquote>
+          <p>
+            The ignition probability $B_t$ is the output of a sigmoid (logistic) function, mapping the difference between signal $S_t$ and threshold $\theta_t$ to a probability [0, 1]. This functional form ensures:
+          </p>
+          <ul>
+            <li><strong>Continuity:</strong> No hard boundary; the transition is smooth, permitting near-threshold behavior and uncertain cases.</li>
+            <li><strong>Monotonicity:</strong> As $S_t$ increases (or $\theta_t$ decreases), ignition probability monotonically rises.</li>
+            <li><strong>Steep Transition:</strong> The parameter $\gamma_{\text{sig}} \in [2, 7.5]$ controls the steepness. Higher $\gamma$ yields sharper transitions, more binary behavior. Lower $\gamma$ yields smoother transitions.</li>
+          </ul>
+          <h3>4.3 Equivalence Relations: Mapping Math to Neurobiology</h3>
+          <p>
+            To make the ignition law testable, we specify equivalences between mathematical quantities and measurable neural signals:
+          </p>
+          <ul>
+            <li>$S_t \equiv |\mathbf{W}_{\text{out}} \cdot \mathbf{x}(t)|$ — The readout of the reservoir state via output weights that encode prediction-error magnitude. Electrophysiologically, $S_t$ corresponds to the synchronized firing rate of L5 pyramidal populations during task engagement.</li>
+            <li>$\theta_t \equiv$ the separatrix distance in state space — The distance from the current neural state to the boundary between "below threshold" and "above threshold" regions of the phase space. This is not directly observable but can be inferred from the probability of ignition under repeated presentations of similar stimuli.</li>
+            <li>$\Pi(t) \equiv$ modulation of effective time constants — Precision weighting is implemented via neuromodulatory influences on synaptic gain and membrane dynamics, effectively changing the responsiveness of local circuits to inputs.</li>
+            <li>$\theta_t \to \theta_t + \Delta\theta_{\text{NE}}(t)$ — Noradrenergic input directly shifts the threshold upward (fatigue, depletion) or downward (alertness, arousal).</li>
+          </ul>
+          <h3>4.4 State-Space Analysis and Bifurcation Structure</h3>
+          <p>
+            The dynamics of the reservoir can be visualized in state space (a high-dimensional plot of neural firing rates). Below threshold, the network trajectory is <em>contracting</em> (nearby initial conditions converge), and the system exhibits fading memory. This is the "baseline" or "off" state.
+          </p>
+          <p>
+            As accumulation proceeds and $S_t$ approaches $\theta_t$, the trajectory approaches a bifurcation point. At this point, the dynamics transition from contracting to transiently expanding. The spectral radius $\rho(t)$ approaches 1, the network's dimensionality increases, and correlations among neurons grow. This is the "critical slowing" regime predicted in Protocol 6 (Section 5).
+          </p>
+          <p>
+            When $S_t$ crosses $\theta_t$, the trajectory enters a high-amplitude, synchronized limit cycle or heteroclinic orbit. This is the "ignition" state: L5 pyramids fire at high rates, broadcasting information globally. After ~200–500 ms, the sustained input wanes (top-down modulation recedes, local adaptation increases), and the trajectory returns to the contracting regime. The network "rebounds," integrating the results of the global broadcast into updated predictions.
+          </p>
+          <h3>4.5–4.7 Mathematical Details</h3>
+          <p>
+            [The full derivations of the Lyapunov exponents, spectral-radius dependency on parameter $\alpha$, and the integral equations governing $\tau_S$ are deferred to the supplementary mathematical appendix. We here sketch the key results: (1) Increasing $\rho$ from 0.7 to 0.95 increases $\tau_S$ from ~100 ms to ~500 ms, as predicted from fading-memory theory. (2) At $\rho = 1$, the system is marginally stable; $\tau_S \to \infty$. (3) Neuromodulatory inputs effectively tune $\rho$ (and thus $\tau_S$) on a 100 ms to 1 s timescale, permitting fast adaptation to task demands.]
+          </p>
+          <h3>4.8–4.10 Allostatic Meta-Learning &amp; Visual Masking as Testable Model</h3>
+          <p>
+            One powerful test of the LSM substrate comes from visual masking paradigms. A target stimulus (e.g., a briefly flashed letter) is followed ~40–100 ms later by a mask (high-contrast visual noise). If the mask arrives within the target's fading-memory window, it erases the target trajectory from the reservoir, preventing ignition. This occurs even though the target and mask are separated in time—the brain cannot "remember" the target long enough to broadcast it.
+          </p>
+          <p>
+            APGI predicts that masking strength should depend on the state of the threshold $\theta_t$ at the moment of mask arrival:
+          </p>
+          <ul>
+            <li><strong>Low $\theta_t$ (high arousal, task-relevant state):</strong> Target ignition may occur before the mask erases it, and conscious access to the target is preserved.</li>
+            <li><strong>High $\theta_t$ (fatigue, low arousal):</strong> Target trajectory decays below threshold before the mask arrives, so the mask cannot suppress an ignition that never occurred. No masking effect.</li>
+            <li><strong>Near $\theta_t$ (critical state):</strong> Masking is maximally effective; small perturbations (mask contrast, timing) dramatically affect target consciousness.</li>
+          </ul>
+          <p>
+            Empirically, all three patterns are observed in the literature. APGI integrates them under a unified framework: masking efficacy as a function of $(\theta_t, \tau_S, S_{\text{target}})$.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>5. Testable Predictions &amp; Falsification (Protocols 5 &amp; 6)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec5" class="collapsible-content hidden">
+          <ul>
+            <li><strong>Cluster A — Protocol 5 (Insula-TMS / tFUS Dissociation, $N \ge 44$):</strong> Frontoparietal TMS shifts global threshold $\theta_t$ (disrupting PCI/broadcast), whereas anterior insula perturbation selectively reduces $\Pi^i_{\text{eff}}$ (HEP) without an equivalent $\theta_t$ shift.</li>
+            <li><strong>Cluster B — Protocol 6 (Ignition-iEEG Bifurcation, $N \ge 20$):</strong> Pre-ignition critical slowing indexed by lag-1 autocorrelation (AC1) rise in high-gamma and transient spectral-radius approach $\hat{\rho}(t) \to 1$ within 50 ms of ignition (Pred 6.C).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6–7. Competing Substrates, Scope Boundaries &amp; Conclusion</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec6" class="collapsible-content hidden">
+          <p>
+            <strong>Architectural Scope Boundary:</strong> Reservoir dynamics govern sub-second to ~2 s windows (L1–L2). Reflexive brainstem circuits (L0) lie below ignition; narrative and identity consolidation (L3–L4) exceed the ~2 s fading-memory ceiling and motivate Paper 3.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 3: CONSCIOUSNESS NESTS ACROSS TIME (MULTI-SCALE HIERARCHY)      -->
+    <!-- ===================================================================== -->
+    <div id="paper3" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 3: Consciousness Nests Across Time</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper3', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper3', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p3-abstract" class="collapsible-content">
+          <p>
+            Conscious experience integrates information across timescales from millisecond binding to years-long identity. We extend APGI into a five-stratum architecture (L0–L4) in which one precision-gated rule ($\Pi \cdot |\varepsilon| > \theta$) operates across four igniting substrates (L1–L4) above a sub-APGI reflexive base (L0). Superposing geometrically spaced Ornstein–Uhlenbeck threshold processes yields scale-free dynamics with a predicted broadband Hurst exponent $H \approx 0.85\text{--}0.95$ and an aperiodic EEG spectral crossover at $\sim 3.2\text{ Hz}$.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction: Temporal Depth of Experience</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec1" class="collapsible-content hidden">
+          <p>
+            Explains how functionally discrete integration bottlenecks embedded within cortical unimodal-to-transmodal gradients give rise to nested temporal depth rather than isolated single-level flashes.
+          </p>
+          <h3>1.1 Why Multiple Levels?</h3>
+          <p>
+            Papers 1–2 account for conscious moments in a narrow temporal window: ~100 ms to ~2 seconds (Level L1–L2 in this paper's terminology). Within this window, precision-weighted errors cross a threshold, triggering workspace ignition and global broadcast. The model explains why a visual stimulus might reach consciousness 300 ms after presentation, why attention modulates this window, and why metabolic state reshapes the threshold.
+          </p>
+          <p>
+            Yet conscious experience spans vastly longer timescales:
+          </p>
+          <ul>
+            <li><strong>Task Integration (Minutes):</strong> Maintaining focus on a problem requires coherent representation over 1–30 minutes. The workspace of Paper 2 resets on sub-second timescales; how is continuity achieved?</li>
+            <li><strong>Narrative and Episodic Memory (Hours–Days):</strong> Life is not a series of disconnected flashes. We remember conversations, decisions, and experiences integrated over hours or days. Hippocampal replay consolidates memories overnight, but the coherence of narrative selfhood spans longer.</li>
+            <li><strong>Identity and Trait Stability (Months–Years):</strong> Who "I" am persists even though nearly all my cells have been replaced over 7–10 years. Personality, values, and core beliefs exhibit remarkable stability across the lifespan, despite transient fluctuations in mood, belief, and circumstance.</li>
+          </ul>
+          <p>
+            A complete theory of consciousness cannot ignore these timescales. APGI proposes that the same precision-gating rule ($\Pi \cdot |\varepsilon| > \theta$) operates recursively across four distinct neural substrates, each operating at a characteristic timescale. This yields a five-level architecture (L0 through L4) in which perceptual flashes (L1) are nested within task contexts (L2), which are embedded in narratives and emotional continuity (L3), which rest upon identity priors and trait structure (L4).
+          </p>
+          <h3>1.2 Cross-Level Coupling and Emergent Dynamics</h3>
+          <p>
+            The key insight is that levels are <em>coupled but not identical</em>. Level 2 (task integration, ~1–30 min timescale) does not simply repeat Level 1 logic at a slower speed. Instead, task-level ignition depends on prediction errors specific to task goals (did I reach the target? is my strategy working?), not on raw sensory signal-to-noise. Similarly, Level 3 (narrative, hours–days) tracks emotional continuity and meaning-making, with prediction errors about future events, social relationships, and personal values driving threshold dynamics.
+          </p>
+          <p>
+            The cross-level coupling creates <em>scale-free dynamics</em>: when faster levels aggregate into slower ones via predictable windows, the superposition of independent threshold processes yields long-range temporal correlations. This explains the observed 1/f power spectra and Hurst exponents $H \approx 0.7–0.95$ in EEG and fMRI data—not as an artifact, but as an emergent property of nested ignition thresholds.
+          </p>
+          <h3>1.3 Structure of Paper 3</h3>
+          <p>
+            Section 2 defines the five-level hierarchy, specifying timescales, substrates, and neuromodulatory dominants for each. Section 3 derives the cross-level coupling equations and predicts emergent 1/f scaling. Section 4 applies the multi-level framework to psychiatric disorders, mapping depression to threshold elevation and schizophrenia to precision dysregulation across levels. Section 5 introduces Protocol 7 (disorders of consciousness), targeting combined PCI and heartbeat-evoked potentials to index level-specific dissociations. Section 6 extends to speculative domains (language, cross-species comparisons, precision psychiatry RCTs) explicitly separated from the falsifiable core. The paper is exploratory and theoretical; empirical validation for Levels L3–L4 is a 10+ year goal.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Five-Level Hierarchical Architecture (L0–L4)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec2" class="collapsible-content hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Stratum</th>
+                <th>Timescale ($\tau_{\text{int}}$)</th>
+                <th>Biological Substrate</th>
+                <th>Dominant Neuromodulator</th>
+                <th>APGI Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>L0</strong></td>
+                <td>~10–100 ms</td>
+                <td>Brainstem, collicular, spinal reflex</td>
+                <td>Fast NE</td>
+                <td>Sub-APGI (no $\Pi/\theta/\tau_{\text{ign}}$; drives L1)</td>
+              </tr>
+              <tr>
+                <td><strong>L1</strong></td>
+                <td>~100 ms–3 s</td>
+                <td>Local sensory/cortical microcircuits</td>
+                <td>ACh</td>
+                <td>Perceptual ignition ($\Pi_1, \theta_1, \tau_{\text{ign},1}$)</td>
+              </tr>
+              <tr>
+                <td><strong>L2</strong></td>
+                <td>~1–30 min</td>
+                <td>Prefrontal-parietal task reservoirs</td>
+                <td>Phasic NE / DA</td>
+                <td>Task integration ($\Pi_2, \theta_2, \tau_{\text{ign},2}$)</td>
+              </tr>
+              <tr>
+                <td><strong>L3</strong></td>
+                <td>Hours–Days</td>
+                <td>Hippocampal–cortical replay &amp; limbic</td>
+                <td>Cortisol / Circadian</td>
+                <td>Narrative maintenance ($\Pi_3, \theta_3, \tau_{\text{ign},3}$)</td>
+              </tr>
+              <tr>
+                <td><strong>L4</strong></td>
+                <td>Months–Years ($\sim 3.15 \times 10^{10}\text{ ms}$)</td>
+                <td>Default Mode Network &amp; HPA axis</td>
+                <td>Ultra-slow neuroendocrine</td>
+                <td>Identity priors ($\Pi_4, \theta_4, \tau_{\text{ign},4}$)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Level count relation: $L = \lfloor \log(\tau_{\max} / \tau_{\min}) / \log(k) \rfloor + 1$ with geometric timescale spacing $k > 1$.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. Cross-Level Dynamics, Coupling &amp; 1/f Derivation</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec3" class="collapsible-content hidden">
+          <h3>3.1–3.3 Feedback Loops, Temporal Cycles &amp; Phase–Amplitude Coupling</h3>
+          <p>Slow oscillations (delta, theta) modulate faster gamma amplitude via phase–amplitude coupling (PAC), implementing top-down contextual priors ($\kappa_{\text{down}}$) and bottom-up error propagation ($\kappa_{\text{up}}$).</p>
+          <h3>3.4 Formal Cross-Level Coupling Equations</h3>
+          <blockquote>
+            $$ \frac{d\theta_k}{dt} = -\frac{\theta_k - \theta_k^*}{\tau_{\theta,k}} + \kappa_{k,k+1}(\theta_{k+1} - \theta_{k+1}^*) + \beta_k S_k + \eta_k \text{NE}_k(t) $$
+          </blockquote>
+          <h3>Power Spectral Density — Emergent $1/f^\beta$ Structure</h3>
+          <blockquote>
+            $$ S_\theta(f) = \sum_{\ell=1}^{4} \frac{\sigma_\ell^2 \tau_\ell^2}{1 + (2\pi f \tau_\ell)^2} $$
+          </blockquote>
+          <p>Superposition of geometrically spaced Lorentzians predicts broadband $H \approx 0.85\text{--}0.95$ (and $H \approx 0.65\text{--}0.75$ when EEG envelope sampling is restricted to L0–L2) with an aperiodic knee crossover at $\sim 3.2\text{ Hz}$.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4–5. Computational Psychiatry &amp; Protocol 7 (DoC)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec4" class="collapsible-content hidden">
+          <ul>
+            <li><strong>Major Depressive Disorder (MDD):</strong> Global threshold elevation ($\theta_k \uparrow$) paired with blunted interoceptive precision ($\Pi^i_{\text{eff}} \downarrow$).</li>
+            <li><strong>Schizophrenia:</strong> Aberrant Level-1 precision weighting combined with unstable Level-3 narrative thresholds (COMT Val158Met pathway).</li>
+            <li><strong>Disorders of Consciousness (Protocol 7, $N = 110$):</strong> Level-specific dissociations indexed jointly by PCI and HEP (exploratory target $\text{AUC} \ge 0.80$, minimum detectable $\text{AUC} \ge 0.75$, $\Delta R^2 \ge 0.05$).</li>
+          </ul>
+          <p><strong>Modular Parameter Estimation:</strong> Pre-registered recovery gate ($\ge 80\%$ recovery across 500 synthetic datasets) precedes patient inference.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Discussion &amp; Speculative Extensions</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec5" class="collapsible-content hidden">
+          <h3>6.1 Relation to Existing Multi-Scale Theories</h3>
+          <p>Contrasts formal discrete ignition thresholds at every stratum against Dehaene's temporal hierarchy, IIT 3.0/4.0, Clark's active inference, and Hasson's temporal receptive windows.</p>
+          <h3>6.2 Implications for Artificial Intelligence</h3>
+          <p>Explains why disembodied digital architectures without metabolic scarcity or neuroendocrine cycles lack functional allostatic threshold regulation.</p>
+          <h3>6.3 Speculative Extensions (Forward Programme — Non-Core)</h3>
+          <p>
+            The following extensions are <strong>explicitly quarantined</strong> from APGI's falsifiable core. They represent hypotheses worth developing empirically but should not guide initial protocol design or theoretical validation. They rest on assumptions not yet empirically grounded within the APGI framework.
+          </p>
+          <h4>Language and Linguistic Scaffolding</h4>
+          <p>
+            Natural language may lower effective thresholds across L2–L3 strata by providing abstract symbols that compress prediction-error representations. Multilingual and deaf-signing cohorts could test whether linguistic scaffolding alters ignition dynamics in predictable ways. Early evidence (from aphasic stroke patients and native signers) is mixed, and no clean experimental dissociation exists yet.
+          </p>
+          <h4>Cross-Species Stratum Counts</h4>
+          <p>
+            If APGI's five-stratum hierarchy (L0–L4) reflects functional constraints rather than human-specific wiring, we predict:
+          </p>
+          <ul>
+            <li><strong>Non-human Primates (Macaques):</strong> L0–L3 (reflexive through short-term task integration); L4 (identity/social-hierarchy maintenance) is emergent but possibly subserved by hippocampal-amygdalar rather than default-mode circuits.</li>
+            <li><strong>Rodents and Birds:</strong> L0–L2 only (reflex to attention/task); no clear L3 (narrative consolidation); L4 (if present) possibly via episodic memory systems of intermediate timescale.</li>
+            <li><strong>Octopoda and Cephalopods:</strong> Distributed nervousness may implement L1 equivalents in peripheral ganglia without higher-stratum integration, predicting fragmented consciousness or absent global workspace.</li>
+          </ul>
+          <p>
+            These predictions remain open and require comparative neuroanatomy and electrophysiology, not falsifiable from APGI alone.
+          </p>
+          <h4>Precision Psychiatry and RCT Roadmap (5–10 Year Programme)</h4>
+          <p>
+            If Protocols 0–4 succeed, L2–L3 dysregulation should map onto specific psychiatric phenotypes, suggesting new biomarker-guided interventions:
+          </p>
+          <ul>
+            <li><strong>Major Depressive Disorder (MDD):</strong> High L2/L3 baseline thresholds ($\theta_{k} \uparrow$) + blunted interoceptive precision ($\Pi^i_{\text{eff}} \downarrow$) → Prediction: Cholinergic agonists (nicotine patches, varenicline) lower $\theta_2$ and may improve mood faster than 2–4 week SSRIs. RCT: $N=400$, 8-week randomized active control, PCI + HEP as co-primary outcomes.</li>
+            <li><strong>Schizophrenia:</strong> Level-1 precision dysregulation (inappropriate sensory gating) + Level-3 narrative instability (dopamine D2 pathway via COMT Val158Met) → Prediction: First-generation antipsychotics (dopamine D2 blockade) stabilize L3 thresholds but worsen L1 filtering. Atypicals with less striatal penetration may spare L1. RCT: $N=250$, computational metrics from naturalistic video-watching + resting EEG.</li>
+            <li><strong>Generalized Anxiety Disorder (GAD):</strong> Lowered thresholds across L1–L3 ($\theta_k \downarrow$) due to noradrenergic hyperactivity → Prediction: α2A-adrenergic agonists (guanfacine, lofexidine) selectively raise $\theta_t$ without sedation. RCT: $N=300$, 12-week open-label then blinded, AX-CPT + ambulatory EEG.</li>
+          </ul>
+          <p>
+            These are research propositions, not clinical recommendations. Validation requires multi-site enrollment, pre-registered outcomes, and 24-month follow-up.
+          </p>
+          <h4>Educational and Cognitive-Enhancement Applications</h4>
+          <p>
+            If the precision-weighting system is learnable, deliberate training (e.g., interoceptive mindfulness, predictive-inference games, metacognitive feedback) might raise $\Pi^i_{\text{eff}}$ or $\Pi^e$, thereby lowering effective thresholds and improving conscious access to attention-demanding tasks. Early evidence from contemplative training (n.b., not yet formalized as an APGI hypothesis) shows changes in PCI and HEP, but causality and mechanism remain unclear.
+          </p>
+          <h4>Artificial Systems and Digital Consciousness</h4>
+          <p>
+            Large language models and transformer architectures lack three key APGI ingredients: (1) metabolic scarcity (compute is cheap; there is no evolutionary pressure toward thresholding), (2) interoceptive channels (no body or homeostatic loops), and (3) neuroendocrine meta-learning (no allostatic regulation of parameters over hours–days–years). We predict digital systems will not exhibit conscious-access properties—including report-congruence, phenomenal binding, and metacognitive calibration—until these constraints are engineered. This does not prove digital consciousness is impossible, but it suggests current architectures miss essential computational features.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 4: TIERS, BRIDGES AND BENCHMARKS (EPISTEMIC ARCHITECTURE)       -->
+    <!-- ===================================================================== -->
+    <div id="paper4" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 4: Tiers, Bridges and Benchmarks</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper4', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper4', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Methodological Purpose</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p4-abstract" class="collapsible-content">
+          <p>
+            Consciousness science suffers from chronic tier-confusion: conflating thermodynamic dissipation, information-theoretic capacity, and algorithmic dynamics without quantitative bridge principles. Extending David Marr's (1982) levels of analysis, we formalize a three-tier epistemic architecture, twenty methodological standards, and a seven-criterion scoring rubric applied impartially to GNWT, IIT, PP/FEP, RPT, and APGI itself.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1–2. Extending Marr &amp; The Twenty Methodological Standards</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec1" class="collapsible-content hidden">
+          <p>
+            Inverts Marr's ordering into a physical-to-computational constraint hierarchy: <strong>Tier 1 (Thermodynamic)</strong> $\leftarrow$ <strong>Tier 2 (Information-Theoretic)</strong> $\leftarrow$ <strong>Tier 3 (Computational/Algorithmic)</strong>. Consolidates 20 methodological standards across mechanism (1–8), ontology (9–12), and empirical scope (13–20).
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. The Three-Tier Epistemic Architecture &amp; Bridge Principles</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec3" class="collapsible-content hidden">
+          <h3>3.1 Canonical Tier &amp; Axis Conventions</h3>
+          <ul>
+            <li><strong>Epistemic Tiers:</strong> Tier 1 (Joules/ATP), Tier 2 (Bits/Nats), Tier 3 ($\varepsilon, \Pi, F, d', \text{AUC}$).</li>
+            <li><strong>Orthogonal Temporal Strata:</strong> L0–L4 (never labeled "Tier").</li>
+            <li><strong>Phenomenal Boundary:</strong> Labeled $\Phi$-boundary (explicitly outside Tiers 1–3; never "Tier 4").</li>
+            <li><strong>Falsification Severity:</strong> Severity A (framework-disconfirming), B (revision-requiring), C (peripheral).</li>
+          </ul>
+          <h3>3.2–3.3 Open Conjectures Register &amp; Downward Bridges</h3>
+          <p>
+            Only downward bridges are defined: <strong>BP(Tier 3 $\to$ Tier 2)</strong> (Approximate-Inference Bridge: variational $F \to$ mutual information, pending bit-count-fixing) and <strong>BP(Tier 2 $\to$ Tier 1)</strong> ($\kappa$ overhead parameter, bounded below by the Landauer consistency floor $E_{\min} \ge N_{\text{erase}} k_B T \ln 2$). Upward bridges (1$\to$2, 2$\to$3) are deliberately unspecified.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4–5. Disambiguation of Core Constructs &amp; 7-Criterion Rubric</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec4" class="collapsible-content hidden">
+          <p>
+            <strong>Disambiguation:</strong> Separates variational free energy $F$ (nats, Tier 3) from thermodynamic free energy $G$ (joules, Tier 1), and defines tier-specific "efficiency" (J/bit at Tier 1; nats/precision at Tier 2; $\Delta\varepsilon$/cycle at Tier 3).
+          </p>
+          <p>
+            <strong>Seven-Criterion Rubric (C1–C7):</strong> C1 Tier Transparency, C2 Bridge Principles, C3 Quantitative Benchmarks, C4 Falsification Conditions, C5 Alternative Comparison, C6 Evolutionary Plausibility, C7 Causal Roadmap.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Comparative Audits of Major Frameworks (Table 7)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec6" class="collapsible-content hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>GNWT</th>
+                <th>IIT 3.0 / 4.0</th>
+                <th>PP / FEP</th>
+                <th>APGI (Self-Audit)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 3 (Computational)</strong></td>
+                <td>Strong (ignition, P3b)</td>
+                <td>Underdeveloped</td>
+                <td>Strong (PE, precision)</td>
+                <td>Strong ($\Pi \cdot |\varepsilon| > \theta_t$)</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2 (Information)</strong></td>
+                <td>Unaddressed</td>
+                <td>Intractable at bio-scale ($\Phi$)</td>
+                <td>Partial (variational $\to$ MI)</td>
+                <td>Partial (~40 bits/s; MI pending)</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 1 (Thermodynamic)</strong></td>
+                <td>Weak (qualitative)</td>
+                <td>Speculative</td>
+                <td>Conflated ($F$ vs. $G$)</td>
+                <td>Grounded, unmeasured</td>
+              </tr>
+              <tr>
+                <td><strong>Bridge 3$\to$2</strong></td>
+                <td>Absent</td>
+                <td>Absent</td>
+                <td>Partial (math-derived)</td>
+                <td>Partial (Approx. Inference)</td>
+              </tr>
+              <tr>
+                <td><strong>Bridge 2$\to$1</strong></td>
+                <td>Absent</td>
+                <td>Absent</td>
+                <td>Absent</td>
+                <td>Specified ($\kappa$), unmeasured</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Falsification Gap</strong></td>
+                <td>Threshold mechanism unspecified</td>
+                <td>$\Phi$ uncomputable in vivo</td>
+                <td>No conscious-access gate</td>
+                <td>$\kappa$ (ATP/bit) unmeasured</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="chart-container">
+            <canvas id="auditChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec7" role="button" tabindex="0" aria-expanded="false">
+          <h2>7. Self-Application: APGI Audit &amp; 12 Falsifiable Predictions (P1–P12)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec7" class="collapsible-content hidden">
+          <ul>
+            <li><span class="badge">Tier 3 (P1–P4)</span> Nicotinic agonist lowers $\theta_t$ (P1); Near-threshold AC1 critical slowing (P2); 200–300 ms frontoparietal TMS abolishes report while sparing priming (P3); Single-trial $S_t > \theta_t$ decoding $\text{AUC} \ge 0.80$ (P4).</li>
+            <li><span class="badge">Tier 2 (P5–P8)</span> Attentional cueing $\Delta\text{MI} \ge 1\text{ bit}$ (P5); Conscious bandwidth asymptote $30\text{--}50\text{ bits/s}$ (P6); $\theta_t$ within 2 SD of Neyman–Pearson optimum (P7); Interoceptive $\text{TE} > \text{exteroceptive TE}$ by $\ge 0.05\text{ bits/trial}$ (P8).</li>
+            <li><span class="badge">Tier 1 (P9–P12)</span> Ignition $\Delta\text{CMRO}_2/\text{glucose} \ge 10\%$ (P9); Threshold-gated $\ge 20\%$ lower energy cost vs. continuous (P10); Metabolic depletion elevates $\theta_t \ge 0.3\text{ SD}$ (P11); Single-ignition cost $\kappa \ge 100\text{ ATP/bit}$ above Landauer limit (P12).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec8" role="button" tabindex="0" aria-expanded="false">
+          <h2>8–9. Discussion, Blinded External Validation &amp; Conclusion</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec8" class="collapsible-content hidden">
+          <p>
+            Establishes the three-tier architecture as a theory-neutral methodological infrastructure. Identifies single-trial thermodynamic measurement ($^{31}\text{P-MRS}$ and two-photon mitochondrial imaging) as the priority instrument for resolving the shared Tier-1 measurement gap across all consciousness frameworks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // --- Tab Switching Across Papers 1–4 ---
+      const paperTabs = document.querySelectorAll(".paper-tab");
+      const paperViews = document.querySelectorAll(".paper-view");
+
+      paperTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const targetPaper = tab.getAttribute("data-paper");
+
+          paperTabs.forEach(t => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+
+          paperViews.forEach(view => {
+            view.classList.toggle("active", view.id === targetPaper);
+          });
+
+          // Re-typeset MathJax when switching tabs if needed
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+          }
+        });
+      });
+
+      // --- Collapsible Sections Logic ---
+      const sectionHeaders = document.querySelectorAll(".section-header");
+
+      function setSectionState(header, expand) {
+        const targetId = header.getAttribute("data-target");
+        const targetElement = document.getElementById(targetId);
+        const icon = header.querySelector(".toggle-button i");
+        if (!targetElement) return;
+
+        if (expand) {
+          targetElement.classList.remove("hidden");
+          header.setAttribute("aria-expanded", "true");
+          icon.className = "fas fa-minus";
+        } else {
+          targetElement.classList.add("hidden");
+          header.setAttribute("aria-expanded", "false");
+          icon.className = "fas fa-plus";
+        }
+      }
+
+      sectionHeaders.forEach(header => {
+        header.addEventListener("click", () => {
+          const targetId = header.getAttribute("data-target");
+          const targetElement = document.getElementById(targetId);
+          const isHidden = targetElement.classList.contains("hidden");
+          setSectionState(header, isHidden);
+        });
+
+        header.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            header.click();
+          }
+        });
+      });
+
+      // Global helper for Expand All / Collapse All buttons
+      window.toggleAllInPaper = function (paperId, expand) {
+        const container = document.getElementById(paperId);
+        if (!container) return;
+        const headers = container.querySelectorAll(".section-header");
+        headers.forEach(h => setSectionState(h, expand));
+      };
+
+      // --- Paper 4 Comparative Audit Chart (Figure 2 Representation) ---
+      const auditCanvas = document.getElementById("auditChart");
+      if (auditCanvas) {
+        const ctx = auditCanvas.getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: [
+              "C1 Transparency",
+              "C2 Bridges",
+              "C3 Benchmarks",
+              "C4 Falsification",
+              "C5 Alternatives",
+              "C6 Evolution",
+              "C7 Causal Path"
+            ],
+            datasets: [
+              {
+                label: "GNWT",
+                data: [1.6, 1.5, 1.4, 1.2, 1.6, 1.6, 1.2],
+                backgroundColor: "#2563eb"
+              },
+              {
+                label: "IIT 3.0",
+                data: [1.2, 0.0, 0.7, 0.6, 1.0, 1.0, 0.0],
+                backgroundColor: "#16a34a"
+              },
+              {
+                label: "PP / FEP",
+                data: [1.6, 1.2, 1.1, 1.1, 1.5, 1.3, 1.0],
+                backgroundColor: "#dc2626"
+              },
+              {
+                label: "APGI (Self-Audit)",
+                data: [1.8, 1.6, 1.2, 1.5, 1.7, 1.6, 1.2],
+                backgroundColor: "#111111"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+                labels: { font: { family: "'Inter', sans-serif", size: 11 } }
+              },
+              title: {
+                display: true,
+                text: "Comparative Rubric Scores Across Frameworks (0–2 Scale)",
+                font: { family: "'Inter', sans-serif", size: 12, weight: "bold" }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 2.0,
+                ticks: { stepSize: 0.5 }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

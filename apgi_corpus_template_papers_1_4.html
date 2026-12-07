@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APGI Series Corpus: Complete Integrated Manuscript Edition (Papers 1–4)</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --paper-bg: #ffffff;
+      --main-text: #1a1a1a;
+      --muted-text: #4a5568;
+      --border-color: #111111;
+      --subtle-border: #dbdbdb;
+      --link-color: #0044cc;
+      --header-bg: #f1f3f5;
+      --accent-bg: #e9ecef;
+      --font-primary: 'Inter', sans-serif;
+      --font-secondary: 'Georgia', serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      background-color: var(--bg-color);
+      color: var(--main-text);
+      font-family: var(--font-secondary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 2.5rem;
+      box-sizing: border-box;
+      border: 1px solid var(--subtle-border);
+      background-color: var(--paper-bg);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .header {
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .series-tag {
+      font-family: var(--font-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-text);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .header h1 {
+      font-family: var(--font-primary);
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem 0;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .authors {
+      font-family: var(--font-secondary);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--muted-text);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .meta-links {
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .meta-links a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    /* Paper Selector Tabs */
+    .paper-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .paper-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .paper-tab {
+      background: var(--header-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 0.5rem;
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--main-text);
+    }
+
+    .paper-tab:hover {
+      background: var(--accent-bg);
+    }
+
+    .paper-tab.active {
+      background: var(--border-color);
+      color: var(--paper-bg);
+    }
+
+    .paper-tab span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Section Controls */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-primary);
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .paper-title-banner {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--main-text);
+    }
+
+    .control-btns button {
+      background: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .control-btns button:hover {
+      background: var(--header-bg);
+    }
+
+    .paper-view {
+      display: none;
+    }
+
+    .paper-view.active {
+      display: block;
+    }
+
+    /* Collapsible Sections */
+    .section {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--paper-bg);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      background-color: var(--header-bg);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .section-header:hover, .section-header:focus {
+      background-color: var(--accent-bg);
+      outline: none;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .toggle-button {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--paper-bg);
+      border: 1px solid var(--border-color);
+      color: var(--main-text);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .collapsible-content {
+      max-height: none;
+      overflow: visible;
+      box-sizing: border-box;
+      padding: 1.5rem;
+    }
+
+    .collapsible-content.hidden {
+      display: none;
+    }
+
+    .collapsible-content p, .collapsible-content li {
+      font-size: 1.01rem;
+      line-height: 1.72;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    .collapsible-content h3 {
+      font-family: var(--font-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.75rem 0 0.65rem 0;
+      border-bottom: 1px solid var(--subtle-border);
+      padding-bottom: 0.3rem;
+    }
+
+    .collapsible-content h4 {
+      font-family: var(--font-primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-style: italic;
+      margin: 1.25rem 0 0.5rem 0;
+      color: var(--muted-text);
+    }
+
+    .collapsible-content blockquote {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--header-bg);
+      border-left: 4px solid var(--border-color);
+      font-size: 1.02rem;
+      overflow-x: auto;
+    }
+
+    .callout-box {
+      border: 1px solid var(--border-color);
+      background: #fafafa;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-secondary);
+      font-size: 0.96rem;
+      margin: 1.25rem 0;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-primary);
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.6rem;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    th {
+      background-color: var(--header-bg);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--border-color);
+      background: var(--header-bg);
+      margin-right: 4px;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
+      margin-top: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .figure-caption {
+      font-family: var(--font-primary);
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem;
+      background: var(--header-bg);
+      border-left: 3px solid var(--border-color);
+    }
+
+    .ref-list p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      padding-left: 1.5rem;
+      text-indent: -1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .glossary-term {
+      font-family: var(--font-primary);
+      font-weight: 700;
+      margin-top: 0.85rem;
+      margin-bottom: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="series-tag">Allostatic Precision-Gated Ignition (APGI) Series Corpus &bull; Complete Archive</span>
+      <h1>Unified Manuscript Architecture: Papers 1–4</h1>
+      <p class="authors">Dimitry Pesochin</p>
+      <div class="meta-links">
+        Independent Researcher, New York City, USA &bull; dimitry@apgiframework.com &bull; ORCID: 0009-0005-0328-2896<br/>
+        License: CC BY 4.0 &bull; OSF Project: <a href="https://osf.io/t5hcq" target="_blank">osf.io/t5hcq</a> &bull; Preregistration: <a href="https://osf.io/yk29g" target="_blank">osf.io/yk29g</a> &bull; Zenodo DOI: 10.5281/zenodo.21632263
+      </div>
+    </div>
+
+    <!-- Navigation across Papers 1 to 4 -->
+    <div class="paper-nav" role="tablist">
+      <button class="paper-tab active" data-paper="paper1" role="tab" aria-selected="true">
+        PAPER 1: FRAMEWORK
+        <span>Thresholds Make Consciousness Selective</span>
+      </button>
+      <button class="paper-tab" data-paper="paper2" role="tab" aria-selected="false">
+        PAPER 2: SUBSTRATE
+        <span>The Cortex Computes Like Water</span>
+      </button>
+      <button class="paper-tab" data-paper="paper3" role="tab" aria-selected="false">
+        PAPER 3: MULTI-SCALE
+        <span>Consciousness Nests Across Time</span>
+      </button>
+      <button class="paper-tab" data-paper="paper4" role="tab" aria-selected="false">
+        PAPER 4: EPISTEMIC
+        <span>Tiers, Bridges &amp; Benchmarks</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 1: THRESHOLDS MAKE CONSCIOUSNESS SELECTIVE (CORE FRAMEWORK)     -->
+    <!-- ===================================================================== -->
+    <div id="paper1" class="paper-view active">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 1: Thresholds Make Consciousness Selective (v1.1)</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper1', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper1', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Metadata</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p1-abstract" class="collapsible-content">
+          <p><strong>Full Title:</strong> Thresholds Make Consciousness Selective: Allostatic Precision-Gated Ignition via Predictive Processing and Interoceptive Integration</p>
+          <p><strong>Version &amp; Series Status:</strong> Version 1.1 &middot; October 22, 2026 &middot; First article in the APGI series. Companion papers: <em>The Cortex Computes Like Water</em> (Pesochin, 2026h), <em>Consciousness Nests Across Time</em> (Pesochin, 2026g) and <em>Tiers, Bridges and Benchmarks</em> (Pesochin, 2026i) are submitted for publication.</p>
+          <p>
+            What determines which contents gain conscious access? Conscious access is selective and metabolically costly: most neural processing never reaches global awareness, yet existing theories do not specify the allostatic selection rule proposed here. We introduce <strong>Allostatic Precision-Gated Ignition (APGI)</strong>, a computationally explicit theory of access consciousness built on two claims. First, conscious access is a discrete, all-or-none threshold crossing rather than a graded transition: it occurs when accumulated precision-weighted surprise $S_t = \Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}}$ crosses a threshold $\theta_t$, probabilistically near threshold and deterministically in the steep-sigmoid limit ($\gamma_{\text{sig}} \to \infty$). Second, $\theta_t$ is allostatically regulated, pre-set by metabolic cost, information value, circadian phase and neuromodulatory state. Around these commitments APGI integrates four established traditions (the Free Energy Principle, Global Neuronal Workspace Theory, interoceptive inference and somatic-marker theory) and adds a bodily-context mechanism: interoceptive precision carries a somatic-marker gain, $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$, hypothesized to act through a prefrontal–insular disinhibition circuit. APGI yields tier-annotated, falsifiable predictions that separate it from integrated-information, global-workspace and generic predictive-processing accounts, each testable with existing methods: a near-threshold test of the registered Weibull shape parameter on linear contrast; cardiac-phase modulation of detection; and the heartbeat-evoked potential as a trial-by-trial proxy for precision-weighted interoceptive error, validated against independent precision indices before confirmatory use. A thermodynamic bridge parameter $\kappa$, the ATP expenditure per bit of ignition-event information, is specified but left uncalibrated, with a stated calibration route and retirement rule. APGI addresses access consciousness only; phenomenal experience lies outside its scope.
+          </p>
+          <p><strong>Keywords:</strong> consciousness; access consciousness; predictive processing; global workspace; interoception; free energy principle; somatic markers; neural ignition</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec1" class="collapsible-content hidden">
+          <p>
+            The human brain performs on the order of $10^{14}$ synaptic operations per second (Attwell and Laughlin, 2001; Lennie, 2003), yet only a fraction of this processing enters subjective awareness. This selectivity is the defining computational puzzle of conscious access: by what principle does the brain decide that one signal warrants reportable, memorable, actionable global broadcast while countless others are processed unconsciously? Our answer is that consciousness does not observe the brain's activity but selects from it, at a metabolic cost.
+          </p>
+          <p>
+            Existing frameworks each illuminate part of this selectivity, but none formally specifies the selection rule. The Free Energy Principle explains surprise minimization but not when a prediction error earns broadcast; interoceptive inference does not formalize how visceral signals enter the access competition; somatic-marker theory lacks a precision-weighting formalism. Global Neuronal Workspace Theory provides an architecture for selective broadcast. The Cogitate adversarial collaboration reported results that its authors framed as challenges to that theory, including a missing prefrontal offset response and limited prefrontal decoding of some content attributes (Cogitate Consortium et al., 2025); workspace proponents dispute both framings (Naccache et al., 2025). These findings motivate more explicit accounts of access conditions. They do not identify precision weighting or allostatic threshold regulation as the underlying mechanism.
+          </p>
+          <p>
+            Together, these theories leave three explanatory gaps. The <strong>Computational Gap</strong>: without a normative cost–benefit criterion, the field cannot explain why emotionally salient stimuli reliably outperform neutral ones at perceptual thresholds, an advantage documented across attentional blink, near-threshold masking and visual search (Anderson, 2005; Öhman et al., 2001). The <strong>Embodied Gap</strong>: although interoceptive dysfunction predicts altered awareness in autism, anxiety and depersonalization (Khalsa et al., 2018), the cited frameworks do not specify APGI’s particular coupling of bodily signals to its allostatic access threshold. The <strong>Energetic-Specificity Gap</strong>: if consciousness is metabolically expensive, a theory must explain why it is selective rather than continuous. Anesthesia titrated to unresponsiveness cuts cerebral glucose metabolism by $\sim 30\text{--}50\%$ (Alkire et al., 2008), yet substantial metabolism remains; global ignition incurs a marginal cost above that baseline, and the cited frameworks do not specify a rule that decides when the price is worth paying. Integrative work (Seth and Friston, 2016; Safron, 2020) has begun to bridge these gaps but does not formalize how bodily signals bias the access threshold itself.
+          </p>
+          <p>
+            Allostatic Precision-Gated Ignition (APGI) is our proposed solution, and it makes two claims that are its own. First, conscious access is a discrete, all-or-none threshold crossing rather than a graded transition: its probability rises steeply as the accumulated precision-weighted signal of exteroceptive and interoceptive prediction errors $S_t = \Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}}$ approaches and crosses a threshold $\theta_t$. Second, $\theta_t$ is allostatically regulated: metabolic cost, information value, circadian phase and neuromodulatory state pre-adjust it. The cost of consciousness therefore falls under the same anticipatory control as any other physiological investment. Everything else APGI uses (predictive coding, precision weighting, global broadcast, interoceptive inference, criticality, active inference) is inherited scaffolding, and every contrast we draw with rival accounts rests on these two commitments, together with the interoceptive-precision and somatic-marker terms whose falsifiers §5.1 registers separately.
+          </p>
+          <p>
+            Two further moves, neither a separate novelty claim, make the framework embodied and thermodynamically bounded: a somatic-marker gain on interoceptive precision, $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$, hypothesized to act through a $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+$ disinhibition pathway; and a thermodynamic bridge parameter $\kappa$, the ATP cost of one bit of ignition-event information, specified but uncalibrated (§4.6) and not relied on by the falsification battery.
+          </p>
+          <p>
+            APGI addresses access consciousness (globally available information that supports report and action) only. This restricted scope is deliberate: it yields a tractable, falsifiable framework engaging what Chalmers (1995) called the easy problems. Sections 2–4 reconstruct the precursor traditions, present the architecture and formalize it, mapping each formal term to a candidate neural substrate; Section 5 states the falsifiable predictions; Section 6 compares rival theories and states scope and limitations.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Background and Theoretical Foundations</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec2" class="collapsible-content hidden">
+          <p>APGI does not replace the Free Energy Principle, Global Neuronal Workspace Theory, interoceptive inference or somatic-marker theory; it formalizes where each leaves a load-bearing gap and integrates the four into a single ignition criterion (Table 1).</p>
+
+          <h3>2.1 The Free Energy Principle and Active Inference</h3>
+          <p>
+            The Free Energy Principle holds that living systems persist by minimizing variational free energy, an information-theoretic upper bound on surprise, through hierarchical generative models of their sensory environment (Friston, 2010). Throughout, free energy denotes this variational quantity in nats, not the thermodynamic Gibbs or Helmholtz potential; efficiency claims therefore operate at the computational tier (Tier 3) unless connected to the thermodynamic tier (Tier 1) through an empirically calibrated energy–information relation (§4.6). Rather than treating variational free energy as a neural observable (Colombo and Wright, 2021), APGI uses the principle as a normative scaffold, operationalized through z-scored prediction errors and candidate precision indices whose mapping to precision is itself tested (§5.2).
+          </p>
+          <p>
+            Active inference minimizes free energy through perception (updating beliefs) and action (sampling observations that fulfill predictions); the “dark room” failure mode is avoided because systems minimize expected free energy, integrating epistemic and pragmatic value. The principle applies equally to interoception: interoceptive prediction errors ($\varepsilon^i$) signal deviations in homeostatic variables, and precision weighting ($\Pi = 1/\sigma^2_\varepsilon$) marks reliable signals that dominate inference. Neurobiologically, precision is thought to be implemented by gain modulation, with acetylcholine and norepinephrine adjusting the signal-to-noise ratio of prediction-error units.
+          </p>
+          <p>
+            What the principle does not specify is when a precision-weighted prediction error earns global broadcast. The principle therefore lacks (i) a “why now?” mechanism for global access, (ii) a principled rule for prioritizing allostatically significant errors and (iii) any asymmetric treatment of interoceptive versus exteroceptive precision. The principle is a computational-level account in Marr's (1982) sense. That sense differs from the epistemic Tier 3, which §5 defines and which also carries the label “computational”: Tier 3 classifies a claim's evidentiary currency, not its level of analysis. APGI is a mechanistic hypothesis that does not follow from the principle and requires independent biological justification.
+          </p>
+
+          <h3>2.2 Global Neuronal Workspace Theory</h3>
+          <p>
+            Global Neuronal Workspace Theory holds that conscious access occurs when information is broadcast through frontoparietal–thalamic loops in a nonlinear, quasi-all-or-none transition termed ignition (Dehaene and Changeux, 2011; Mashour et al., 2020). The architecture comprises local processors, workspace neurons (long-range pyramidal cells in prefrontal and parietal cortex) and an ignition threshold above which recurrent amplification triggers broadcast. Signatures include sustained frontoparietal firing, long-range synchronization and the P3b, conventionally at $250\text{--}500\text{ ms}$ post-stimulus and earlier for salient stimuli. APGI interprets this variability as a difference in accumulation rate rather than in threshold: salient stimuli accumulate precision-weighted surprise faster and cross $\theta_t$ earlier (accumulation time constant $\tau_S \approx 200\text{--}500\text{ ms}$).
+          </p>
+          <p>
+            The Cogitate adversarial collaboration constrains candidate implementations of conscious access (Cogitate Consortium et al., 2025). It used clearly visible stimuli, so it tested content representation and maintenance, not the transition between unseen and seen stimuli where APGI’s threshold operates. Its results supported some predicted response patterns, including transient onset responses, and challenged the preregistered prefrontal offset profile, aspects of prefrontal content decoding, and sustained posterior synchrony. Workspace proponents argue that offset ignition is predicted only under attention to the offset (Naccache et al., 2025). APGI is compatible with selected findings but was not directly tested. Temporal overlap between onset responses and APGI’s ignition window does not establish discrete threshold crossing, precision-dependent selection, or allostatic regulation. APGI must predict these observations through a specified measurement model and outperform matched alternatives before the findings can support its additional commitments.
+          </p>
+
+          <h3>2.3 Interoceptive Processing and Homeostatic Monitoring</h3>
+          <p>
+            Interoceptive inference extends predictive processing to visceral states (Seth and Friston, 2016; Craig, 2002). Interoceptive prediction errors signal deviations from setpoints, and interoceptive precision $\Pi^i$ modulates the weight those errors carry in the competition for access. On the APGI account, prediction errors about homeostatic variables can trigger awareness before physiological failure, not after.
+          </p>
+          <p>
+            Consciousness is not reducible to interoception: exteroceptive content dominates during stable homeostasis, and alexithymia (impaired emotional awareness with preserved perceptual consciousness; Herbert et al., 2011) is consistent with reduced $\Pi^i$ or impaired somatic-marker learning. Heightened autonomic arousal during stress is hypothesized to raise $\Pi^i$, shifting content toward bodily signals.
+          </p>
+          <h4>2.3.1 The interoceptive paradox: selectivity within bodily awareness</h4>
+          <p>
+            If interoceptive precision grants privileged access, why do most homeostatic processes remain unconscious? APGI's answer is a precision hierarchy. Chronic regulation (kidney filtration, liver metabolism) is hypothesized to operate via well-predicted signals with small $|\varepsilon^i|$ and low $\Pi^i$ that rarely cross $\theta_t$; $\Pi^i$ for these channels has not been independently measured, so this is an illustration of the framework, not evidence for it. Phasic threats (breathlessness, pain, hunger) generate large, precise errors that reliably ignite; learned threats acquire precision through $M(c,a)$ conditioning. Heartbeat-detection accuracy, a candidate precision proxy, is associated with emotional awareness, although accuracy and metacognitive interoceptive awareness dissociate (Garfinkel et al., 2015; Critchley and Garfinkel, 2017).
+          </p>
+
+          <h3>2.4 Somatic Markers and Embodied Value</h3>
+          <p>
+            Damasio's somatic-marker hypothesis (1996) holds that vmPFC, insula and amygdala encode learned context–action–body associations that guide decisions (Naqvi and Bechara, 2009). We propose (as a functional hypothesis, not an established claim) that somatic markers bias not only post-perceptual choice but perceptual ignition itself, so that survival-relevant errors are preferentially licensed to incur the cost of global awareness. Evidence for this extension from decision bias to perception is at present indirect, resting on the action-orientation of perception (Cisek and Kalaska, 2010); Protocols 1 and 3 test it. Within predictive processing these associations take the form $M(c,a)$: a mapping from (context $c$, action $a$) to expected interoceptive outcome, signed by allostatic significance: positive for threatening, avoidance-relevant outcomes and negative for safe or appetitive ones. Retrieving a strongly positive $M(c,a)$ for action $a$ in context $c$ increases interoceptive precision $\Pi^i$, amplifying bodily signals and biasing selection away from that option. This modifies the expected free energy: $\text{EFE}'(a) = \text{EFE}(a) + \beta_{\text{SM}}\cdot M(c,a)$, where $\beta_{\text{SM}}$ is an individual-difference parameter quantifying somatic influence (identifiability against $\Pi^i$: §4.3). The hypothesis predicts decision bias but supplies no mechanism by which somatically amplified signals enter the competition for broadcast. APGI proposes one: a candidate $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+$ disinhibition pathway grounding $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$, which turns somatic bias into a precision-weighting mechanism for access.
+          </p>
+
+          <h3>2.5 Allostatic Extensions of Predictive Processing</h3>
+          <p>
+            APGI's core computational contribution is that $\theta_t$ is allostatically regulated: it is pre-adjusted in anticipation of metabolic demand rather than only after depletion. This extends Sterling and Eyer's (1988) principle of allostasis (proactive recalibration of setpoints) to information selection, by analogy with anticipatory regulation of other costly resources; the analogy motivates the extension rather than establishing it. A homeostatic threshold adjusts only after metabolic cost has accumulated, whereas the allostatic $\theta_t$ pre-adjusts on the basis of predicted future load (estimated from circadian state, task demands and recent ignition history). The two rules generate different threshold trajectories under anticipated versus unanticipated cognitive loads matched for total expenditure, a predicted dissociation proposed as Prediction 4.D, currently exploratory (§5.6).
+          </p>
+
+          <h3>2.6 Synthesis: from theoretical gaps to APGI integration</h3>
+          <p>
+            The Free Energy Principle supplies the normative currency without an ignition mechanism; Global Neuronal Workspace Theory supplies the ignition architecture without a formal precision gate (§2.2); interoceptive inference and somatic-marker theory supply embodied content without a formal pathway into broadcast. APGI addresses these gaps through three integration moves, formalized in Section 4 and listed in Table 1: asymmetric interoceptive precision, a somatic-marker pathway into precision weighting, and a dynamic allostatic threshold. The uncalibrated $\kappa$ bridge (§4.6) is not an integration move. APGI claims no novelty for the components (each remains the contribution of its originators) but for the synthesis: a single, formally specified access criterion ($S_t > \theta_t$) that operationalizes the four traditions jointly and yields predictions none of them generates alone.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 1. Theoretical Frameworks, Explanatory Gaps and the APGI Integration</strong></caption>
+              <thead>
+                <tr>
+                  <th>Framework</th>
+                  <th>Core contribution</th>
+                  <th>Explanatory gap</th>
+                  <th>APGI resolution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Free Energy Principle</strong></td>
+                  <td>Normative scaffold for perception/action via variational inference</td>
+                  <td>No ignition mechanism; no dynamic threshold; no somatic-marker pathway</td>
+                  <td>$S_t$ as precision-weighted ignition criterion; $\theta_t$ ODE; $\Pi^i_{\text{eff}}$ asymmetry</td>
+                </tr>
+                <tr>
+                  <td><strong>Global Neuronal Workspace Theory</strong></td>
+                  <td>Ignition architecture; global broadcasting via L5 workspace neurons</td>
+                  <td>Threshold not formally regulated; no precision gate; no metabolic regulation</td>
+                  <td>$S_t > \theta_t$ gating criterion; $\theta_t$ regulated by $c_\theta$ and information value</td>
+                </tr>
+                <tr>
+                  <td><strong>Interoceptive inference</strong></td>
+                  <td>Visceral predictive coding; bodily hierarchy</td>
+                  <td>No integration with exteroceptive channel; no ignition criterion</td>
+                  <td>$S_t = \Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}}$ unifies channels in one criterion</td>
+                </tr>
+                <tr>
+                  <td><strong>Somatic markers</strong></td>
+                  <td>Bodily-state history modulates decisions</td>
+                  <td>No precision-weighting formalism; no neural-implementation pathway</td>
+                  <td>$\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$; $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+$ disinhibition</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. The APGI Framework</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec3" class="collapsible-content hidden">
+          <p>
+            APGI models conscious access as an allostatic control process: the brain broadcasts a signal when the cost of not updating its self-world model exceeds the metabolic expense of ignition. This cost–benefit reading follows from the two load-bearing claims of §1 taken together: the discrete gate decides whether a signal is broadcast, and the allostatic threshold sets its price. The three integration moves of §2.6 are restated below with their formal terms.
+          </p>
+          <h3>Three APGI integrations</h3>
+          <ol>
+            <li>
+              <strong>Free Energy Principle + interoceptive asymmetry:</strong> Predictive-processing formulations permit channel-specific precision; APGI's $\Pi^i_{\text{eff}}$ term adds an asymmetry between the channels: interoceptive precision is context-modulated via somatic-marker history:
+              $$\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$$
+            </li>
+            <li>
+              <strong>Somatic markers + precision weighting:</strong> The somatic-marker hypothesis predicts that bodily-state history influences decisions but offers no precision-weighting mechanism. APGI proposes a candidate circuit:
+              $$\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+ \to \text{L2/3 pyramidal disinhibition} \to \Pi^i_{\text{eff}}\text{ modulation}$$
+            </li>
+            <li>
+              <strong>Global Neuronal Workspace Theory + dynamic threshold:</strong> Workspace simulations typically implement the ignition threshold as a fixed architectural parameter, modulated by attention and vigilance but not formally regulated. APGI's $\theta_t$ ODE makes it a state variable governed by metabolic cost, information value and neuromodulatory state:
+              $$\frac{d\theta_t}{dt} = -\frac{\theta_t - \theta_0}{\tau_\theta} + c_\theta\cdot C_t - \Delta_{\text{info}}\cdot V_{\text{info},t} + \gamma_{\text{NE}}^\theta\cdot \text{NE}(t)$$
+            </li>
+          </ol>
+          <p>
+            One caution attaches to the anterior insula. Lesion network mapping, in which the insula recurs for unrelated conditions, maps any set of local changes (real, synthetic or random) onto the same nonspecific properties of one normative connectivity matrix (van den Heuvel et al., 2026). The corollary for the present account is a restriction, not a license: the insula's frequency in that literature is not evidence for APGI's assignment of interoceptive precision to it. Support would come from the trial-level HEP–aINS association of Protocol 0 (Pred 0.C) and the causal dissociation of companion Protocol 5, neither yet in hand.
+          </p>
+
+          <h3>3.1 Why this architecture is adequate</h3>
+          <p>
+            A theory of access consciousness must explain three properties: selectivity (which prediction errors are broadcast), rarity (why most processing remains local) and metabolic cost (why ignition is expensive). APGI treats them as three faces of one mechanism. Selectivity emerges from precision weighting: only large ($|\varepsilon|$), reliable ($\Pi$) errors compete. Rarity follows from the threshold barrier, which small or imprecise errors never reach. Cost is constitutive: threshold crossing is proposed to trigger sustained frontoparietal synchronization (an implementation hypothesis; §6.2), and task-evoked cognition raises glucose metabolism by the order of $5\%$ above ongoing resting cost, more in recruited networks (Jamadar et al., 2025); the cost of a single ignition event remains an indirect estimate (§4.6). Because $\theta_t$ is regulated by that anticipated cost, consciousness is deployed only when informational value justifies energetic expense.
+          </p>
+          <p>
+            Against neighboring theories, APGI's role is specific rather than competing. Integrated Information Theory, on one reading, characterizes the structure integrated during ignition; APGI proposes the threshold mechanism that triggers ignition. Generic predictive processing supplies hierarchical inference; APGI specifies when inferences cross into global broadcast. We register in advance that a reliable dissociation between high-integration states (indexed by a declared proxy) and reportable access would count as evidence against a common-mechanism reading, not as evidence of complementarity.
+          </p>
+
+          <h3>3.2 The “emergency broadcast” framing</h3>
+          <p>
+            The cost–benefit logic motivates a compact characterization of what access is for: ignition is reserved for prediction errors whose allostatic implications justify the cost of global update. Automatized routines drop out of awareness (Dehaene and Changeux, 2011); access correlates with large, unexpected prediction errors (den Ouden et al., 2012); interoceptive perturbations enter consciousness when homeostatic deviations are large (Craig, 2009); and consciousness enables the flexible recombination characteristic of novel problem-solving (Dehaene and Naccache, 2001). On the APGI reading, each is a case where not broadcasting would cost more than broadcasting. That comparison is not quantified here; the matched-rate efficiency test of Appendix E.5 is designed to check it.
+          </p>
+
+          <h3>3.3 Core components and processing pipeline</h3>
+          <p>
+            Four components (prediction errors, precision weights, somatic markers and the dynamic threshold) operate across a five-stage pipeline (Figure 1). Errors ($\varepsilon$) arise in modality-specific regions when input violates the active generative model; precision weights ($\Pi$) scale them by reliability through neuromodulatory gain control; somatic markers amplify interoceptive precision when learned context–outcome associations indicate allostatic relevance; the weighted errors accumulate as $S_t$; and when $S_t$ exceeds $\theta_t$, ignition triggers global broadcast. The stages are ordered by causal dependency, not by strict temporal succession: within a trial they overlap in time (Appendix C), and each stage operates in parallel across channels.
+          </p>
+          <div class="figure-caption">
+            <strong>Figure 1 (Schematic Architecture):</strong> APGI architecture: a five-stage pipeline in which modality-specific prediction errors ($\varepsilon^e$, $\varepsilon^i$) are precision-weighted ($\Pi^e$, $\Pi^i_{\text{eff}}$ via $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+$), accumulated as $S_t$, and broadcast through frontoparietal–thalamic workspace neurons once $S_t$ exceeds the dynamic threshold $\theta_t$.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4. Mathematical Formalization and Neural Implementation</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec4" class="collapsible-content hidden">
+          <p>APGI's formal core consists of three equations and four state variables, each presented with its candidate neural substrate. Symbols are defined in the Glossary.</p>
+
+          <h3>4.1 The three core APGI equations</h3>
+          <h4>4.1.1 Equation 1: Accumulated precision-weighted surprise</h4>
+          <blockquote>
+            $$ S_t = \Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}} \qquad (1) $$
+          </blockquote>
+          <p>
+            where $z^e = (\varepsilon^e - \mu_{\varepsilon^e})/\sigma_{\varepsilon^e}$ and $z^i = (\varepsilon^i - \mu_{\varepsilon^i})/\sigma_{\varepsilon^i}$ are within-modality z-scored prediction errors; $|z|_{\text{ex}} = |z| - m_0$, with $m_0 = \sqrt{2/\pi} \approx 0.80$ the stimulus-free mean of $|z|$, is the excess magnitude; and $\Pi^e_{\text{rel}}, \Pi^i_{\text{rel,eff}}$ are the exteroceptive and effective interoceptive precisions divided by each channel’s calibration-block mean (Pesochin, 2026d, §1). The stimulus-free mean of $S_t$ is therefore zero, $S_t$ may be negative, and $\theta_0$ is stated on this excess-surprise scale. Equation 1 is the quasi-static form of the access criterion. In time, $S_t$ is the leaky integral of its right-hand side (Appendix A.1): in the normalized discrete form it converges to this sum under stationary input, and in the unnormalized ODE to $\tau_S$ times the sum, a constant absorbed into the arbitrary units of $\theta_t$. $\mu$ and $\sigma$ are running exponential-moving-average estimates (Pesochin, 2026c, §5) over $5\text{-s}$ exteroceptive and $10\text{-s}$ interoceptive windows (swept in §A.5). The unsigned magnitude $|z|$ quantifies salience for threshold comparison; a signed, valence-preserving transform $\Psi(z)$ routes approach and avoidance errors downstream of ignition.
+          </p>
+          <p><strong>Neural substrate:</strong> L2/3–L6 denote cortical laminae (the temporal strata of Pesochin, 2026g, are written “stratum L1” and so on). The primary EEG assay for $\varepsilon^e$ is the mismatch negativity ($100\text{--}200\text{ ms}$, fronto-central); for $\varepsilon^i$, the heartbeat-evoked potential (HEP: $250\text{--}400\text{ ms}$ post-R-wave, Cz/FCz/Fz; putative anterior-insular generator). Formally, HEP amplitude indexes the precision-weighted error $\Pi^i\cdot\varepsilon^i$ rather than either factor alone, so it is a compound proxy, not an identification of precision. Isolating $\Pi^i$ requires the orthogonal behavioral and pharmacological gates of Protocol 0, and Protocol 3's anticipatory foreperiod dissociates the two: $\Pi^i_{\text{eff}}$ modulation is anticipatory and valence-locked, whereas $\varepsilon^i$ encoding is outcome-locked.</p>
+
+          <h4>4.1.2 Equation 2: Ignition probability</h4>
+          <blockquote>
+            $$ P(\text{ignition} \mid S_t, \theta_t) = \text{logistic}\big(\gamma_{\text{sig}}\cdot(S_t - \theta_t)\big) = \frac{1}{1 + e^{-\gamma_{\text{sig}}(S_t - \theta_t)}} \qquad (2) $$
+          </blockquote>
+          <p>
+            with sigmoid steepness $\gamma_{\text{sig}} = 1/\tau_\sigma \in [2, 7.5]$, where $\tau_\sigma \in [0.133, 0.5]$ is the sigmoid temperature. $\gamma_{\text{sig}}$ is model-internal and not interchangeable with the behavioral psychometric steepness $\alpha_{\text{psy}}$. Values below 2 give ignition curves too gradual for the all-or-none P3b phenomenology (Sergent and Dehaene, 2004); values above 7.5 add numerical instability without improving fit (recoverability by sub-range: Appendix A.4). As $\gamma_{\text{sig}} \to \infty$ the soft criterion recovers the deterministic limit for $S_t > \theta_t$ when $r_{\max}\cdot dt$ is also large. APGI predicts a steeper near-threshold psychometric function than continuous evidence accumulation (Ratcliff and McKoon, 2008; Prediction 1.E). The registered estimand $\alpha_{\text{psy}}$ is the Weibull shape parameter $k$ fitted on linear contrast, with lapse and guess rates specified as in OSF Pred 1.E. Confirmation requires the lower bound of the population $95\%$ HDI $\ge 10$ and $\Delta\text{AIC} > 10$ favoring the Weibull model over the graded comparator; evidence against requires the upper bound $< 5$ or $\Delta\text{AIC} < -10$ favoring the comparator; all other outcomes are indeterminate. Classical contrast-detection fits (Weibull $k \approx 3\text{--}4$; Nachmias, 1981; Strasburger, 2001) lie inside the evidence-against region, so the prediction is a strong, paradigm-specific commitment rather than a restatement of known slopes. A logistic slope on $\log_{10}(I/I_{50})$, if reported, is the secondary descriptive $\alpha_{\text{psy,log}}$ ($\approx 3.19\cdot k$ at threshold) and carries no decision weight. Because a graded accumulator with low internal noise can also yield a steep function, steepness is necessary but not sufficient for discreteness; Prediction 1.E is evaluated jointly with bimodality of trial-wise visibility ratings (Sergent and Dehaene, 2004). The mapping from $\gamma_{\text{sig}}$ to $k$ depends on the stimulus-to-signal mapping and trial noise and does not set the registered bands.
+          </p>
+          <p><strong>Neural substrate:</strong> Ignition is proposed to be broadcast by L5 thick-tufted pyramidal neurons projecting to the frontoparietal workspace via thalamocortical relay. Three interneuron classes are candidates for the precision and disinhibition machinery: $\text{PV}^+$ fast-spiking cells for perisomatic divisive normalization of error signals (predominantly muscarinic modulation); $\text{SST}^+$ Martinotti cells gating dendritic top-down input (NE-modulated); and $\text{VIP}^+$ cells, nicotinically depolarized by basal-forebrain input (Fu et al., 2014), which inhibit $\text{SST}^+$ cells (Pfeffer et al., 2013) and release the dendritic compartment. The nicotinic drive onto $\text{VIP}^+$ cells makes the somatic-marker pathway cholinergically addressable (§6.1); cholinergic disinhibition of this kind gates associative learning (Letzkus et al., 2011). These are circuit motifs established largely in rodent cortex; their mapping onto formal variables is a hypothesis, and no one-to-one correspondence between an interneuron class and a model term is assumed.</p>
+
+          <h4>4.1.3 Equation 3: Allostatic threshold dynamics</h4>
+          <blockquote>
+            $$ \frac{d\theta_t}{dt} = -\frac{\theta_t - \theta_0}{\tau_\theta} + c_\theta\cdot C_t - \Delta_{\text{info}}\cdot V_{\text{info},t} + \gamma_{\text{NE}}^\theta\cdot \text{NE}(t) \qquad (3) $$
+          </blockquote>
+          <p>
+            Equation 3 is the continuous-time, measurable extension of the canonical allostatic update $\theta(t+1) = \theta(t) + \eta_\theta\cdot[C(t) - V(t)] + \delta_{\text{reset}}\cdot B(t)$, followed by exact decay toward $\theta_0$ (Pesochin, 2026c, §4.1, Eq. 26), where $B(t) \in \{0, 1\}$ is the realized ignition event, decided before the update. Eq. 3 adds two terms absent from the canonical update (the restoring force and the neuromodulatory term) and omits one: the once-per-event refractory increment $\delta_{\text{reset}}\cdot B(t)$, applied at each ignition as a discrete jump outside the continuous dynamics and distinct from the multiplicative signal reset $S_t \leftarrow \rho_{\text{retain}}\cdot S_t$. Threshold quantities are in arbitrary units (AU) and every term carries $\text{AU s}^{-1}$; $C_t$ and $V_{\text{info},t}$ are rates, so $c_\theta$ and $\Delta_{\text{info}}$ carry AU per event and AU per nat (units, Eq. 3a and the linearization of the neuromodulatory term: Appendix A.1).
+          </p>
+          <ul>
+            <li><strong>Restoring force:</strong> The term $-(\theta_t - \theta_0)/\tau_\theta$ returns the threshold to its baseline $\theta_0$ between events; without it, repeated ignition would raise the threshold without limit.</li>
+            <li><strong>Metabolic cost:</strong> The term $c_\theta\cdot C_t$ raises the threshold in proportion to metabolic cost, the core allostatic conservation principle. $C_t$ is the cost-weighted ignition rate expected over a short planning horizon: recent ignition history plus predicted load from circadian phase and scheduled task demand. This predicted component is what makes Eq. 3 anticipatory; with a zero horizon it reduces to the reactive (homeostatic) special case against which Prediction 4.D tests it. $c_\theta$ is estimated as a single composite; splitting it into $\kappa$, a bit count $\Delta b$ and an AU-conversion factor is interpretive only.</li>
+            <li><strong>Information value:</strong> The term $-\Delta_{\text{info}}\cdot V_{\text{info},t}$ lowers the threshold when broadcasting is expected to be informative. $V_{\text{info},t}$ is a running estimate of expected information gain, updated by the Bayesian surprise of recent events, $D_{\text{KL}}[\text{posterior} \parallel \text{prior}]$ (Itti and Baldi, 2009), so the model computes it from the prediction-error stream it already carries; candidate readouts include neuromodulatory uncertainty and novelty signals (Yu and Dayan, 2005; Schultz, 2016).</li>
+            <li><strong>Neuromodulation:</strong> The term $\gamma_{\text{NE}}^\theta\cdot \text{NE}(t)$ couples locus-coeruleus (LC) output to the threshold (Aston-Jones and Cohen, 2005). With $\gamma_{\text{NE}}^\theta > 0$, phasic LC bursts transiently raise the threshold, consistent with LC refractoriness contributing to the attentional blink (Nieuwenhuis et al., 2005); because adaptive-gain theory also links phasic LC activity to facilitated responding, we estimate the sign of $\gamma_{\text{NE}}^\theta$ rather than fix it.</li>
+            <li><strong>Bifurcation structure:</strong> As $S_t$ approaches $\theta_t$, the local dynamics approach a saddle-node bifurcation. Evidence for a nonlinear, bifurcation-like transition in human cortical dynamics offers partial support (Dehaene et al., 2003; Del Cul et al., 2007; Sergent et al., 2021), but no study has yet measured the joint quantitative signature (bistability, critical slowing and minimal intermediate-state dwell; Appendix A.1) that the intracranial protocol (Pesochin, 2026f, Protocol 6) must show.</li>
+          </ul>
+          <p><strong>Neural substrate:</strong> Threshold instantiation is hypothesized (speculatively, since none of these candidates uniquely identifies $\theta_t$) to involve thalamic gating (reticular and mediodorsal nuclei), cortical excitability state (indexed by the aperiodic EEG exponent, a proxy for excitation/inhibition balance (Gao et al., 2017); pre-stimulus excitability predicts whether a near-threshold stimulus reaches awareness (Mathewson et al., 2009)) and allostatic state (HPA-axis tone, glucose availability), with the pulvinar coordinating ignition timing across regions. These mappings rest on convergent anatomical, lesion and pharmacological evidence (Redinbaugh et al., 2020; Saalmann and Kastner, 2011) but await causal manipulation of $\theta_t$, for example thalamic reticular perturbation during threshold tasks.</p>
+
+          <h3>4.2 Effective interoceptive precision and the somatic-marker pathway</h3>
+          <blockquote>
+            $$ \Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a)) \qquad (4) $$
+          </blockquote>
+          <p>
+            The exponential form keeps $\Pi^i_{\text{eff}} > 0$ for either sign of $M(c,a)$, makes $M(c,a)$ a multiplicative gain consistent with neuromodulatory gain control, and yields a testable nonlinearity. $M(c,a)$ takes values in $[-2, +2]$, positive values marking threatening (avoidance-relevant) contexts and negative values safe or appetitive ones; this bound, like the clamp below, is a modeling choice rather than a biologically established quantity. After all modulation, values are clamped to $[\Pi_{\min}, \Pi_{\max}] = [0.1, 10]\text{ AU}$, a numerical constraint rather than a value derived from data. At $\beta_{\text{SM}} = 0.8$ and $M = +2$, unclamped values reach $\approx 5\times$ baseline, which stays below $\Pi_{\max}$ only when $\Pi^i_{\text{baseline}} < 2\text{ AU}$. Because $\Pi^i_{\text{baseline}}$ may itself reach $10\text{ AU}$, the clamp can bind even at $M = 0$ for high-precision participants, rendering $\beta_{\text{SM}}$ unidentifiable at the ceiling. Recovery (§A.4) is established only below the clamp-binding regime; participants with $\Pi^i_{\text{baseline}} > 5\text{ AU}$ are analyzed with the composite $\Pi^i_{\text{eff}}$. At $\beta_{\text{SM}} = 1.2$ the unclamped multiple is $\approx 11\times$ ($M = +2$; $\exp(2.4) = 11.0$), giving the $\approx 55\text{ AU}$ pre-clamp maximum recorded in Table S1 when $\Pi^i_{\text{baseline}} = 5\text{ AU}$.
+          </p>
+          <p><strong>Neural pathway:</strong> vmPFC retrieval of $M(c,a)$ is proposed to drive $\text{VIP}^+$ interneurons in superficial insular cortex (via the $\text{vmPFC} \to \text{insula}$ projection; that $\text{VIP}^+$ cells are its principal cortical recipients is a hypothesis extrapolated from mouse frontal-to-sensory projections, which recruit local $\text{VIP}^+$ interneurons for facilitation; Zhang et al., 2014). $\text{VIP}^+$ firing inhibits $\text{SST}^+$ cells, releasing the dendritic compartment of L2/3 pyramidal cells and raising the gain on interoceptive prediction-error units, so that $\Pi^i_{\text{eff}}$ rises context-dependently before ignition, in the proposed anticipatory gain pathway (Figure 2). The chain is a hypothesis that currently outruns direct pathway evidence in humans.</p>
+          <div class="figure-caption">
+            <strong>Figure 2 (Somatic-Marker Disinhibition Circuit):</strong> Proposed somatic-marker disinhibition circuit (hypothesis): vmPFC retrieval of $M(c,a)$ drives $\text{VIP}^+$ interneurons that inhibit $\text{SST}^+$ Martinotti cells, releasing the L2/3 pyramidal dendritic compartment and elevating effective interoceptive precision $\Pi^i_{\text{eff}}$ at ignition.
+          </div>
+
+          <h3>4.3 Resolving the $\beta_{\text{SM}} / \Pi^i$ identifiability problem</h3>
+          <blockquote>
+            $$ \hat{M}(c,a) \approx \gamma_V\cdot V(c,a) + \gamma_A\cdot A(c,a) \qquad (5) $$
+          </blockquote>
+          <p>
+            The form $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$ creates a potential collinearity between $\beta_{\text{SM}}$ and $\Pi^i_{\text{baseline}}$: their recoverability depends on variation and independent calibration of $\hat{M}$, the precision scale, and clamp binding. Without a resolution, anxiety (elevated $\beta_{\text{SM}}$) and heightened interoceptive accuracy (elevated $\Pi^i_{\text{baseline}}$) become indistinguishable. APGI resolves the collinearity by estimating $M(c,a)$ before any ignition measurement, from anticipatory physiology in a modified Iowa Gambling Task (threat, reward and neutral contexts), on two channels: $V(c,a)$ (z-scored vmPFC BOLD during context evaluation) and $A(c,a)$ (z-scored anticipatory skin-conductance amplitude in the $2\text{ s}$ preceding action $a$), with $\gamma_V, \gamma_A$ participant-specific calibration weights. Both channels track anticipated value, so their empirical orthogonality is not guaranteed: we pre-register the calibration-block correlation between $V$ and $A$, with $|r| < 0.30$ as the tolerance for treating $\hat{M}$ as a two-component estimate and a single-component fallback for $|r| \ge 0.30$ that retains the autonomic channel $A(c,a)$, the channel available in every protocol. Protocols without an fMRI session (Protocols 1 and 4) estimate $\hat{M}$ from the autonomic channel $A(c,a)$ alone under the same single-component fallback. With $M$ fixed, $\beta_{\text{SM}}$ is identified from context-dependent threshold changes and $\Pi^i_{\text{baseline}}$ from neutral contexts ($M \approx 0$). Under this reparameterization the $\beta_{\text{SM}}$–$\Pi^i_{\text{baseline}}$ block of the Fisher Information Matrix becomes diagonal when the information-weighted mean of $\hat{M}$ across contexts is zero and the clamp does not bind, so identifiability then follows from the design (Appendix B.3; formal rank proof pending). Simulation projects a collinearity of $r \approx 0.35$ with pre-session $M$ estimation and $r > 0.75$ without, but the projection rests on multi-session designs not yet run; from ignition data alone only the composite $\Pi^i_{\text{eff}}$ is currently estimable.
+          </p>
+
+          <h3>4.4 Cross-modal normalization: z-scoring as a first-order primitive</h3>
+          <p>
+            Exteroceptive and interoceptive prediction errors differ in variance structure, update rate and units, so APGI z-scores within modality before cross-modal summation, mapping both to a common dimensionless scale. Raw units lack a non-arbitrary weighting and percentile ranks discard magnitude. Z-scoring is also a plausible neural primitive: divisive normalization is a ubiquitous cortical operation (Carandini and Heeger, 2012), and visceral and exteroceptive signals converge in insular and parietal cortex (Park and Blanke, 2019). It is, however, only a first-order primitive. It assumes within-modality stationarity, timescale commensurability and approximate Gaussianity, the last of which fails for heavy-tailed visceral and nociceptive channels. Each assumption has a pre-specified safeguard (online EMA re-estimation, per-modality windows, and robust substitutes keyed to the calibration block in Appendix A.3a), and the sensitivity of every reported effect to the choice of normalization is reported as a robustness panel.
+          </p>
+
+          <h3>4.5 Additive versus multiplicative integration</h3>
+          <p>
+            Conscious access is a selection problem, not an estimation problem. Optimal cue combination applies when one quantity is estimated from sources sharing a common cause (Ernst and Banks, 2002; Shams and Beierholm, 2010). APGI's task is different: deciding whether to broadcast, given streams from causally distinct sources (the external world and the body's internal milieu), for which causal inference predicts segregation and competition rather than fusion. Interoceptive and exteroceptive signals engage partially non-overlapping networks that converge at the anterior insula (Critchley et al., 2004; Craig, 2009), and the cortical response to heartbeats modulates near-threshold visual detection (Park et al., 2014), a pattern we model as summation into a common workspace. The rationale is qualitative: a quantitative comparison of additive, interaction and causal-inference models on the same data remains to be run (§6.6). A leak term, soft saturation of precision estimates and post-ignition refractoriness prevent unbounded accumulation.
+          </p>
+
+          <h3>4.6 The thermodynamic bridge: $\kappa$ as an uncalibrated parameter</h3>
+          <blockquote>
+            $$ \kappa = \frac{N_{\text{ATP,event}}}{N_{\text{event}}} \qquad (6) $$
+          </blockquote>
+          <p>
+            Metabolic cost and expected information value enter Eq. 3 in arbitrary units; their physical calibration is a separate problem. We define the per-bit energy bridge $\kappa = N_{\text{ATP,event}} / N_{\text{event}}$, where $N_{\text{ATP,event}}$ is the ATP expenditure attributable to one ignition event and $N_{\text{event}}$ its information content in bits under a pre-specified coding and estimation convention. $\kappa$ is uncalibrated and does not enter the fitted threshold equation; $c_\theta$ is estimated as a composite instead (§4.1.3). The numerator is an order-of-magnitude estimate of $\sim 2.4 \times 10^{18}\text{ ATP}$ per event; the denominator is unresolved, with candidate conventions placing $\kappa$ anywhere from $\sim 3 \times 10^3$ to $\sim 10^9\text{ ATP/bit}$, none of which measures the information an ignition event carries (Appendix E.1, E.3). $\kappa$ and the Landauer consistency check (Appendix E.4) are therefore exploratory bookkeeping, not load-bearing parts of APGI, and $\kappa$ is not a standalone falsifier: the operational Tier-1 test is the Metabolic State $\times$ Interoceptive Load interaction of Protocol 4. Once a calibration protocol pre-specifies the event, anatomical scope, temporal window, information estimator, metabolic measure and uncertainty model, the registered bands apply (consistent, $\kappa \in [10, 10^3]$; requires explanation, $(10^3, 10^4]$; bridge-inconsistent, outside $[10, 10^4]$), and the per-bit bridge is retired if replicated matched calibrations in at least two independent datasets place $\kappa$ outside $[10, 10^4]$.
+          </p>
+          <div class="figure-caption">
+            <strong>Figure 3 (Thermodynamic Bridge &amp; $\kappa$):</strong> Schematic tracing ATP per spike through spikes per ignition event to $\sim 2.4 \times 10^{18}\text{ ATP} \approx 0.12\text{ J}$ per event (§4.6, Appendix E). The bridge parameter $\kappa$ converts ignition-event information into energy and is uncalibrated: sensitivity calculations span $\sim 3 \times 10^3$ to $\sim 10^9\text{ ATP/bit}$ across bit-count conventions, and no value is adopted. The erasure ratio $R_L$ refers the whole-event energy to the Landauer floor for the $\sim 13\text{--}27\text{ bits}$ discarded at accumulator reset ($\sim 10^{18}$). A per-bit unit cost and a whole-event ratio are not interconvertible; the figure keeps them apart.
+          </div>
+
+          <h3>4.7 Parameters, identifiability and neuromodulation</h3>
+          <p>
+            After the pre-session resolution of §4.3, practical recovery of APGI's parameters from behavior is not yet established: version 1.1 stated three identifiability classes from a simulation whose fits are not archived with the cited code, and version 1.2 withdraws them (§A.4). An executed full-pipeline study at the v1.2 core, with events observed at every step, recovers $\gamma_{\text{sig}}$, the precision scale, $\gamma_{\text{NE}}$, $g_{\text{NE}}$ and $k_V$ and fails $\tau_\theta$ and the cost and interoceptive-value gains (§A.4); because behavior carries at most that information, the failures carry over to behavioral fits. Until a recovery study at the v1.2 core is published, the structural constraints of §A.4 decide which parameters are fitted, fixed or measured auxiliarily. Two $\alpha$-class quantities appear in this paper: $\alpha_{\text{psy}}$ (behavioral psychometric steepness) and $\alpha_{\text{DFA}}$ (detrended-fluctuation scaling exponent). Unsubscripted $\alpha$ denotes the significance level throughout. One $\beta$-class quantity appears beyond $\beta_{\text{SM}}$: $\beta_{\text{DA}}$, the dopaminergic additive bias; the series-wide families are enumerated in the Notation Appendix (Pesochin, 2026d). Each precision, threshold and bias term is hypothesized to map onto a neuromodulatory system: acetylcholine to sensory precision ($\Pi^e$ primarily, with a nicotinic $\text{VIP}^+$ route onto $\Pi^i_{\text{eff}}$, §4.1.2, that Protocol 0 Prediction 0.B tests directly), norepinephrine to $\theta_t$ dynamics (Aston-Jones and Cohen, 2005), dopamine to additive $z^i$ bias and serotonin to an additive offset $\beta_{\text{5HT}}$ on the effective threshold $\theta_{\text{eff},t}$ under the canonical APGI separation principle. The supporting evidence is correlational: it does not show that neural gain literally implements statistical precision, and network-level alternatives remain plausible.
+          </p>
+          <h4>4.7.1 Identifiability limitations</h4>
+          <p>
+            The pre-session $M(c,a)$ protocol is designed to reduce the $\beta_{\text{SM}} / \Pi^i_{\text{baseline}}$ posterior correlation; the size of the reduction is not established, because the multi-session designs it rests on have not been run (§A.4). From ignition data alone only the composite $\Pi^i_{\text{eff}}$ is estimable, and the $\Pi^i_{\text{eff}} / \beta_{\text{DA}} / \theta$ degeneracy (Dynamical Formulation, Pesochin, 2026a, §7.3) is broken only by the proposed pharmacological contrasts. Complementary estimation-side constraints (a normalization anchor, a two-stage fit and a pre-specified recoverability gate) are specified in <em>Tiers, Bridges and Benchmarks</em> (Pesochin, 2026i, §7.5.3); neither the design-side nor the estimation-side resolution alone establishes empirical identifiability.
+          </p>
+          <div class="figure-caption">
+            <strong>Figure 4 (Onset Ignition Timeline):</strong> Onset ignition timeline, mapping each processing phase ($0\text{--}80\text{ ms}$ Error generation $\to 80\text{--}150\text{ ms}$ Precision weighting $\to 150\text{--}300\text{ ms}$ $S_t$ accumulation $\to 300\text{--}400\text{ ms}$ Ignition decision $\to 400\text{--}500\text{ ms}$ Global broadcast $\to \sim 500\text{ ms}+$ Refractory reset) to its neural substrate, APGI variable, and EEG/MEG marker. Table S3 extends this mapping with pharmacological probes.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>5. Falsifiable Predictions and Empirical Protocols</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec5" class="collapsible-content hidden">
+          <p>
+            Each prediction is paired with an explicit falsification criterion and a protocol (operational detail: Appendix D). Predictions map onto three epistemic tiers: Tier 1 (thermodynamic: calorimetric and metabolic), Tier 2 (information-theoretic: precision and ignition probability) and Tier 3 (computational: architecture validation and somatic-marker causal priority). Five protocols (0–4) instantiate these tiers (Table 2; Figure 5). Protocols 5–7 (causal, intracranial and clinical) are specified in APGI-Protocols (Pesochin, 2026f). Throughout, “pre-registered” and “pre-specified” refer to specification in the timestamped OSF project document APGI-OSF-Preregistration (Pesochin, 2026e; <a href="https://osf.io/t5hcq" target="_blank">https://osf.io/t5hcq</a>), not to a frozen OSF Registries record; protocol-level registrations will be filed before first enrollment.
+          </p>
+
+          <h3>5.1 Explicit falsification criteria</h3>
+          <p>
+            Three criteria carry the primary falsification load (full rubric: Pesochin, 2026i). APGI's falsification rule is stated once, in the companion APGI-OSF-Preregistration (Pesochin, 2026e, §Falsification architecture): a single Severity-A result (one that contradicts a load-bearing commitment directly rather than an auxiliary assumption) is disconfirming for the commitment it targets, and convergent nulls across two or more primary protocols (each frequentist non-significant AND $\text{BF}_{01} \ge 6$) constitute framework-level rejection. Scenarios A–F classify each confirmatory result by its joint frequentist and Bayesian outcome. Scenario A is confirmation ($p < \alpha$ and $\text{BF}_{10} \ge 100$). Scenario D is strong Bayesian support without frequentist significance ($p \ge \alpha$ and $\text{BF}_{10} \ge 100$). Scenario E is convergent evidence for the null ($p \ge \alpha$ and $\text{BF}_{01} \ge 6$). Scenario F is indeterminate ($p \ge \alpha$ and $1/6 < \text{BF}_{10} < 100$). Several falsifiers depend on proxies and auxiliary assumptions, which lowers their severity; Protocol 0 gates the most important.
+          </p>
+          <ul>
+            <li><strong>Criterion 1 (Tier 1, metabolic-state proxy):</strong> The allostatic-triage commitment is falsified if the $\text{MetabolicState} \times \text{InteroceptiveLoad}$ interaction on an ignition-threshold proxy ($d'$ or P3b amplitude) meets Scenario E ($p \ge \alpha$ and $\text{BF}_{01} \ge 6$; Prediction 4.A) under arousal-matched 16-hour-fast and sustained-vigilance (AX-CPT) manipulations, in $N = 64$ enrolled participants across two independent laboratories (55 analyzable; minimum $N = 48$).</li>
+            <li><strong>Criterion 2 (Tier 2, information-theoretic):</strong> APGI is falsified if the association between interoceptive precision (behaviorally indexed $\Pi^i_{\text{baseline}}$, with HEP conditional on Protocol 0 and HRV used as an arousal covariate) and near-threshold detection ($d'$), with exteroceptive precision partialed out, falls below $|r| = 0.14$ ($R^2 < 0.02$) after arousal control, established under Scenario E on the Fisher-z pooling of the primary sample and its pre-specified independent replication ($\Sigma(n_i - 3) \ge 190$; Table 2).</li>
+            <li><strong>Criterion 3 (Tier 3, computational):</strong> APGI is falsified if the somatic-marker term $M(c,a)$ fails to contribute incremental variance (incremental $R^2 < 0.02$ over $\varepsilon^i$ after arousal control, under Scenario E; Table 2) to the anticipatory ignition proxy ($\text{vmPFC} \to \text{anterior-insula}$ PPI coupling and value-parametric vmPFC BOLD) over interoceptive prediction error in Protocol 3, after controlling for general arousal; Protocol 1 carries the P3b-based version (Prediction 1.D). Threshold instability ($\theta_0$ test–retest $\text{ICC} < 0.50$) and ignition without accumulation are listed as open falsifiers pending a dedicated retest study.</li>
+          </ul>
+          <div class="figure-caption">
+            <strong>Figure 5 (Epistemic Tier Architecture &amp; Falsification Mapping):</strong> A matrix mapping the three epistemic tiers (Tier 1 Thermodynamic, Tier 2 Information-Theoretic, Tier 3 Computational) to their empirical protocols (Protocols 1–4), primary neural/behavioral measures, and specific falsification thresholds, illustrating the tier-annotated vulnerability of APGI and the bridge principles connecting the tiers.
+          </div>
+
+          <h3>5.2 Protocol 0: HEP Proxy Validation, Interoceptive-Precision Proxy Gate (Prerequisite)</h3>
+          <p>
+            A within-subject study ($N \approx 115$; $90\%$ power for $r = 0.35$, $\alpha = 0.01$) triangulates the heartbeat-evoked potential (HEP) against interoceptive precision ($\Pi^i$) across behavioral, pharmacological, and neuroimaging channels in two double-blind sessions (physostigmine and placebo, counterbalanced), before any HEP-dependent confirmatory claim is filed. Three tasks run in each session: heartbeat discrimination (interoceptive $d'$), the drug or placebo challenge (HEP amplitude) and concurrent 3T fMRI–EEG during near-threshold detection. Protocol 0 is a hard gate: confirmatory data from the HEP-dependent protocols remain sealed under a cryptographic data-lock (Appendix D.1) and are released only against the OSF-timestamped Protocol 0 final report. Protocol 1 depends on HEP through its primary precision proxy; Protocols 3 and 4 depend on it only through, respectively, the insula-mechanism interpretation tested by Prediction 0.C and secondary HEP analyses (Predictions 4.A–4.D do not use HEP), and only those analyses are reclassified on gate failure.
+          </p>
+          <p>
+            APGI specifies three validation predictions: <strong>Prediction 0.A (behavioral convergence)</strong>: HEP amplitude correlates with interoceptive $d'$ at $r > 0.35$ ($p < 0.01$); values of $0.20 \le r \le 0.35$ are indeterminate and route to the pre-specified decision tree. <strong>Prediction 0.B (pharmacological sensitivity)</strong>: cholinergic elevation raises HEP amplitude versus placebo ($\text{BF}_{10} \ge 100$; powered for a $\ge 15\%$ increase, $d = 0.50$). <strong>Prediction 0.C (anatomical specificity)</strong>: aINS BOLD tracks HEP trial-by-trial at $r > 0.30$ within participants (Critchley et al., 2004; Park et al., 2014; Sel et al., 2017). Failure of any one prediction reclassifies the corresponding downstream uses of HEP as exploratory; failure of two or more disconfirms the proxy. Two fallback proxies, each attempted once, are pre-registered (Appendix D.1); if both fail, the interoceptive-precision commitment is treated as disconfirmed.
+          </p>
+
+          <h3>5.3 Protocol 1: Cardiac-Phase-Locked EEG, Interoceptive Precision Gating (Tier 2)</h3>
+          <p>
+            A within-subject, cardiac-phase-locked near-threshold visual-detection paradigm with three counterbalanced conditions (interoceptive focus, exteroceptive focus, dual-task control) and Gabor patches titrated to each participant's $50\%$ threshold. Primary measures are HEP amplitude (Protocol 0-gated precision proxy), P3b amplitude as ignition proxy in an explicit-report task (§6.3), and $d'$. $N = 62$ (minimum 48), single-site with Bayesian sequential stopping, followed by a pre-specified independent replication. APGI's distinctive prediction is the valence $\times$ cardiac-phase interaction: the diastole advantage for neutral Gabors (Al et al., 2020; Salomon et al., 2016) reverses to a systole advantage under threat-relevant context (Garfinkel et al., 2014), with crossover magnitude proportional to $\beta_{\text{SM}}$ (proposed). Registered Prediction 1.C tests whether continuous interoceptive accuracy moderates the Prediction 1.A and 1.B effects. APGI further predicts psychometric steepness above the graded-accumulation band (Prediction 1.E; registered Weibull shape $k$ on linear contrast) and an interoceptive-to-exteroceptive P3b ratio that increases with trial-wise HEP amplitude ($R_{\text{P3b}}$; exploratory). Registered Prediction 1.F (secondary, $\alpha = 0.05$) tests whether trait interoceptive precision moderates detection $d'$.
+          </p>
+
+          <h3>5.4 Protocol 2: Active Inference Agent Simulations, Adaptive Advantages of Somatic Markers (Tier 3)</h3>
+          <p>
+            APGI agents with and without the somatic-marker term ($\beta_{\text{SM}} > 0$ vs. $\beta_{\text{SM}} = 0$) are compared on a four-deck Iowa Gambling Task (OSF Pred 2.F) with hidden-state reversals under three volatility conditions ($\sigma_{\text{env}} \in \{0.1, 0.3, 0.6\}$), alongside lesion and random-baseline agents ($1,000$ seeds per condition). APGI predicts convergence within $50\text{--}80$ trials versus $150+$ for $\beta_{\text{SM}}$-lesion agents, a $15\text{--}25\%$ cumulative-reward advantage, $\ge 70\%$ interoceptive-dominant ignitions under high volatility, and somatic-marker retrieval leading threshold crossing ($\hat{M}$ leads by $\ge 1$ trial in $\ge 75\%$ of ignition events); the convergence benchmark is indicative only (Appendix D.3). Because Protocol 2 simulates the model's own agents, it is an adequacy test of the somatic-marker term's computational value rather than an empirical falsifier of APGI.
+          </p>
+
+          <h3>5.5 Protocol 3: fMRI, Dissociating Somatic Marker Retrieval from Prediction Error (Tier 3)</h3>
+          <p>
+            A risky-choice task during 3T fMRI with foreperiod length manipulated within session ($0\text{ ms}$ vs. $2,000\text{--}4,000\text{ ms}$ jittered); high-risk trials deliver a calibrated, individually titrated aversive stressor (electrocutaneous), with skin-conductance response as the outcome proxy for $\varepsilon^i$. $\beta_{\text{SM}}$ and $\Pi^i$ are separated by the pre-session protocol of §4.3. APGI predicts that vmPFC–anterior-insula coupling emerges during the anticipation foreperiod, scales with option expected value rather than sensory contrast, and collapses without a foreperiod, dissociating somatic-marker retrieval (anticipatory $\Pi^i_{\text{eff}}$ modulation) from outcome-locked $\varepsilon^i$ encoding, which HEP-only Protocol 1 cannot do. PPI and BOLD timing establish coupling and temporal precedence, not the directional circuit of §4.2. $N = 40$ enrolled to retain $N = 36$ analyzable (Appendix D.4).
+          </p>
+
+          <h3>5.6 Protocol 4: Metabolic-State Crossover, Allostatic Threshold Triage (Tier 1)</h3>
+          <p>
+            An arousal-matched within-subject crossover induces metabolic depletion through two counterbalanced modalities: (i) a 16-hour fast versus a fed control, with capillary blood glucose $\ge 4.5\text{ mmol/L}$ confirmed at fed-session onset and fasting state verified by capillary glucose and $\beta$-hydroxybutyrate at fasted-session onset; and (ii) 4-hour sustained vigilance (AX-CPT) versus rested baseline, with near-threshold detection of systolic-synchronized interoceptive targets against diastolic-synchronized exteroceptive foils. Primary measures are $d'$ and P3b, with trial-level pupil diameter and RMSSD partialling arousal from the critical $\text{Metabolic State} \times \text{Interoceptive Load}$ interaction. $N = 64$ enrolled / 55 analyzable across two laboratories (minimum 48), powered at $d = 0.45$ ($\alpha = 0.0167$, power $0.80$; Appendix D.5).
+          </p>
+          <p>
+            APGI predicts selective $\theta_t$ elevation under depletion: interoceptive $d'$ and P3b suppressed, exteroceptive sensitivity spared. Confirmation requires $p < 0.0167$ (Bonferroni across Preds 4.A–4.C), $\text{BF}_{10} \ge 100$, and $\eta_p^2 \ge 0.06$ on the interaction. <strong>Pred 4.A:</strong> falsified if the interaction meets Scenario E; Scenario D results require one pre-specified replication before elevation, and Scenario F results are indeterminate. <strong>Pred 4.C:</strong> falsified if the confirmed interaction is fully absorbed by arousal covariates (entering pupil diameter and RMSSD reduces $\eta_p^2$ by $\ge 0.02$, or the interaction then meets Scenario E). <strong>Pred 4.D (anticipatory regulation; exploratory):</strong> half of the AX-CPT sessions are cued in advance with the four-block schedule, with total expenditure identical. An allostatic $\theta_t$ predicts elevation of the threshold proxy (reduced interoceptive $d'$) in the pre-load baseline block of cued sessions only; a homeostatic threshold predicts no cue effect until cost has accrued.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 2. Protocol Measures, Falsification Criteria and Epistemic Tiers</strong></caption>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>Primary measure</th>
+                  <th>Falsification criterion</th>
+                  <th>N / runs</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Protocol 0: HEP proxy validation</strong></td>
+                  <td>HEP–interoceptive-$d'$ correlation; physostigmine-induced HEP change; aINS BOLD–HEP trial-by-trial coupling</td>
+                  <td>$\ge 2$ of 3 validation predictions fail ($r < 0.20$ across two samples; no HEP change despite verified ACh elevation; aINS–HEP independence after arousal covariation) $\to$ proxy disconfirmed, all HEP-dependent confirmatory claims (Protocols 1, 5 and 7) reclassified exploratory, together with Pred 0.C-dependent insula interpretations in Protocols 3 and 5 and secondary HEP analyses in Protocol 4.</td>
+                  <td>115 (binding gate sample; $N = 50$ interim non-gating) + validation subsample $N \ge 30$</td>
+                  <td>Prerequisite (gate)</td>
+                </tr>
+                <tr>
+                  <td><strong>Protocol 1: cardiac-phase-locked EEG</strong></td>
+                  <td>visual $d' \times$ behavioral interoceptive $d'$, with $\Pi^e$ modeled and HRV/RMSSD as arousal covariates; HEP–P3b coupling; $\alpha_{\text{psy}} \ge 10$</td>
+                  <td>$|r| < 0.14$ ($R^2 < 0.02$) after arousal control, established under Scenario E on Fisher-z pooling of primary sample and pre-registered independent replication ($\Sigma(n_i - 3) \ge 190$); $\alpha_{\text{psy}} < 5$ in both. $\alpha_{\text{psy}}$ is registered Weibull shape $k$; HDI and $\Delta\text{AIC}$ rules of OSF Pred 1.E apply.</td>
+                  <td>62 (min 48); single-site, Bayesian sequential, with pre-registered replication</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td><strong>Protocol 2: active-inference agent simulations</strong></td>
+                  <td>cumulative reward; entropy; $\hat{M} \to B(t)$ temporal lead</td>
+                  <td>Model-adequacy check (not an empirical falsifier): no $\beta_{\text{SM}}$ advantage at any $\sigma_{\text{env}}$ across 1,000 runs</td>
+                  <td>1,000 seeds</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td><strong>Protocol 3: fMRI somatic-marker dissociation</strong></td>
+                  <td>vmPFC anticipatory BOLD $\to d'$ (partial $r$ after PE control); PPI coefficient</td>
+                  <td>Falsified if vmPFC activity tracks outcome-locked SCR at $r > 0.35$ (outcome encoding rather than anticipatory retrieval), OR if anticipatory $\hat{M}(c,a)$ adds incremental $R^2 < 0.02$ over $\varepsilon^i$ after arousal control (Scenario E)</td>
+                  <td>40 enrolled / 36 analyzable</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td><strong>Protocol 4: metabolic-state crossover</strong></td>
+                  <td>$d'$ ($\text{MetabolicState} \times \text{InteroceptiveLoad}$ interaction; powered for $\eta_p^2 = 0.06$); P3b amplitude ($250\text{--}500\text{ ms}$, Pz/P3/P4); arousal covariates: pupil diameter, RMSSD</td>
+                  <td>Scenario E on $\text{MetabolicState} \times \text{InteroceptiveLoad}$ interaction for $d'$ or P3b ($p \ge \alpha$ and $\text{BF}_{01} \ge 6$); or interaction absorbed by pupil/RMSSD covariates (reduces $\eta_p^2$ by $\ge 0.02$). Exploratory Pred 4.D: Scenario E on $\text{Cue} \times \text{Block}$ counts against anticipatory regulation</td>
+                  <td>$N = 64$ enrolled / 55 analyzable across two independent labs ($\sim 32$ per site; min $N = 48$)</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><em>Note.</em> Tier-1 entries rest on hemodynamic and metabolic-state proxies; no calorimetric or $^{31}\text{P-MRS}$ measurement exists (§6.5).</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Discussion &amp; 7. Conclusion</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-sec6" class="collapsible-content hidden">
+          <h3>6.1 Paradigm-level tests distinguishing APGI, GNWT and IIT</h3>
+          <p>
+            The protocols of Section 5 test APGI's assumptions in isolation. Paradigm-level experiments instead adjudicate among frameworks by targeting dissociations no single account derives. Table 3 proposes four with explicit discriminating outcomes: cardiac-phase gating, metabolic state $\times$ content specificity, high-integration (PCI-indexed) inactivation without ignition suppression and the sub-anesthetic propofol P3b:MMN ratio. Three further experiments extend the set: scopolamine versus propranolol in a within-subject crossover (APGI predicts dissociable, channel-specific deficits; GNWT equivalent capacity reductions); continuous theta-burst TMS to vmPFC in conditioned versus novel contexts (APGI predicts abolition of the context-dependent precision boost, $\Pi^i_{\text{eff}} \to \Pi^i_{\text{baseline}}$, with unconditioned detection spared); and glucose depletion combined with nicotine (non-additive metabolic $\times$ cholinergic interaction). Within-subject designs with $N \ge 55$ analyzable are required for crossover interactions, and the inactivation paradigm (Table 3, third row) is currently tractable only in animal models or intracranial patients.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 3. Paradigm-Level Predictions Distinguishing APGI, GNWT and IIT</strong></caption>
+              <thead>
+                <tr>
+                  <th>Paradigm</th>
+                  <th>APGI</th>
+                  <th>GNWT</th>
+                  <th>IIT</th>
+                  <th>Discriminating outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cardiac-phase gating of near-threshold detection</strong></td>
+                  <td>detection higher on high-HEP trials (direction predicted; magnitudes simulated in v1.1 withdrawn, §A.5); amplified by interoceptive training</td>
+                  <td>no cardiac-phase modulation from architecture alone</td>
+                  <td>no prediction (access timing not addressed)</td>
+                  <td>effect $\ge 12\%$ supports APGI; effect $< 5\%$ with $\text{BF}_{01} \ge 6$ counts against specified APGI prediction; $5\text{--}12\%$ indeterminate (triggers replication)</td>
+                </tr>
+                <tr>
+                  <td><strong>Metabolic state $\times$ content-specificity ($16\text{ h}$ fast)</strong></td>
+                  <td>lower thresholds specifically for food-relevant stimuli; crossover with neutral</td>
+                  <td>uniform threshold facilitation; no content-specificity</td>
+                  <td>no prediction from $\Phi$-structure</td>
+                  <td>crossover supports APGI; uniform facilitation supports GNWT</td>
+                </tr>
+                <tr>
+                  <td><strong>Inactivation of high-integration (PCI-indexed) networks without ignition suppression</strong></td>
+                  <td>high-integration (PCI-indexed) lesions need not reduce P3b if precision inputs intact</td>
+                  <td>P3b suppressed by any workspace disruption</td>
+                  <td>no ignition-specific prediction; PCI is a proxy for integration, not a measurement of $\Phi$</td>
+                  <td>P3b intact despite reduced PCI-indexed integration is compatible with APGI and does not test IIT, which makes no P3b prediction</td>
+                </tr>
+                <tr>
+                  <td><strong>Sub-anesthetic propofol: P3b vs. MMN</strong></td>
+                  <td>P3b suppressed disproportionately ($> 3.5:1$ vs. MMN; model-derived)</td>
+                  <td>both suppressed proportionally ($\sim 1\text{--}2:1$; model-derived)</td>
+                  <td>proportional degradation without dissociation</td>
+                  <td>ratio $\ge 3.5:1$ supports APGI; ratio $\le 2:1$ counts against APGI prediction; $2:1 < \text{ratio} < 3.5:1$ indeterminate</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>6.2 APGI and competing theories</h3>
+          <p>
+            APGI adopts global availability as its target and adds an explicit precision-weighted access rule with allostatic threshold regulation. Its incremental value must be assessed against specified workspace models, including models with state-dependent excitability and attention, not against an assumed fixed threshold. Integrated Information Theory 4.0 (Albantakis et al., 2023) identifies an experience with a maximally irreducible cause–effect structure; APGI holds that such structure may be necessary for access but that threshold crossing is the additional gate. APGI and Recurrent Processing Theory (RPT; Lamme and Roelfsema, 2000; Lamme, 2006) agree that feedback is necessary and disagree on its sufficiency: APGI denies that local recurrence suffices for access, supplying the quantitative criterion ($S_t > \theta_t$) determining which recurrent loops achieve global availability.
+          </p>
+
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 4. APGI Relationship to Competing Theories</strong></caption>
+              <thead>
+                <tr>
+                  <th>Theory</th>
+                  <th>Core mechanism</th>
+                  <th>Embodiment</th>
+                  <th>Metabolic cost</th>
+                  <th>APGI relationship</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>IIT</strong></td>
+                  <td>intrinsic cause–effect structure ($\Phi$)</td>
+                  <td>not specified</td>
+                  <td>not addressed</td>
+                  <td>potentially complementary (proposed test, §6.1): IIT characterizes high-$\Phi$ structure during ignition; APGI specifies the precision-gated trigger</td>
+                </tr>
+                <tr>
+                  <td><strong>GNWT</strong></td>
+                  <td>global broadcast via frontoparietal workspace</td>
+                  <td>not specified</td>
+                  <td>implied (ignition costly)</td>
+                  <td>foundation: APGI adds normative trigger and embodied value to the architecture</td>
+                </tr>
+                <tr>
+                  <td><strong>Generic Predictive Processing</strong></td>
+                  <td>hierarchical prediction-error minimization</td>
+                  <td>underspecified</td>
+                  <td>not addressed</td>
+                  <td>enhanced: APGI adds global ignition threshold and interoceptive asymmetry</td>
+                </tr>
+                <tr>
+                  <td><strong>RPT</strong></td>
+                  <td>local recurrent processing</td>
+                  <td>not specified</td>
+                  <td>not addressed</td>
+                  <td>complementary: RPT supplies recurrent substrate; APGI supplies selection rule determining which recurrent loops achieve global availability</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>6.3 Reconciling contradictory evidence</h3>
+          <p>
+            Variable P3b latencies ($250\text{--}500\text{ ms}$, up to $\sim 600\text{ ms}$ for low-salience or high-$\theta_t$ trials; Polich, 2007) follow from $\tau_S$: slower accumulation or a higher $\theta_t$ delays ignition. Within-block HRV and post-ignition alpha rebound should therefore correlate with trial-wise P3b latency variance. Unconscious processing in masked priming (Dehaene et al., 1998) and blindsight (Weiskrantz, 1997) is accommodated by sub-threshold accumulation ($S_t > 0, B(t) = 0$ on a realized no-ignition trial). In no-report and task-irrelevance designs, consciously perceived stimuli can elicit no P3b at all (Pitts et al., 2014; Cohen et al., 2020), while trial-wise bifurcation of late sustained activity persists without any task (Sergent et al., 2021). APGI therefore treats P3b as a report-contingent ignition proxy: every protocol relying on P3b uses an explicit-report task, and in no-report conditions ignition is assessed from trial-wise bifurcation. Reverse causation (ignition enhancing precision via feedback) is possible; until TMS, Granger-causal iEEG and computational-lesioning designs are run, $\text{precision} \to \text{ignition}$ is a working assumption.
+          </p>
+
+          <h3>6.4 Scope</h3>
+          <p>
+            APGI is a theory of <strong>access consciousness</strong>: the mechanism by which signals gain global availability for report, flexible decision-making and deliberate control (Block, 1995). It treats embodiment as a determinant of access alone and does not address phenomenal consciousness or qualia or offer a neural-correlate account of phenomenal experience. Precision-gated ignition specifies which contents gain access, not why there is something it is like to have conscious states, and the mechanism is consistent with both illusionist and realist positions on phenomenal experience. APGI aims to supply a precondition on which theories of phenomenal consciousness may build; it does not address the hard problem.
+          </p>
+
+          <h3>6.5 Measurement gaps</h3>
+          <p>
+            Four gaps are explicit: (1) <strong>Thermodynamic (Tier 1)</strong>: $c_\theta$ and the Landauer-floor estimates are inference-based, and no non-invasive modality resolves ATP turnover at the $\sim 100\text{--}300\text{ ms}$ timescale of individual ignition events, so Tier-1 claims remain at the standard “consistent with known biological constraints” (addressed via the $\kappa$ bridge calibration route and retirement condition, §4.6). (2) <strong>Causal direction (Tier 2)</strong>: Protocol 1 evidence for $\text{precision} \to \text{ignition}$ is correlational. (3) <strong>Cross-modal standardization</strong>: whether z-scoring holds in heavily skewed channels such as visceral pain is untested, and the robust substitutes of Appendix A.3a await validation against interoceptive data. (4) <strong>Ecological validity</strong>: laboratory, trial-locked designs may underweight spontaneous BOLD fluctuations (Fox and Raichle, 2007); generalization requires ambulatory psychophysiology.
+          </p>
+
+          <h3>6.6 Limitations</h3>
+          <p>
+            Two limitations bear on every test: (1) <strong>Underdetermination</strong>: steep psychometric functions, bimodal visibility and state-dependent thresholds can also arise from alternative accumulator models (drift-diffusion with collapsing bounds or attractor networks with fixed thresholds; Ratcliff and McKoon, 2008). APGI is favored only where its specific terms ($\Pi^i_{\text{eff}}$, anticipatory $\theta_t$) improve out-of-sample fit over such models. (2) <strong>Proxy non-specificity</strong>: HEP, P3b, HRV, pupil diameter and alpha power are each multiply determined (Appendix A.3), so protocols rely on convergent patterns and the Protocol 0 gate. Additive combination also fails under informational redundancy or non-additive cross-modal binding. $\gamma_{\text{sig}}$ is poorly identified individually, and the real-world recovery floor for $\Pi^i$ is unknown. No registered rule yet specifies post-ignition maintenance duration (Cogitate's maintenance analyses lie outside current predictions), nor does APGI address developmental trajectories, genetic contributions to trait $\theta_0$, or generalization beyond mammals with thalamocortical loops.
+          </p>
+
+          <h3>6.7 Open questions and future directions</h3>
+          <p>
+            Three open questions guide future work: (1) Can $\Pi^i$ and $\theta_t$ be manipulated independently in humans (e.g., combining HRV biofeedback with metabolic loading within a session)? (2) Does a single global $\theta_t$ need revision to accommodate local threshold heterogeneity (e.g., local-ignition phenomena and split-brain findings)? (3) Does $\theta_t$ predict working-memory span independently of standard attention measures, as expected if it forms the bottleneck for global access?
+          </p>
+
+          <h3>7. Conclusion</h3>
+          <p>
+            Consciousness is radically selective (most of what the brain computes never reaches awareness), and APGI proposes an untested allostatic rule for that selection: a single threshold criterion $S_t = \Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}} > \theta_t$, combined with asymmetric interoceptive precision, a dynamic allostatic threshold governed by metabolic cost and information value, and a candidate pathway from somatic-marker history to ignition probability via $\text{vmPFC} \to \text{insula} \to \text{VIP}^+ \dashv \text{SST}^+$ disinhibition. These commitments are testable across three empirical confirmatory protocols and one computational adequacy test spanning all three tiers, gated by Protocol 0 (registered at <a href="https://osf.io/yk29g" target="_blank">osf.io/yk29g</a>, August 24, 2026; Amendment 1, October 22, 2026). Within its scope, APGI proposes to explain why conscious access is rare, selective, costly and biased toward the body from a single cost–benefit architecture: consciousness works as an allostatic control signal, not a passive readout.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p1-appendices" role="button" tabindex="0" aria-expanded="false">
+          <h2>Appendices A–E, Governance &amp; Glossary</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p1-appendices" class="collapsible-content hidden">
+          <h3>Appendix A: Mathematical Specification (Summary)</h3>
+          <h4>A.1 Full dynamical system</h4>
+          <p>Four coupled differential equations solved via Euler–Maruyama ($\Delta t = 1\text{ ms}$; stability verified at $\Delta t \le 5\text{ ms}$):</p>
+          <blockquote>
+            $$\begin{aligned}
+            \frac{dS_t}{dt} &= -\frac{1}{\tau_S}S_t + \Pi^e_{\text{rel}}\cdot|z^e(t)|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i(t)|_{\text{ex}} + \xi_S(t) \\
+            \frac{d\theta_t}{dt} &= -\frac{\theta_t - \theta_0}{\tau_\theta} + c_\theta\cdot C_t - \Delta_{\text{info}}\cdot V_{\text{info},t} + \gamma_{\text{NE}}^\theta\cdot \text{NE}(t) + \xi_\theta(t) \\
+            \frac{d\Pi^e}{dt} &= -\lambda_\Pi(\Pi^e - \Pi^e_{\text{baseline}}) + g_{\text{ACh}}\cdot \text{ACh}(t) \\
+            \frac{d\Pi^i}{dt} &= -\lambda_\Pi(\Pi^i - \Pi^i_{\text{baseline}}) + \xi_{\text{insula}}\cdot \text{Insula}(t)
+            \end{aligned}$$
+          </blockquote>
+          <p>
+            Noise terms: $\xi_S(t) \sim \mathcal{N}(0, \sigma_S^2)$ with $\sigma_S \approx 0.1\cdot\theta_0$, and $\xi_\theta(t) \sim \mathcal{N}(0, \sigma_\theta^2)$ with $\sigma_\theta \approx 0.05\cdot\theta_0$. Post-ignition partial reset is $S_t^+ = \rho_{\text{retain}}\cdot S_t$ with $\rho_{\text{retain}} \in [0.1, 0.5]$ ($\approx 0.3$ at baseline). Discrete-time leaky accumulator: $S(t+1) = (1 - a_S)\cdot S(t) + a_S\cdot S_{\text{input}}(t)$ with $a_S = 1 - \exp(-\Delta t/\tau_S)$, illustrating the 20- to 150-fold timescale separation between fast surprise accumulation ($\tau_S \approx 200\text{--}500\text{ ms}$) and slow threshold adaptation ($\tau_\theta \approx 10\text{--}30\text{ s}$). Discrete-time threshold update (Eq. 3a): $\theta_{t+1} = \theta_t + \eta_\theta\cdot(C_t - V_{\text{info},t})$ with $\eta_\theta \approx 0.1$ and refractory jump $\delta_{\text{reset}}\cdot B(t)$ applied once per ignition before decay. Saddle-node bifurcation requires three co-occurring signatures in Protocol 6: (1) bistability, (2) critical slowing, and (3) minimal intermediate-state dwell.
+          </p>
+
+          <h4>A.2 Parameter Constraints (Table S1)</h4>
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table S1. APGI Parameters with Ranges, Measurements and Tiers</strong></caption>
+              <thead>
+                <tr>
+                  <th>Parameter (symbol)</th>
+                  <th>Range</th>
+                  <th>Measurement</th>
+                  <th>Identifiability</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Exteroceptive PE ($\varepsilon^e$)</td><td>continuous, signed</td><td>EEG MMN ($100\text{--}200\text{ ms}$)</td><td>neural proxy, requiring observation model</td><td>2</td></tr>
+                <tr><td>Interoceptive PE ($\varepsilon^i$)</td><td>continuous, signed</td><td>HEP amplitude ($250\text{--}400\text{ ms}$; compound $\Pi^i\cdot\varepsilon^i$)</td><td>proxy, pending validation</td><td>2</td></tr>
+                <tr><td>Exteroceptive precision ($\Pi^e$)</td><td>$[0.1, 10]\text{ AU}$</td><td>gamma power ($30\text{--}80\text{ Hz}$), pupil dilation</td><td>good</td><td>2</td></tr>
+                <tr><td>Baseline interoceptive precision ($\Pi^i_{\text{baseline}}$)</td><td>$[0.1, 10]\text{ AU}$</td><td>Behavioral interoceptive $d'$; HEP under gate; HRV covariate</td><td>moderate; neutral-context</td><td>2</td></tr>
+                <tr><td>Effective interoceptive precision ($\Pi^i_{\text{eff}}$)</td><td>$[0.1, 10]\text{ AU}$ clamped ($\le 110\text{ AU}$ unclamped)</td><td>derived: $\Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M)$</td><td>derived</td><td>2</td></tr>
+                <tr><td>Somatic marker ($M(c,a)$)</td><td>$[-2, +2]$</td><td>pre-session: $\gamma_V\cdot V + \gamma_A\cdot A$</td><td>fixed pre-session</td><td>3</td></tr>
+                <tr><td>Somatic-marker gain ($\beta_{\text{SM}}$)</td><td>$[0.1, 1.2]$</td><td>context-dependent threshold shifts</td><td>not yet established (§A.4)</td><td>3</td></tr>
+                <tr><td>Threshold baseline ($\theta_0$)</td><td>$[0.25, 0.85]\text{ AU}$</td><td>psychophysical staircase</td><td>not yet established (§A.4)</td><td>2</td></tr>
+                <tr><td>Dynamic threshold ($\theta_t$)</td><td>state variable</td><td>P3b latency + amplitude proxy</td><td>derived from ODE fit</td><td>2</td></tr>
+                <tr><td>Metabolic cost coefficient ($c_\theta$)</td><td>$[0.001, 0.5]\text{ AU/event}$</td><td>$\text{BOLD} \times \text{O}_2$ estimate (proxy)</td><td>Tier-1 calorimetric gap</td><td>1</td></tr>
+                <tr><td>NE modulation ($\gamma_{\text{NE}}$)</td><td>$[0.01, 0.5]$</td><td>propranolol pharmacology</td><td>indirect</td><td>2</td></tr>
+                <tr><td>Information-value coefficient ($\Delta_{\text{info}}$)</td><td>$[0, 1]$</td><td>Model-based Bayesian surprise quantification</td><td>moderate</td><td>3</td></tr>
+                <tr><td>Sigmoid steepness ($\gamma_{\text{sig}}$)</td><td>$[2, 7.5]$</td><td>ODE fit</td><td>poor individually; population fix</td><td>2</td></tr>
+                <tr><td>Behavioral psychometric steepness ($\alpha_{\text{psy}}$)</td><td>predicted $\ge 10$</td><td>fitted detection curves</td><td>direct observable</td><td>2</td></tr>
+                <tr><td>Signal leak ($\lambda_S$)</td><td>$[2, 5]\text{ s}^{-1}$ ($= 1/\tau_S$)</td><td>decay fitting</td><td>moderate</td><td>2</td></tr>
+                <tr><td>Threshold recovery timescale ($\tau_\theta$)</td><td>$10\text{--}30\text{ s}$</td><td>vigilance-decrement curves</td><td>moderate</td><td>2</td></tr>
+                <tr><td>Surprise accumulation timescale ($\tau_S$)</td><td>$200\text{--}500\text{ ms}$</td><td>P3b latency distribution</td><td>good</td><td>2</td></tr>
+                <tr><td>Retention factor ($\rho_{\text{retain}}$)</td><td>$[0.1, 0.5]$</td><td>Post-ignition refractory state (alpha rebound; AB)</td><td>moderate; refractory dynamics</td><td>3</td></tr>
+                <tr><td>Post-ignition threshold increment ($\delta_{\text{reset}}$)</td><td>$[0.1, 0.5]\text{ AU}$</td><td>refractory period length</td><td>moderate; refractory dynamics</td><td>3</td></tr>
+                <tr><td>Exteroceptive / Interoceptive EMA windows ($\tau_{\text{EMA}}^e, \tau_{\text{EMA}}^i$)</td><td>fixed at $5\text{ s}$ / $10\text{ s}$</td><td>N/A (computational parameter)</td><td>fixed</td><td>2</td></tr>
+                <tr><td>Sigmoid temperature ($\tau_\sigma$)</td><td>$[0.133, 0.5]\text{ AU}$</td><td>Model-internal parameter (ODE fit)</td><td>N/A (model-internal)</td><td>2</td></tr>
+                <tr><td>Bits erased per threshold update ($\Delta b$)</td><td>$[0.01, 10]\text{ bits}$</td><td>Interpretive factor of $c_\theta$ only</td><td>N/A (model-internal)</td><td>3</td></tr>
+                <tr><td>ATP/event-information bridge ($\kappa$)</td><td>uncalibrated (§4.6)</td><td>matched event-energy + event-information calibration</td><td>unmeasured</td><td>1</td></tr>
+                <tr><td>Precision decay rate ($\lambda_\Pi$)</td><td>$[0.01, 0.1]\text{ s}^{-1}$</td><td>Precision update rate</td><td>moderate</td><td>3</td></tr>
+                <tr><td>Context–action mapping strength ($\eta_M$)</td><td>$[0.01, 1]$</td><td>Learning rate for somatic markers</td><td>moderate; pre-session calibration</td><td>3</td></tr>
+                <tr><td>Reward / Arousal weightings ($\gamma_V, \gamma_A$)</td><td>$[0.1, 2]$</td><td>Pre-session vmPFC BOLD / anticipatory SCR</td><td>good (pre-session calibration)</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>A.3–A.5 Measurement Equations, Robust Rules, Parameter Recovery &amp; Sensitivity</h4>
+          <p>
+            <strong>A.3 &amp; A.3a:</strong> Proxies are assigned via joint model fitting. Where a channel's excess kurtosis exceeds 3 or Shapiro–Wilk rejects normality at $\alpha = 0.01$ in calibration, $(\mu, \sigma)$ is replaced by $(\text{median}, 1.4826 \times \text{MAD})$, or a within-modality rank–inverse-normal transform if skew dominates. <strong>A.4 Parameter Recovery:</strong> Version 1.2 withdraws v1.1 unarchived simulation numbers (Table S2 / Fig S1). In the executed v1.2 core verification study (<code>recovery-pipeline.json</code>), five parameters pass ($r > 0.85$): $\gamma_{\text{sig}}$ ($r=0.99$), overall precision scale ($r=0.93$), $\gamma_{\text{NE}}$ ($r=0.98$), $g_{\text{NE}}$ ($r=0.91$), and $k_V$ ($r=0.90\text{--}0.92$); five fail ($\tau_\theta, k_C, k_{C2}, k_{V2}, \delta_{\text{reset}}$) and are redesignated for auxiliary measurement under OSF Amendment 2. <strong>A.5 Sensitivity:</strong> v1.1 sensitivity constants (Fig S2) are withdrawn pending a v1.2-core sweep; cardiac-phase decision bands ($\ge 12\%$ supports; $<5\%$ with $\text{BF}_{01} \ge 6$ counts against; $5\text{--}12\%$ indeterminate) remain unchanged.
+          </p>
+
+          <h3>Appendix B: Derivation Sketches</h3>
+          <ul>
+            <li><strong>B.1 Somatic-marker modulation:</strong> Exponential form $\Pi^i_{\text{eff}} = \Pi^i_{\text{baseline}}\cdot\exp(\beta_{\text{SM}}\cdot M(c,a))$ guarantees positivity, multiplicative gain, and Laplace-approximated variational free-energy consistency; learning rule $\Delta M(c,a) = \eta_M\cdot(\text{Outcome} - \text{Expected})\cdot\text{Interoceptive-Salience}$, clamped at $\pm M_{\max}$ ($M_{\max} \approx 2$).</li>
+            <li><strong>B.2 Allostatic threshold update:</strong> Proposed to follow from a Lagrangian optimal-control formulation balancing bounded ignition rate against minimum information loss (formal derivation pending).</li>
+            <li><strong>B.3 Identifiability:</strong> Reduced set $\{\Pi^e, \Pi^i_{\text{baseline}}, \beta_{\text{SM}}, \theta_0, \lambda_S\}$ is structurally identifiable given $\ge 2$ metabolic states and pre-session $M(c,a)$ estimation (block-diagonal Fisher Information Matrix when information-weighted mean of $\hat{M} = 0$ and clamp unbound).</li>
+          </ul>
+
+          <h3>Appendix C: Ignition Timeline (Table S3)</h3>
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table S3. Onset Ignition Timeline (hypothesized phase boundaries)</strong></caption>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Window</th>
+                  <th>Neural substrate</th>
+                  <th>APGI variable</th>
+                  <th>EEG/MEG marker</th>
+                  <th>Probe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Error generation</strong></td><td>$0\text{--}80\text{ ms}$</td><td>Thalamocortical relay $\to$ L4 $\to$ L2/3 mismatch</td><td>$\varepsilon^e, \varepsilon^i$ initiation</td><td>N1; early visual gamma</td><td>n/a</td></tr>
+                <tr><td><strong>2. Precision weighting</strong></td><td>$80\text{--}150\text{ ms}$</td><td>$\text{PV}^+$ (muscarinic) &amp; $\text{SST}^+$ (NE) gating; nicotinic $\text{VIP}^+$</td><td>$\Pi^e, \Pi^i_{\text{eff}}$ applied</td><td>gamma increase; alpha suppression; pupil dilation</td><td>scopolamine $\to$ attenuated gamma/alpha</td></tr>
+                <tr><td><strong>3. $S_t$ accumulation</strong></td><td>$150\text{--}300\text{ ms}$</td><td>L2/3 $\to$ L5 integration; MD thalamus gate</td><td>$S_t$ approaches $\theta_t$</td><td>N2; onset of sustained gamma</td><td>n/a</td></tr>
+                <tr><td><strong>4. Ignition decision</strong></td><td>$300\text{--}400\text{ ms}$</td><td>L5 thick-tufted recruitment; $\text{NMDA-Ca}^{2+}$ apical spike</td><td>$S_t > \theta_t$ crossing</td><td>P3b onset (Pz/P3/P4)</td><td>propranolol $\to$ blunted recovery</td></tr>
+                <tr><td><strong>5. Global broadcast</strong></td><td>$400\text{--}500\text{ ms}$</td><td>Prefrontal–parietal ignition; sustained gamma</td><td>global availability</td><td>sustained LPC; N400 for unexpected content</td><td>n/a</td></tr>
+                <tr><td><strong>6. Refractory reset</strong></td><td>$\sim 500\text{ ms}+$</td><td>$\text{GABA}_B$ &amp; $\text{K}^+$ afterhyperpolarization; LC-NE phasic</td><td>$\theta_t$ elevation; $S_t$ leak</td><td>post-decision alpha rebound</td><td>n/a</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Appendix D: Protocol Summaries (D.1–D.5)</h3>
+          <p>
+            <strong>D.1 Protocol 0 ($N=115$):</strong> Two counterbalanced double-blind sessions (physostigmine vs. placebo). Protected by AES-256 encryption at rest, $k$-of-$n$ Shamir key custody, and SHA-256 manifest digest until Protocol 0 report is filed. Pre-registered fallbacks if HEP fails: gastric myoelectric–cortical coupling and respiratory-gated pupillometry (each attempted once). <strong>D.2 Protocol 1 ($N=62$, min $48$):</strong> Adaptive QUEST Gabor staircase; HEP ($250\text{--}400\text{ ms}$ at Cz/FCz/Fz) and P3b ($250\text{--}500\text{ ms}$ at Pz/P3/P4); powered at $d=0.45$ (Pollatos et al., 2007). <strong>D.3 Protocol 2 ($1,000$ seeds):</strong> Five agent classes (full APGI, $\beta_{\text{SM}}$-lesion, $\Pi^i$-lesion, metabolic-weighting lesion, random baseline). <strong>D.4 Protocol 3 ($N=40$ enrolled / $36$ analyzable):</strong> Within-subject $\text{vmPFC} \to \text{aINS}$ PPI powered at $0.80$ for $d \approx 0.48$. <strong>D.5 Protocol 4 ($N=64$ enrolled / $55$ analyzable across 2 sites):</strong> Probit GLMM for $d'$ and LME for P3b (R 4.3+, <code>lme4</code>); EEG trial rejection $>30\%$ renders AX-CPT session unusable; impedance $>20\text{ k}\Omega$ interpolated.
+          </p>
+
+          <h3>Appendix E: Thermodynamic and Evolutionary Efficiency (E.1–E.6)</h3>
+          <ul>
+            <li><strong>E.1 Event energy:</strong> Spike-count estimate: $\sim 1\%$ of $\sim 1.6 \times 10^{10}$ cortical neurons ($\sim 1.6 \times 10^8$ cells) $\times \sim 6$ spikes over $\sim 500\text{ ms} \approx 10^9$ spikes $\times 2.4 \times 10^9\text{ ATP/spike}$ (Lennie, 2003) $\approx 2.4 \times 10^{18}\text{ ATP} \approx 0.12\text{ J}$. BOLD-calibrated estimate: $\sim 5\%$ marginal rise on $20\text{ W}$ brain ($\sim 1\text{ W}$) $\times 20\%$ network fraction $\times 0.5\text{ s} \approx 0.1\text{ J}$ ($\sim 2 \times 10^{18}\text{ ATP}$).</li>
+            <li><strong>E.2 ATP energy convention:</strong> Standard-state $|\Delta G^{\circ\prime}| = 30.5\text{ kJ/mol} = 5.07 \times 10^{-20}\text{ J/ATP}$; in-vivo cytosolic $\Delta G_{\text{ATP}} \approx -50\text{ to }-60\text{ kJ/mol}$ ($1.6\text{--}2.0\times$ larger).</li>
+            <li><strong>E.3 Per-bit bridge $\kappa$:</strong> Uncalibrated; spans $\sim 3.4 \times 10^3\text{ ATP/bit}$ (whole-cortex synaptic storage, $7 \times 10^{14}\text{ bits}$), $7 \times 10^4\text{--}3 \times 10^5\text{ ATP/bit}$ (scoped synaptic storage), to $\sim 10^9\text{ ATP/bit}$ (spike coding, $1\text{--}2\text{ bits/spike}$).</li>
+            <li><strong>E.4 Landauer consistency floor:</strong> At $310\text{ K}$, $k_B T \ln 2 = 2.97 \times 10^{-21}\text{ J/bit}$. Model-implied erased accumulator states $N_{\text{erase}} \approx \log_2(S/\delta_S) \approx 13\text{--}27\text{ bits}$ give floor $4\text{--}8 \times 10^{-20}\text{ J}$; $0.1\text{ J}$ event runs $R_L \approx 1\text{--}3 \times 10^{18}$ above floor.</li>
+            <li><strong>E.5 Regulatory efficiency:</strong> Decisive test pits allostatic $\theta_t$ against a rate-matched fixed threshold (pending); sanity check vs. always-broadcast ($B(t)=1$) shows $40\text{--}60\%$ lower energy cost.</li>
+          </ul>
+
+          <h3>Governance, Ethics &amp; Key Glossary</h3>
+          <p><strong>Governance:</strong> No funding received; no competing interests. Code (Python 3.12, MIT License) and data (CC BY 4.0) archived at GitHub (<code>apgiframework/apgi-framework</code>, tag v1.1.0) and Zenodo (DOI: 10.5281/zenodo.23551315). Prospective protocols require IRB approval and informed consent under the Declaration of Helsinki.</p>
+          <div class="glossary-term">Access consciousness:</div><p>Global availability of content for report, flexible decision-making and deliberate control. APGI addresses access consciousness only.</p>
+          <div class="glossary-term">Allostatic ignition threshold ($\theta_t$):</div><p>Metabolically regulated dynamic criterion near which modeled ignition propensity rises steeply; baseline $\theta_0$ hypothesized as a stable trait.</p>
+          <div class="glossary-term">Erased-state count ($N_{\text{erase}}$):</div><p>Model-implied information discarded at accumulator reset, $N_{\text{erase}} \approx \log_2(S/\delta_S) \approx 13\text{--}27\text{ bits}$, used strictly for conditional Landauer consistency checks.</p>
+          <div class="glossary-term">Precision-weighted surprise ($S_t$):</div><p>Primary state variable; accumulated precision-weighted excess error magnitude ($\Pi^e_{\text{rel}}\cdot|z^e|_{\text{ex}} + \Pi^i_{\text{rel,eff}}\cdot|z^i|_{\text{ex}}$).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 2: THE CORTEX COMPUTES LIKE WATER (LIQUID NETWORK SUBSTRATE)    -->
+    <!-- ===================================================================== -->
+    <div id="paper2" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 2: The Cortex Computes Like Water (Substrate Implementation)</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper2', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper2', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Substrate Thesis</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p2-abstract" class="collapsible-content">
+          <p><strong>Full Title:</strong> The Cortex Computes Like Water: Liquid Network Dynamics as the Biological Implementation of Allostatic Precision-Gated Ignition</p>
+          <p><strong>Author &amp; Status:</strong> Dimitry Pesochin &middot; Second article in the APGI series (Pesochin, 2026h), submitted for publication.</p>
+          <p>
+            Conscious access in Allostatic Precision-Gated Ignition (APGI) is formalized as a discrete phase transition ($S_t > \theta_t$) governed by an allostatically regulated threshold, yet abstract computational variables such as "precision" and "threshold" remain experimentally intractable unless mapped onto wetware constraints: slow axonal conduction, stochastic synapses, heterogeneous membrane time constants, and a strict $\sim 20\text{ W}$ whole-brain metabolic budget. Here we demonstrate that cortical networks operating as <strong>Liquid State Machines (LSMs)</strong>—and their continuous-time differential formulation, <strong>Liquid Neural Networks (LNNs)</strong>—provide the biological substrate implementing APGI across sub-second to $\sim 2\text{ s}$ timescales (temporal strata L1–L2). Cortical microcircuits satisfy four joint biological constraints (C1–C4) required for precision-gated accumulation, nonlinear separability, and sparse event-driven broadcast.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction: The Substrate Problem</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec1" class="collapsible-content hidden">
+          <p>
+            Algorithmic theories of consciousness frequently assume idealized digital operations—instantaneous matrix multiplications, noiseless storage, or infinite-horizon memory—that biological neocortex cannot execute within its $\sim 20\text{ W}$ power envelope. To bridge Marr's algorithmic and physical/biological levels, APGI requires a neural dynamical regime capable of integrating noisy, asynchronous exteroceptive ($\varepsilon^e$) and interoceptive ($\varepsilon^i$) prediction errors over a $\sim 200\text{--}500\text{ ms}$ accumulation window ($\tau_S$), modulating effective gain via neuromodulators (ACh, NE, DA, 5-HT), and undergoing a rapid saddle-node-like bifurcation into global frontoparietal broadcast without runaway epileptic excitation.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Four Biological Constraints &amp; Substrate Comparison</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec2" class="collapsible-content hidden">
+          <h3>2.1 Terminological Hierarchy</h3>
+          <p>
+            We enforce a strict conceptual hierarchy: <strong>Reservoir Computing</strong> (the overarching computational paradigm utilizing fixed, high-dimensional recurrent dynamics with trained linear readouts) $\supset$ <strong>Liquid State Machine (LSM)</strong> (Maass et al., 2002; discrete-time spiking/rate formalization with fading memory) $\to$ <strong>Liquid Neural Network (LNN)</strong> (Hasani et al., 2021; continuous-time ordinary differential equation system with input- and state-dependent effective time constants $\tau_{\text{eff}}(t)$ realized directly in cortical wetware).
+          </p>
+
+          <h3>2.2–2.5 The Four Joint Biological Constraints (C1–C4)</h3>
+          <ol>
+            <li><strong>C1 — High-dimensional transient dynamics:</strong> Recurrent cortical microcircuits project incoming sensory and visceral streams into a high-dimensional state space $\mathbf{x}(t) \in \mathbb{R}^N$, enabling linear readout separation of exteroceptive ($\varepsilon^e$) and interoceptive ($\varepsilon^i$) prediction errors without plastic rewiring on every trial.</li>
+            <li><strong>C2 — Fading memory ($\sim 200\text{--}500\text{ ms}$):</strong> Perturbations decay exponentially over intrinsic membrane and synaptic timescales ($\tau_S \approx 200\text{--}500\text{ ms}$), matching the psychophysical integration window of conscious access while preventing past stimuli from permanently contaminating present perception.</li>
+            <li><strong>C3 — Nonlinear separability:</strong> Dendritic $\text{NMDA-Ca}^{2+}$ plateau potentials and recurrent L5 amplification transform continuous reservoir trajectories into a steep sigmoidal ignition probability $B_t = \sigma(\gamma_{\text{sig}}\cdot(S_t - \theta_t))$.</li>
+            <li><strong>C4 — Sparse event-driven activity:</strong> Under an allostatic threshold $\theta_t$, the reservoir remains in a low-firing, sub-critical asynchronous irregular state ($\sim 1\text{--}4\text{ Hz}$) until $S_t > \theta_t$ triggers sparse, metabolically gated global ignition.</li>
+          </ol>
+
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 1 (Paper 2). Architectural Comparison Across Candidate Neural Substrates</strong></caption>
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>C1: High-Dim Transients</th>
+                  <th>C2: Fading Memory ($200\text{--}500\text{ ms}$)</th>
+                  <th>C3: Nonlinear Separability</th>
+                  <th>C4: Sparse Event-Driven Cost</th>
+                  <th>Verdict for APGI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Liquid Neural Network (LNN / Cortical LSM)</strong></td>
+                  <td><strong>Pass</strong> (recurrent E/I reservoir)</td>
+                  <td><strong>Pass</strong> (intrinsic $\tau_{\text{eff}}(t)$ decay)</td>
+                  <td><strong>Pass</strong> (L5 apical bifurcation)</td>
+                  <td><strong>Pass</strong> ($\theta_t$-gated sparse ignition)</td>
+                  <td><strong>Viable Biological Substrate</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Classical Attractor Networks</strong></td>
+                  <td>Partial</td>
+                  <td><strong>Fail</strong> (indefinite persistent states)</td>
+                  <td>Pass (point/line attractors)</td>
+                  <td>Partial</td>
+                  <td>Fails C2; conflates access trigger with working-memory maintenance</td>
+                </tr>
+                <tr>
+                  <td><strong>Transformer / Self-Attention</strong></td>
+                  <td>Pass</td>
+                  <td><strong>Fail</strong> (requires explicit positional encoding &amp; KV cache)</td>
+                  <td>Pass</td>
+                  <td><strong>Fail</strong> ($\mathcal{O}(L^2)$ dense attention matrix)</td>
+                  <td>Fails C2 &amp; C4; metabolically and structurally non-biological</td>
+                </tr>
+                <tr>
+                  <td><strong>Pure Feedforward Networks</strong></td>
+                  <td><strong>Fail</strong> (no internal state persistence)</td>
+                  <td><strong>Fail</strong> (zero temporal memory)</td>
+                  <td>Pass</td>
+                  <td>Pass</td>
+                  <td>Fails C1 &amp; C2; cannot accumulate $S_t$ over $\tau_S$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2.6–2.7 Spectral Radius &amp; Fading-Memory Horizon</h3>
+          <p>
+            To satisfy C2 without runaway instability, baseline cortical reservoirs operate in a <strong>sub-critical regime</strong> with baseline spectral radius $\rho_{\text{res}} \in [0.70, 0.95]$. During precision-weighted surprise accumulation ($S_t \to \theta_t$), neuromodulatory gain and dendritic disinhibition transiently drive the instantaneous population Jacobian spectral radius toward the edge of chaos ($\rho(t) \to \rho_{\text{crit}} \approx 1.0$) at ignition, followed by post-ignition refractoriness ($\delta_{\text{reset}}$) and partial signal reset ($\rho_{\text{retain}}$) that restore sub-criticality. This liquid regime is bounded above by the intrinsic cortical fading-memory ceiling of $\sim 2\text{ s}$ (Murray et al., 2014).
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. Mapping APGI to Wetware: Cortical Microcircuits</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec3" class="collapsible-content hidden">
+          <p>APGI's computational variables map onto canonical laminar cortical microcircuits and ascending neuromodulatory systems:</p>
+          <ul>
+            <li><strong>Superficial L2/3 Pyramidal &amp; Interneuron Triad ($\text{PV}^+, \text{SST}^+, \text{VIP}^+$):</strong> L2/3 pyramidal neurons compute bottom-up prediction errors ($\varepsilon^e, \varepsilon^i$). $\text{PV}^+$ fast-spiking basket cells implement perisomatic divisive normalization; $\text{SST}^+$ Martinotti cells inhibit apical dendrites; and $\text{VIP}^+$ interneurons (activated by $\text{vmPFC} \to \text{aINS}$ projections and basal-forebrain nicotinic ACh) inhibit $\text{SST}^+$ cells to gate effective interoceptive precision $\Pi^i_{\text{eff}}$.</li>
+            <li><strong>Deep L5 Thick-Tufted Pyramidal Neurons &amp; Thalamocortical Loops:</strong> L5b thick-tufted pyramidal cells integrate superficial error accumulation with top-down context via $\text{NMDA-Ca}^{2+}$ dendritic plateau spikes, acting as the physical threshold nonlinearity ($S_t > \theta_t$) that recruits mediodorsal (MD) and pulvinar thalamic relays for frontoparietal global broadcast.</li>
+            <li><strong>Four-System Neuromodulatory Gain Control:</strong>
+              <ul>
+                <li><em>Acetylcholine (ACh):</em> Enhances sensory/exteroceptive precision $\Pi^e$ via muscarinic $\text{PV}^+$ modulation and facilitates $\Pi^i_{\text{eff}}$ via nicotinic $\text{VIP}^+$ depolarization.</li>
+                <li><em>Norepinephrine (NE):</em> Locus coeruleus tonic/phasic output modulates threshold dynamics $\theta_t$ ($\gamma_{\text{NE}}^\theta$) and $\text{SST}^+$ dendritic gating.</li>
+                <li><em>Dopamine (DA):</em> Encodes value-salience bias ($\beta_{\text{DA}}$) on interoceptive/motivational channels.</li>
+                <li><em>Serotonin (5-HT):</em> Regulates tonic threshold offset ($\beta_{\text{5HT}}$) and prior stability via $5\text{-HT}_{1\text{A}}/5\text{-HT}_{2\text{A}}$ receptor balance.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4. Dynamical Systems &amp; APGI-LNN State Equations</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec4" class="collapsible-content hidden">
+          <h3>4.1 Continuous-Time Liquid Reservoir ODE</h3>
+          <blockquote>
+            $$ \frac{d\mathbf{x}}{dt} = -\frac{\mathbf{x}(t)}{\tau_{\text{eff}}(t)} + \tanh\big(\mathbf{W}_{\text{res}}\mathbf{x}(t) + \mathbf{W}_{\text{in}}\mathbf{u}(t)\big) $$
+          </blockquote>
+          <p>
+            where $\mathbf{x}(t) \in \mathbb{R}^N$ is the reservoir state vector, $\mathbf{W}_{\text{res}}$ is the sparse recurrent weight matrix scaled to $\rho_{\text{res}} \in [0.7, 0.95]$, $\mathbf{W}_{\text{in}}$ projects sensory and visceral prediction-error inputs $\mathbf{u}(t) = [\varepsilon^e(t), \varepsilon^i(t)]^\top$, and $\tau_{\text{eff}}(t)$ is the liquid state- and precision-dependent effective time constant:
+          </p>
+          <blockquote>
+            $$ \tau_{\text{eff}}(t) = \frac{\tau_0}{1 + \alpha_\Pi \Pi(t) + \big\|\mathbf{W}_{\text{tau}}\mathbf{x}(t)\big\|} $$
+          </blockquote>
+          <p><em>Implementation Note:</em> Heterogeneous unit time constants $\tau_{0,j}$ drawn across cortical cell types are mandatory for simulation fidelity; homogeneous $\tau_0$ serves only as an analytical mean-field approximation.</p>
+
+          <h3>4.2 Unified APGI-LSM Ignition Law &amp; Equivalence Relations</h3>
+          <blockquote>
+            $$ B_t = \sigma\big(\gamma_{\text{sig}} \cdot (S_t - \theta_t)\big) = \frac{1}{1 + \exp\big(-\gamma_{\text{sig}}(S_t - \theta_t)\big)}, \quad \gamma_{\text{sig}} \in [2, 7.5] $$
+          </blockquote>
+          <p>The macroscopic APGI variables map directly onto liquid reservoir readouts via three equivalence relations:</p>
+          <ol>
+            <li><strong>Accumulated Surprise Equivalence:</strong> $S_t \equiv \|\mathbf{W}_{\text{out}}\cdot \mathbf{x}(t)\|$, the linear readout norm of precision-weighted error trajectories in the reservoir.</li>
+            <li><strong>Threshold Equivalence:</strong> $\theta_t \equiv d_{\text{sep}}(t)$, the state-space distance from the sub-critical baseline manifold to the saddle-node separatrix of L5 apical amplification.</li>
+            <li><strong>Precision Equivalence:</strong> $\Pi(t) \equiv \tau_{\text{eff}}^{-1}(t)$ gain modulation, controlling the integration bandwidth and signal-to-noise amplification of $\mathbf{u}(t)$.</li>
+          </ol>
+
+          <h3>4.8–4.10 Allostatic Meta-Learning &amp; Visual Masking Dynamics</h3>
+          <p>
+            Slow allostatic adaptation of $\theta_t$ ($\tau_\theta \approx 10\text{--}30\text{ s}$) acts as a meta-learning rule that shifts the separatrix $d_{\text{sep}}(t)$ without altering fast recurrent weights $\mathbf{W}_{\text{res}}$. In backward visual masking, a brief target stimulus initiates a trajectory $\mathbf{x}_{\text{target}}(t)$ decaying with time constant $\tau_S$; if a high-contrast mask arrives within $\Delta t < \tau_S$, mask-evoked activity overwrites the fading reservoir state before $\|\mathbf{W}_{\text{out}}\cdot \mathbf{x}(t)\|$ crosses $\theta_t$, preventing ignition.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>5. Testable Predictions &amp; Falsification (Protocols 5 &amp; 6)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec5" class="collapsible-content hidden">
+          <p>Paper 2 specifies two causal and invasive falsification clusters (detailed in APGI-Protocols, Pesochin, 2026f):</p>
+          <ul>
+            <li>
+              <strong>Cluster A — Protocol 5 (Insula vs. Frontoparietal Causal Dissociation; TMS / tFUS, $N \ge 44$):</strong>
+              <ul>
+                <li><em>Pred 5.A:</em> Perturbation of frontoparietal workspace hubs (dlPFC/IPS) shifts global threshold $\theta_t$, reducing Perturbational Complexity Index (PCI) and P3b ignition probability uniformly across exteroceptive and interoceptive channels.</li>
+                <li><em>Pred 5.B:</em> Targeted transcranial focused ultrasound (tFUS) or TMS to anterior insula (aINS) selectively reduces effective interoceptive precision $\Pi^i_{\text{eff}}$ (attenuating HEP amplitude and eliminating cardiac-phase gating) without producing an equivalent global $\theta_t$ shift on neutral exteroceptive detection.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Cluster B — Protocol 6 (Intracranial EEG Ignition Bifurcation Dynamics, $N \ge 20$):</strong>
+              <ul>
+                <li><em>Pred 6.A (Bistability):</em> Trial-by-trial high-gamma ($70\text{--}150\text{ Hz}$) trajectories in frontoparietal contacts exhibit bimodal post-stimulus attractors on threshold-titrated trials.</li>
+                <li><em>Pred 6.B (Critical Slowing &amp; Minimal Dwell):</em> Pre-ignition trials show rising lag-1 autocorrelation ($\text{AC1}$) and variance immediately prior to threshold crossing, followed by rapid transition (minimal intermediate-state dwell time).</li>
+                <li><em>Pred 6.C (Transient Spectral Radius Approach):</em> Time-resolved VAR/Jacobian spectral radius $\hat{\rho}(t)$ rises from baseline $[0.70, 0.95]$ to $\hat{\rho}(t) \to 1.0 \pm 0.05$ within $50\text{ ms}$ of ignition onset ($p < 0.01$, $\text{BF}_{10} \ge 100$).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p2-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6–7. Competing Substrates, Scope Boundaries &amp; Conclusion</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p2-sec6" class="collapsible-content hidden">
+          <p>
+            <strong>Architectural Scope Boundary:</strong> Continuous-time liquid reservoir dynamics govern sub-second to $\sim 2\text{ s}$ perceptual and task-onset windows (strata L1–L2). Fast brainstem and spinal reflexes (stratum L0, $\sim 10\text{--}100\text{ ms}$) execute below the cortical ignition threshold without $\Pi/\theta$ gating. Conversely, multi-minute task sets, narrative episode integration, and identity priors (strata L2–L4, minutes to years) exceed the $\sim 2\text{ s}$ fading-memory ceiling of local cortical liquids and require hierarchical nesting across slower neuroendocrine and hippocampal–cortical substrates, developed in Paper 3.
+          </p>
+          <p>
+            <strong>Conclusion:</strong> By grounding APGI in continuous-time Liquid Neural Network dynamics, Paper 2 resolves how a wet, noisy, $20\text{ W}$ neocortex implements precision-weighted accumulation and allostatic phase transitions without violating biophysical constraints.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 3: CONSCIOUSNESS NESTS ACROSS TIME (MULTI-SCALE HIERARCHY)      -->
+    <!-- ===================================================================== -->
+    <div id="paper3" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 3: Consciousness Nests Across Time (Multi-Scale Hierarchy)</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper3', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper3', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Multi-Scale Thesis</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p3-abstract" class="collapsible-content">
+          <p><strong>Full Title:</strong> Consciousness Nests Across Time: A Five-Level Hierarchical Extension of Allostatic Precision-Gated Ignition</p>
+          <p><strong>Author &amp; Status:</strong> Dimitry Pesochin &middot; Third article in the APGI series (Pesochin, 2026g), submitted for publication.</p>
+          <p>
+            Conscious experience integrates information across timescales spanning nine orders of magnitude—from millisecond perceptual binding to years-long autobiographical identity. Single-level ignition models account for isolated perceptual flashes ($\sim 300\text{ ms}$) but leave temporal continuity and narrative selfhood unexplained. We extend APGI into a five-stratum hierarchical architecture (<strong>strata L0–L4</strong>) in which a single scale-invariant precision-gated rule ($\Pi_\ell \cdot |\varepsilon_\ell| > \theta_\ell$) operates across four igniting substrates (L1–L4) above a sub-APGI reflexive base (L0). Superposing geometrically spaced Ornstein–Uhlenbeck threshold processes across strata yields emergent scale-free $1/f^\beta$ dynamics with a predicted broadband Hurst exponent $H \approx 0.85\text{--}0.95$ (and $H \approx 0.65\text{--}0.75$ when EEG envelope sampling is restricted to L0–L2) and an aperiodic EEG spectral crossover at $\sim 3.2\text{ Hz}$. We derive computational psychiatry phenotypes for Major Depressive Disorder (MDD), Schizophrenia, and Disorders of Consciousness (Protocol 7, $N = 110$).
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1. Introduction: Temporal Depth of Experience</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec1" class="collapsible-content hidden">
+          <p>
+            Human awareness is neither a sequence of disconnected snapshots nor a continuous undifferentiated stream; it is temporally nested. Immediate sensory events (L1) unfold within ongoing task goals (L2), which are contextualized by daily narrative episodes (L3) and long-term self-models (L4). Neuroanatomically, this temporal hierarchy mirrors the cortical unimodal-to-transmodal gradient (Margulies et al., 2016) and intrinsic neural timescales (Hasson et al., 2015; Murray et al., 2014). Paper 3 formalizes how discrete allostatic ignition bottlenecks at each temporal stratum couple bidirectionally to produce unified temporal depth.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec2" role="button" tabindex="0" aria-expanded="false">
+          <h2>2. Five-Level Hierarchical Architecture (Strata L0–L4)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec2" class="collapsible-content hidden">
+          <p><em>Terminological Convention (Paper 4, §3.1):</em> Temporal levels are strictly designated <strong>Strata L0–L4</strong> and are never labeled "Tiers" (which denote epistemic evidentiary currencies).</p>
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 1 (Paper 3). Five-Stratum Hierarchical APGI Architecture (L0–L4)</strong></caption>
+              <thead>
+                <tr>
+                  <th>Stratum</th>
+                  <th>Integration Timescale ($\tau_{\text{int}}$)</th>
+                  <th>Biological Substrate</th>
+                  <th>Dominant Neuromodulator</th>
+                  <th>APGI Ignition Status &amp; Parameters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Stratum L0</strong></td>
+                  <td>$\sim 10\text{--}100\text{ ms}$</td>
+                  <td>Brainstem, superior colliculus, spinal reflex arcs</td>
+                  <td>Fast phasic NE / brainstem reflexes</td>
+                  <td><strong>Sub-APGI:</strong> No $\Pi/\theta/\tau_{\text{ign}}$ gating; feeds raw bottom-up error drive into L1</td>
+                </tr>
+                <tr>
+                  <td><strong>Stratum L1</strong></td>
+                  <td>$\sim 100\text{ ms--}3\text{ s}$</td>
+                  <td>Local sensory &amp; unimodal cortical microcircuits (L2/3–L5)</td>
+                  <td>Acetylcholine (ACh)</td>
+                  <td><strong>Perceptual Ignition:</strong> $(\Pi_1, \theta_1, \tau_{\text{ign},1})$; immediate sensory &amp; visceral access</td>
+                </tr>
+                <tr>
+                  <td><strong>Stratum L2</strong></td>
+                  <td>$\sim 1\text{--}30\text{ min}$</td>
+                  <td>Frontoparietal task reservoirs &amp; working-memory loops</td>
+                  <td>Phasic NE / Dopamine (DA)</td>
+                  <td><strong>Task Integration:</strong> $(\Pi_2, \theta_2, \tau_{\text{ign},2})$; goal-set &amp; episode transitions</td>
+                </tr>
+                <tr>
+                  <td><strong>Stratum L3</strong></td>
+                  <td>Hours–Days ($\sim 10^4\text{--}10^5\text{ s}$)</td>
+                  <td>Hippocampal–cortical replay, limbic &amp; circadian circuits</td>
+                  <td>Cortisol / Melatonin / Circadian</td>
+                  <td><strong>Narrative Maintenance:</strong> $(\Pi_3, \theta_3, \tau_{\text{ign},3})$; autobiographical consolidation</td>
+                </tr>
+                <tr>
+                  <td><strong>Stratum L4</strong></td>
+                  <td>Months–Years ($\sim 3.15 \times 10^{10}\text{ ms}$)</td>
+                  <td>Default Mode Network (DMN) &amp; chronic HPA-axis tone</td>
+                  <td>Ultra-slow neuroendocrine</td>
+                  <td><strong>Identity Priors:</strong> $(\Pi_4, \theta_4, \tau_{\text{ign},4})$; core self-model &amp; trait priors</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Geometric Level-Count Relation:</strong> Across a bounded organismal timescale span $[\tau_{\min}, \tau_{\max}]$ with geometric spacing ratio $k > 1$, the number of discrete igniting strata is determined by:
+          </p>
+          <blockquote>
+            $$ L = \left\lfloor \frac{\log(\tau_{\max} / \tau_{\min})}{\log(k)} \right\rfloor + 1 $$
+          </blockquote>
+          <p>For human neocortical–endocrine span ($\tau_{\min} \approx 0.2\text{ s}$ at L1 to $\tau_{\max} \approx 3.15 \times 10^7\text{ s}$ at L4) with spacing $k \approx 500$, this yields exactly $L = 4$ igniting strata (L1–L4) above the sub-APGI reflexive base L0.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. Cross-Level Dynamics, Coupling &amp; 1/f Derivation</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec3" class="collapsible-content hidden">
+          <h3>3.1–3.3 Top-Down Context, Bottom-Up Errors &amp; Phase–Amplitude Coupling</h3>
+          <p>
+            Strata interact asynchronously across timescales: slow strata ($\ell + 1$) set contextual priors and modulate the baseline threshold $\theta_\ell^*$ of faster strata ($\ell$) via downward coupling $\kappa_{\text{down}}$, while repeated unpredicted ignitions at stratum $\ell$ propagate upward ($\kappa_{\text{up}}$) to force belief updates at stratum $\ell + 1$. Neurophysiologically, cross-stratum coordination is implemented by nested oscillatory <strong>phase–amplitude coupling (PAC)</strong>, wherein slow delta/theta phase gates fast gamma burst amplitude at L1/L2 transitions.
+          </p>
+
+          <h3>3.4 Formal Cross-Level Threshold Coupling Equations</h3>
+          <blockquote>
+            $$ \frac{d\theta_k}{dt} = -\frac{\theta_k - \theta_k^*}{\tau_{\theta,k}} + \kappa_{k,k+1}(\theta_{k+1} - \theta_{k+1}^*) + \beta_k S_k + \eta_k \text{NE}_k(t) + \xi_k(t) $$
+          </blockquote>
+          <p>
+            for $k \in \{1, 2, 3, 4\}$, where $\tau_{\theta,k}$ increases geometrically across strata, $\kappa_{k,k+1}$ couples slow allostatic drift from stratum $k+1$ into stratum $k$, and $\beta_k S_k$ captures cumulative metabolic load from local ignition activity.
+          </p>
+
+          <h3>3.5 Analytical Derivation of Emergent $1/f^\beta$ Scale-Free Dynamics</h3>
+          <p>
+            Each stratum's Ornstein–Uhlenbeck threshold fluctuation process has a Lorentzian power spectral density $S_k(f) = \frac{\sigma_k^2 \tau_k^2}{1 + (2\pi f \tau_k)^2}$. Superposing independent or weakly coupled processes across the four igniting strata yields:
+          </p>
+          <blockquote>
+            $$ S_\theta(f) = \sum_{\ell=1}^{4} \frac{\sigma_\ell^2 \tau_\ell^2}{1 + (2\pi f \tau_\ell)^2} \propto \frac{1}{f^\beta} $$
+          </blockquote>
+          <p>
+            Over intermediate frequencies bounded by $\tau_4^{-1} \ll f \ll \tau_1^{-1}$, the sum of geometrically spaced Lorentzians generates an emergent aperiodic $1/f^\beta$ power law with predicted broadband Hurst exponent <strong>$H \approx 0.85\text{--}0.95$</strong> ($\alpha_{\text{DFA}} \approx 0.85\text{--}0.95$ under the fractional Gaussian noise convention). When EEG envelope sampling is restricted to fast cortical dynamics (L0–L2), the predicted exponent shifts to <strong>$H \approx 0.65\text{--}0.75$</strong>, accompanied by a characteristic aperiodic spectral knee crossover at <strong>$f_{\text{knee}} \approx \frac{1}{2\pi \tau_1} \approx 3.2\text{ Hz}$</strong> (for $\tau_1 \approx 50\text{ ms}$).
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4–5. Computational Psychiatry &amp; Protocol 7 (DoC)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec4" class="collapsible-content hidden">
+          <h3>4. Stratum-Specific Computational Psychiatry Phenotypes</h3>
+          <ul>
+            <li><strong>Major Depressive Disorder (MDD):</strong> Characterized by chronic allostatic overload at L3–L4, producing global threshold elevation ($\theta_k \uparrow$ across strata) paired with blunted interoceptive precision ($\Pi^i_{\text{eff}} \downarrow$) and flattened somatic-marker sensitivity ($\beta_{\text{SM}} \downarrow$), resulting in psychomotor retardation and reduced conscious reactivity to positive/interoceptive cues.</li>
+            <li><strong>Schizophrenia:</strong> Driven by aberrant, hyper-noisy Level-1 precision weighting ($\Pi^e_1$ dysregulated) coupled with unstable Level-3 narrative thresholds ($\tau_{\theta,3}$ shortened; linked to prefrontal dopaminergic/COMT Val158Met pathways), causing sub-threshold sensory noise to trigger spurious L1 ignitions that destabilize L3 narrative coherence (delusion formation).</li>
+            <li><strong>Anxiety &amp; Panic Disorders:</strong> Elevated somatic-marker gain ($\beta_{\text{SM}} \uparrow$) and baseline interoceptive precision ($\Pi^i_1 \uparrow$) lower the effective barrier for visceral errors, causing benign cardiac or respiratory fluctuations to repeatedly ignite global awareness.</li>
+          </ul>
+
+          <h3>5. Protocol 7: Clinical Validation in Disorders of Consciousness (DoC, $N = 110$)</h3>
+          <p>
+            Protocol 7 (WHO-ICTRP registered; operational specification in Pesochin, 2026f) evaluates $N = 110$ patients across Vegetative State / Unresponsive Wakefulness Syndrome (VS/UWS), Minimally Conscious State (MCS), and Emergent MCS (EMCS) using joint TMS-EEG Perturbational Complexity Index (PCI) and Heartbeat-Evoked Potential (HEP) stratification:
+          </p>
+          <ul>
+            <li><strong>Stratum-Specific Dissociation:</strong> VS/UWS exhibits collapse of both L1 ignition (low PCI) and interoceptive gating (absent HEP); MCS preserves L1/L2 perceptual-interoceptive ignition (intermediate PCI + intact HEP) while failing L3 narrative integration; EMCS restores L3 cross-stratum coupling.</li>
+            <li><strong>Classification Benchmarks:</strong> Joint $(\text{PCI}, \text{HEP})$ hierarchical APGI classifier targets an exploratory diagnostic $\text{AUC} \ge 0.80$ (minimum detectable $\text{AUC} \ge 0.75$) and incremental explained variance $\Delta R^2 \ge 0.05$ over CRS-R clinical scores alone.</li>
+            <li><strong>Modular Parameter Estimation Gate:</strong> Prior to patient inference, the hierarchical Bayesian estimator must pass a pre-registered synthetic recovery gate ($\ge 80\%$ parameter recovery across $500$ synthetic multi-stratum datasets).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p3-sec5" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Discussion &amp; Speculative Extensions</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p3-sec5" class="collapsible-content hidden">
+          <h3>6.1 Relation to Existing Multi-Scale Theories</h3>
+          <p>
+            Unlike Hasson's temporal receptive windows (which describe continuous passive integration gradients) or IIT 3.0/4.0 (which lacks a dynamic metabolic gate), multi-scale APGI posits discrete, metabolically priced ignition thresholds at every stratum L1–L4. Compared to Dehaene's global workspace and Clark's hierarchical active inference, APGI explicitly derives the $1/f^\beta$ aperiodic spectrum and $3.2\text{ Hz}$ knee from superposed allostatic threshold dynamics.
+          </p>
+
+          <h3>6.2 Implications for Artificial Intelligence</h3>
+          <p>
+            Current large-scale AI architectures (e.g., stateless or context-windowed transformers) lack embodied homeostatic stakes, endogenous metabolic scarcity ($c_\theta C_t$), and coupled multi-stratum neuroendocrine cycles (L3–L4). Without genuine allostatic cost–benefit regulation across nested timescales, disembodied digital systems do not instantiate functional allostatic threshold gating.
+          </p>
+
+          <h3>6.3 Quarantined Forward Programme (Non-Core Speculative Extensions)</h3>
+          <div class="callout-box">
+            <strong>Epistemic Quarantine Notice:</strong> The following extensions are explicitly separated from APGI's falsifiable empirical core and carry no confirmatory weight in the current registration: (1) <em>Cultural-linguistic scaffolding</em> as an externalized L4 storage medium extending autobiographical threshold stability; (2) <em>Cross-species stratum scaling</em> (predicting $L=1\text{--}2$ igniting strata in reptiles/birds lacking extensive DMN/hippocampal-neocortical replay vs. $L=4$ in primates); and (3) a <em>5–10 year precision psychiatry RCT roadmap</em> testing threshold-targeted interventions (vagus nerve stimulation + metabolic/circadian stabilization) stratified by baseline $(\Pi^i_{\text{eff}}, \theta_0)$ phenotypes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAPER 4: TIERS, BRIDGES AND BENCHMARKS (EPISTEMIC ARCHITECTURE)       -->
+    <!-- ===================================================================== -->
+    <div id="paper4" class="paper-view">
+      <div class="toolbar">
+        <div class="paper-title-banner">Paper 4: Tiers, Bridges and Benchmarks (Epistemic Architecture)</div>
+        <div class="control-btns">
+          <button onclick="toggleAllInPaper('paper4', true)">Expand All</button>
+          <button onclick="toggleAllInPaper('paper4', false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-abstract" role="button" tabindex="0" aria-expanded="true">
+          <h2>Abstract &amp; Methodological Purpose</h2>
+          <div class="toggle-button"><i class="fas fa-minus"></i></div>
+        </div>
+        <div id="p4-abstract" class="collapsible-content">
+          <p><strong>Full Title:</strong> Tiers, Bridges and Benchmarks: A Three-Tier Epistemic Architecture for Evaluating Theories of Consciousness</p>
+          <p><strong>Author &amp; Status:</strong> Dimitry Pesochin &middot; Fourth article in the APGI series (Pesochin, 2026i), submitted for publication.</p>
+          <p>
+            Consciousness science suffers from chronic tier-confusion: conflating thermodynamic dissipation (joules, ATP), information-theoretic capacity (bits, nats), and algorithmic dynamics (prediction errors, precision weights, ignition thresholds) without quantitative bridge principles. Extending David Marr's (1982) levels of analysis into a physical-to-computational constraint hierarchy, we formalize a <strong>three-tier epistemic architecture</strong> (Tier 1 Thermodynamic $\leftarrow$ Tier 2 Information-Theoretic $\leftarrow$ Tier 3 Computational), twenty methodological standards (S1–S20), and a seven-criterion scoring rubric (C1–C7). We apply this rubric impartially to Global Neuronal Workspace Theory (GNWT), Integrated Information Theory (IIT 3.0/4.0), Predictive Processing / Free Energy Principle (PP/FEP), Recurrent Processing Theory (RPT), and APGI itself, generating 12 tier-stratified falsifiable predictions (P1–P12) and identifying single-trial thermodynamic calorimetry/$^{31}\text{P-MRS}$ as the field's shared primary instrumentation bottleneck.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec1" role="button" tabindex="0" aria-expanded="false">
+          <h2>1–2. Extending Marr &amp; The Twenty Methodological Standards (S1–S20)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec1" class="collapsible-content hidden">
+          <h3>1. Inverting Marr into an Evidentiary Constraint Hierarchy</h3>
+          <p>
+            Whereas Marr (1982) ordered inquiry top-down from computational goal to algorithm to physical implementation, evaluating physical realizability in consciousness science requires tracking evidentiary currencies bottom-up: <strong>Tier 1 (Thermodynamic: Joules / ATP)</strong> constrains <strong>Tier 2 (Information-Theoretic: Bits / Nats)</strong>, which in turn constrains <strong>Tier 3 (Computational/Algorithmic: $\varepsilon, \Pi, F, d', \text{AUC}$)</strong>. A theory that posits unlimited computational precision or continuous global broadcast at Tier 3 without accounting for Tier-2 channel capacity ($\sim 30\text{--}50\text{ bits/s}$) or Tier-1 metabolic dissipation violates physical consistency.
+          </p>
+
+          <h3>2. The Twenty Methodological Standards (S1–S20)</h3>
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 1 (Paper 4). Twenty Methodological Standards for Consciousness Theories</strong></caption>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Standards</th>
+                  <th>Core Requirement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mechanism &amp; Formalism (S1–S8)</strong></td>
+                  <td>S1 Mathematical Explicitness; S2 State-Transition Rule; S3 Timescale Specification; S4 Threshold/Selection Criterion; S5 Channel Integration Rule; S6 Noise &amp; Stochasticity; S7 Parameter Identifiability; S8 Boundary/Reset Conditions</td>
+                  <td>Every latent variable must be defined by explicit equations, units, dynamic timescales, and verified parameter recovery bounds.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ontology &amp; Tier Hygiene (S9–S12)</strong></td>
+                  <td>S9 Tier Separation ($F$ vs. $G$); S10 Downward Bridge Specification; S11 Access vs. Phenomenal Scope ($\Phi$-boundary); S12 Substrate Realizability</td>
+                  <td>Strict separation of thermodynamic, informational, and algorithmic currencies; explicit quarantine of hard-problem claims.</td>
+                </tr>
+                <tr>
+                  <td><strong>Empirical Scope &amp; Falsification (S13–S20)</strong></td>
+                  <td>S13 Proxy Validation Gate; S14 Pre-Registered Falsifiers; S15 Quantitative Effect Bounds; S16 Bayesian + Frequentist Decision Rules; S17 Confound/Arousal Control; S18 Adversarial Benchmark Comparison; S19 Clinical/Pathological Generalization; S20 Open Code &amp; Seed Archiving</td>
+                  <td>Claims must rest on validated neural proxies, severity-graded falsification criteria, and out-of-sample model comparison.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec3" role="button" tabindex="0" aria-expanded="false">
+          <h2>3. The Three-Tier Epistemic Architecture &amp; Bridge Principles</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec3" class="collapsible-content hidden">
+          <h3>3.1 Canonical Tier &amp; Axis Conventions</h3>
+          <ul>
+            <li><strong>Epistemic Tiers (Evidentiary Currency):</strong>
+              <ul>
+                <li><em>Tier 1 (Thermodynamic):</em> Physical energy and metabolic flux ($\text{Joules}, \text{Watts}, \text{ATP molecules}, \text{CMRO}_2, \text{CMR}_{\text{glc}}$).</li>
+                <li><em>Tier 2 (Information-Theoretic):</em> Channel capacity, entropy, mutual information, and transfer entropy ($\text{bits}, \text{nats}, \text{bits/s}$).</li>
+                <li><em>Tier 3 (Computational/Algorithmic):</em> Inference variables, prediction errors, precision weights, variational free energy $F$, psychometric $d'$, and classification $\text{AUC}$.</li>
+              </ul>
+            </li>
+            <li><strong>Orthogonal Temporal Strata:</strong> Designated strictly as <strong>Strata L0–L4</strong> (Paper 3) and never labeled "Tiers".</li>
+            <li><strong>Phenomenal Boundary:</strong> Designated as the <strong>$\Phi$-boundary</strong>, lying explicitly outside Tiers 1–3 (never labeled "Tier 4").</li>
+            <li><strong>Falsification Severity Grades:</strong> <strong>Severity A</strong> (disconfirms a load-bearing commitment directly), <strong>Severity B</strong> (requires auxiliary/implementation revision), and <strong>Severity C</strong> (peripheral/exploratory adjustment).</li>
+          </ul>
+
+          <h3>3.2–3.3 Open Conjectures Register &amp; Downward Bridge Principles</h3>
+          <p>
+            Only downward bridges from computational models to physical constraints are defined; upward deductive bridges ($1 \to 2$ or $2 \to 3$) are deliberately left unspecified to avoid physicalist reductionism:
+          </p>
+          <ul>
+            <li><strong>BP($\text{Tier } 3 \to \text{Tier } 2$) — Approximate-Inference Bridge:</strong> Maps variational free energy reduction $\Delta F$ and precision-weighted surprise $S_t$ to Shannon mutual information $I(X; Y)$ and transfer entropy $\text{TE}$, conditional on a pre-specified bit-count-fixing convention.</li>
+            <li><strong>BP($\text{Tier } 2 \to \text{Tier } 1$) — Thermodynamic Overhead Bridge ($\kappa$):</strong> Maps ignition-event information $N_{\text{event}}$ to ATP expenditure $N_{\text{ATP,event}} = \kappa \cdot N_{\text{event}}$, bounded below at the erasure reset by the Landauer consistency floor $E_{\min} \ge N_{\text{erase}} k_B T \ln 2$ ($2.97 \times 10^{-21}\text{ J/bit}$ at $310\text{ K}$).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec4" role="button" tabindex="0" aria-expanded="false">
+          <h2>4–5. Disambiguation of Core Constructs &amp; 7-Criterion Rubric (C1–C7)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec4" class="collapsible-content hidden">
+          <h3>4. Construct Disambiguation</h3>
+          <p>
+            <strong>Free Energy ($F$ vs. $G$):</strong> Variational free energy $F$ (measured in nats, Tier 3) is an information-theoretic bound on sensory surprise; Gibbs free energy $G$ (measured in joules, Tier 1) is a thermodynamic potential governing ATP hydrolysis. Minimizing $F$ does not automatically minimize $G$ unless linked via calibrated bridge principles. Similarly, <strong>"efficiency"</strong> is tier-indexed: $\text{J/bit}$ or $\text{ATP/bit}$ at Tier 1; $\text{nats/unit precision}$ at Tier 2; and $\Delta\varepsilon/\text{cycle}$ at Tier 3.
+          </p>
+
+          <h3>5. Seven-Criterion Evaluation Rubric (C1–C7, 0–2 Scale per Criterion)</h3>
+          <ol>
+            <li><strong>C1 — Tier Transparency ($0\text{--}2$):</strong> Explicit separation of thermodynamic, informational, and computational claims without currency conflation.</li>
+            <li><strong>C2 — Bridge Principles ($0\text{--}2$):</strong> Formal mathematical specification of downward links ($\text{Tier } 3 \to 2$ and $\text{Tier } 2 \to 1$).</li>
+            <li><strong>C3 — Quantitative Benchmarks ($0\text{--}2$):</strong> Stated numerical bounds, timescales, bandwidths, and energetic orders of magnitude.</li>
+            <li><strong>C4 — Falsification Conditions ($0\text{--}2$):</strong> Pre-registered Severity-A disconfirmation rules with joint frequentist and Bayesian thresholds.</li>
+            <li><strong>C5 — Alternative Comparison ($0\text{--}2$):</strong> Explicit discriminating paradigms contrasting the theory against matched rivals.</li>
+            <li><strong>C6 — Evolutionary &amp; Metabolic Plausibility ($0\text{--}2$):</strong> Account of why the mechanism evolved under biological energy scarcity.</li>
+            <li><strong>C7 — Causal &amp; Clinical Roadmap ($0\text{--}2$):</strong> Perturbational (TMS/tFUS/pharmacology) and clinical translation protocols.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec6" role="button" tabindex="0" aria-expanded="false">
+          <h2>6. Comparative Audits of Major Frameworks (Table 7 &amp; Chart)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec6" class="collapsible-content hidden">
+          <div class="table-wrapper">
+            <table>
+              <caption><strong>Table 7 (Paper 4). Cross-Framework Epistemic Audit Across Tiers and Bridges</strong></caption>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>GNWT</th>
+                  <th>IIT 3.0 / 4.0</th>
+                  <th>PP / FEP</th>
+                  <th>RPT</th>
+                  <th>APGI (Self-Audit)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tier 3 (Computational)</strong></td>
+                  <td>Strong (ignition, P3b)</td>
+                  <td>Underdeveloped</td>
+                  <td>Strong (PE, precision)</td>
+                  <td>Moderate (local recurrence)</td>
+                  <td>Strong ($\Pi \cdot |\varepsilon| > \theta_t$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tier 2 (Information)</strong></td>
+                  <td>Unaddressed</td>
+                  <td>Intractable at bio-scale ($\Phi$)</td>
+                  <td>Partial (variational $\to$ MI)</td>
+                  <td>Unaddressed</td>
+                  <td>Partial ($\sim 40\text{ bits/s}$; MI pending)</td>
+                </tr>
+                <tr>
+                  <td><strong>Tier 1 (Thermodynamic)</strong></td>
+                  <td>Weak (qualitative)</td>
+                  <td>Speculative</td>
+                  <td>Conflated ($F$ vs. $G$)</td>
+                  <td>Unaddressed</td>
+                  <td>Grounded, unmeasured</td>
+                </tr>
+                <tr>
+                  <td><strong>Bridge $3 \to 2$</strong></td>
+                  <td>Absent</td>
+                  <td>Absent</td>
+                  <td>Partial (math-derived)</td>
+                  <td>Absent</td>
+                  <td>Partial (Approx. Inference)</td>
+                </tr>
+                <tr>
+                  <td><strong>Bridge $2 \to 1$</strong></td>
+                  <td>Absent</td>
+                  <td>Absent</td>
+                  <td>Absent</td>
+                  <td>Absent</td>
+                  <td>Specified ($\kappa$), unmeasured</td>
+                </tr>
+                <tr>
+                  <td><strong>Rubric Total (Max 14.0)</strong></td>
+                  <td><strong>10.1 / 14.0</strong></td>
+                  <td><strong>4.5 / 14.0</strong></td>
+                  <td><strong>8.8 / 14.0</strong></td>
+                  <td><strong>6.2 / 14.0</strong></td>
+                  <td><strong>10.6 / 14.0</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Primary Falsification Gap</strong></td>
+                  <td>Threshold mechanism unspecified</td>
+                  <td>$\Phi$ uncomputable in vivo</td>
+                  <td>No conscious-access gate</td>
+                  <td>"Sufficient" recurrence undefined</td>
+                  <td>$\kappa$ ($\text{ATP/bit}$) unmeasured</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="chart-container">
+            <canvas id="auditChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec7" role="button" tabindex="0" aria-expanded="false">
+          <h2>7. Self-Application: APGI Audit &amp; 12 Falsifiable Predictions (P1–P12)</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec7" class="collapsible-content hidden">
+          <p>Applying the three-tier architecture to APGI yields 12 tier-stratified predictions (P1–P12), four per tier:</p>
+          <ul>
+            <li>
+              <span class="badge">Tier 3: Computational (P1–P4)</span>
+              <ul>
+                <li><strong>P1 (Cholinergic Threshold Shift):</strong> Nicotinic agonist (physostigmine) lowers effective threshold $\theta_t$ and enhances HEP/precision gating ($d \ge 0.50$, $\text{BF}_{10} \ge 100$).</li>
+                <li><strong>P2 (Critical Slowing):</strong> Near-threshold trials exhibit rising lag-1 autocorrelation ($\text{AC1}$) prior to ignition bifurcation.</li>
+                <li><strong>P3 (Causal Broadcast Disruption):</strong> Frontoparietal TMS at $200\text{--}300\text{ ms}$ post-stimulus abolishes conscious report and P3b while sparing unconscious masked priming ($S_t > 0, B(t)=0$).</li>
+                <li><strong>P4 (Single-Trial Decoding):</strong> Joint $(\Pi^e, \Pi^i_{\text{eff}}, \theta_t)$ state estimation decodes single-trial awareness reports at $\text{AUC} \ge 0.80$.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="badge">Tier 2: Information-Theoretic (P5–P8)</span>
+              <ul>
+                <li><strong>P5 (Attentional Mutual Information):</strong> Valid attentional cueing increases stimulus–workspace mutual information by $\Delta\text{MI} \ge 1.0\text{ bit}$ on ignited trials.</li>
+                <li><strong>P6 (Conscious Bandwidth Ceiling):</strong> Peak global broadcast rate asymptotes at $30\text{--}50\text{ bits/s}$ under rapid serial presentation, bounded by refractory reset $\delta_{\text{reset}}$.</li>
+                <li><strong>P7 (Neyman–Pearson Optimality):</strong> Allostatic $\theta_t$ tracks within $2\text{ SD}$ of the Bayes-optimal Neyman–Pearson false-alarm/miss tradeoff under shifting reward/cost contingencies.</li>
+                <li><strong>P8 (Interoceptive Transfer Entropy):</strong> Anterior insula $\to$ frontoparietal transfer entropy ($\text{TE}$) exceeds exteroceptive $\text{TE}$ by $\ge 0.05\text{ bits/trial}$ under somatic threat conditioning.</li>
+              </ul>
+            </li>
+            <li>
+              <span class="badge">Tier 1: Thermodynamic (P9–P12)</span>
+              <ul>
+                <li><strong>P9 (Ignition Metabolic Surge):</strong> Sustained global ignition elicits a $\ge 10\%$ local rise in $\text{CMRO}_2/\text{CMR}_{\text{glc}}$ within frontoparietal hubs relative to matched sub-threshold trials.</li>
+                <li><strong>P10 (Gated Energetic Savings):</strong> Threshold-gated broadcast reduces cumulative network ATP expenditure by $\ge 20\%$ compared to continuous un-gated broadcasting at matched target detection.</li>
+                <li><strong>P11 (Metabolic Depletion Threshold Shift):</strong> Systemic metabolic stress ($16\text{ h}$ fast / $4\text{ h}$ AX-CPT) elevates $\theta_t$ by $\ge 0.3\text{ SD}$ ($\eta_p^2 \ge 0.06$), selectively suppressing low-priority interoceptive access.</li>
+                <li><strong>P12 (Per-Bit Overhead Calibration):</strong> Under matched event-energy and event-information calibration, single-ignition cost $\kappa$ lies within the registered consistent/review band $[10, 10^4]\text{ ATP/bit}$ above the Landauer floor (retirement triggered if replicated calibrations fall outside).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header" data-target="p4-sec8" role="button" tabindex="0" aria-expanded="false">
+          <h2>8–9. Discussion, Blinded External Validation &amp; Conclusion</h2>
+          <div class="toggle-button"><i class="fas fa-plus"></i></div>
+        </div>
+        <div id="p4-sec8" class="collapsible-content hidden">
+          <h3>8. Theory-Neutral Infrastructure &amp; Blinded Validation Protocol</h3>
+          <p>
+            To prevent authorial bias in rubric scoring, Paper 4 specifies a <strong>Blinded External Validation Protocol</strong> in which independent raters score anonymized formal specifications of competing consciousness theories using the 20 standards (S1–S20) and 7-criterion rubric (C1–C7), requiring inter-rater reliability $\text{ICC}(2,k) \ge 0.80$.
+          </p>
+          <h3>9. Conclusion: Resolving the Shared Tier-1 Instrumentation Gap</h3>
+          <p>
+            Every major theory of consciousness—GNWT, IIT, PP/FEP, RPT, and APGI—currently relies on indirect hemodynamic or behavioral proxies at Tier 1. Establishing single-trial thermodynamic instrumentation—specifically high-field $^{31}\text{P}$ magnetic resonance spectroscopy ($^{31}\text{P-MRS}$ for ATP/PCr turnover) paired with fast optical/two-photon mitochondrial imaging in animal models—represents the priority empirical milestone for turning consciousness science into a physically grounded discipline.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // --- Tab Switching Across Papers 1–4 ---
+      const paperTabs = document.querySelectorAll(".paper-tab");
+      const paperViews = document.querySelectorAll(".paper-view");
+
+      paperTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const targetPaper = tab.getAttribute("data-paper");
+
+          paperTabs.forEach(t => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+
+          paperViews.forEach(view => {
+            view.classList.toggle("active", view.id === targetPaper);
+          });
+
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+          }
+        });
+      });
+
+      // --- Collapsible Sections Logic ---
+      const sectionHeaders = document.querySelectorAll(".section-header");
+
+      function setSectionState(header, expand) {
+        const targetId = header.getAttribute("data-target");
+        const targetElement = document.getElementById(targetId);
+        const icon = header.querySelector(".toggle-button i");
+        if (!targetElement) return;
+
+        if (expand) {
+          targetElement.classList.remove("hidden");
+          header.setAttribute("aria-expanded", "true");
+          icon.className = "fas fa-minus";
+        } else {
+          targetElement.classList.add("hidden");
+          header.setAttribute("aria-expanded", "false");
+          icon.className = "fas fa-plus";
+        }
+      }
+
+      sectionHeaders.forEach(header => {
+        header.addEventListener("click", () => {
+          const targetId = header.getAttribute("data-target");
+          const targetElement = document.getElementById(targetId);
+          const isHidden = targetElement.classList.contains("hidden");
+          setSectionState(header, isHidden);
+          if (isHidden && window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([targetElement]);
+          }
+        });
+
+        header.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            header.click();
+          }
+        });
+      });
+
+      // Global helper for Expand All / Collapse All buttons
+      window.toggleAllInPaper = function (paperId, expand) {
+        const container = document.getElementById(paperId);
+        if (!container) return;
+        const headers = container.querySelectorAll(".section-header");
+        headers.forEach(h => setSectionState(h, expand));
+        if (expand && window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise([container]);
+        }
+      };
+
+      // --- Paper 4 Comparative Audit Chart (Figure 2 Representation) ---
+      const auditCanvas = document.getElementById("auditChart");
+      if (auditCanvas) {
+        const ctx = auditCanvas.getContext("2d");
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: [
+              "C1 Transparency",
+              "C2 Bridges",
+              "C3 Benchmarks",
+              "C4 Falsification",
+              "C5 Alternatives",
+              "C6 Evolution",
+              "C7 Causal Path"
+            ],
+            datasets: [
+              {
+                label: "GNWT (10.1/14)",
+                data: [1.6, 1.5, 1.4, 1.2, 1.6, 1.6, 1.2],
+                backgroundColor: "#2563eb"
+              },
+              {
+                label: "IIT 3.0/4.0 (4.5/14)",
+                data: [1.2, 0.0, 0.7, 0.6, 1.0, 1.0, 0.0],
+                backgroundColor: "#16a34a"
+              },
+              {
+                label: "PP / FEP (8.8/14)",
+                data: [1.6, 1.2, 1.1, 1.1, 1.5, 1.3, 1.0],
+                backgroundColor: "#dc2626"
+              },
+              {
+                label: "RPT (6.2/14)",
+                data: [1.2, 0.2, 0.8, 0.9, 1.2, 1.0, 0.9],
+                backgroundColor: "#d97706"
+              },
+              {
+                label: "APGI Self-Audit (10.6/14)",
+                data: [1.8, 1.6, 1.2, 1.5, 1.7, 1.6, 1.2],
+                backgroundColor: "#111111"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+                labels: { font: { family: "'Inter', sans-serif", size: 11 } }
+              },
+              title: {
+                display: true,
+                text: "Comparative Rubric Scores Across Frameworks (0–2 Scale per Criterion)",
+                font: { family: "'Inter', sans-serif", size: 12, weight: "bold" }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 2.0,
+                ticks: { stepSize: 0.5 }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
