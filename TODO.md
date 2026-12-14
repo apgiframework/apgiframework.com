@@ -1,75 +1,656 @@
-# APGI Tasks
+# Content Comparison: What index-deepseek.html Has That index-1.html Does NOT
 
-### apgiframework.com
-
-- [ ] HIGH — `framework-paper.html`: qualify the somatic-marker prediction and clinical-phenotyping claims as hypotheses; the page already states that no biomarker has been established or validated. See A-7.
-- [ ] LOW — `liquid-networks-paper.html`: reframe the "Disorders of Consciousness" application card as a hedged future research possibility. See A-11.
-- [ ] Add `apgi:last-updated` metadata to remaining content pages; the shared renderer is implemented, but only tagged pages display a date.
-- [ ] Fix stale related-page routes in `site-enhancements.js`: it still links to `/apgi_protocol_reference.html`, `/apgi-experiments.html`, and `/apgi-software-system.html`, which are absent from the current site.
-- [ ] Verify `contact.html`'s POST to `https://api.apgiframework.com/api/contact` end-to-end; the page has client-side success/error handling, but delivery has not been tested here.
-
-### apgi-api
-
-The `apgi-api` source checkout is not present in this workspace; these items have not been verified against that repository.
-
-- [ ] **CRITICAL** — `app/routes/state.py`: add a K7-gate check (feature flag / capability check keyed to per-parameter identifiability status) in front of `GET /v1/sessions/{id}/state`, `/interoception`, `/prediction-errors`, `/somatic-markers`. Until a parameter clears K7, it must be **absent** from the response (not null, not present-with-caveat) — governing doc §3.6's own allow-list model. See CLAIM_AUDIT.md D-7/D-8.
-- [ ] **CRITICAL** — `app/models/schemas.py`: update `PrecisionState`, `IgnitionState`, `SystemStateResponse`, `PredictionErrorsResponse`, `SomaticMarkersResponse` to support the allow-list gating above (fields conditionally omitted, not defaulted to zero/null).
-- [ ] HIGH — `docs/THEORY.md`: add hedging language to the 6 identified lines that state APGI's consciousness constructs as established fact rather than a theoretical model (e.g. "the neural signature of consciousness," "APGI is a neuroscientific theory of consciousness").
-- [ ] MEDIUM — `web/Landing.html`: rewrite marketing copy advertising raw parameter delivery after the K7 gate and allow-list schema changes above are implemented. The API checkout is unavailable here, so the copy has not been verified. See D-9.
-- [ ] LOW — `apgi-api/web/checkout.html`: drop the "Favorable somatic bias registered" flavor text. The `apgi-api` checkout is not present in this workspace, so this remains unverified. See D-10.
-
-## 3. Product/roadmap decisions needed before further work
-
-- [ ] `apgi-api`: is `app/services/task_executor.py` or `app/services/task_execution/task_executor.py` authoritative? (Possible dead duplicate.)
-- [ ] `apgi-api`: is `app/tasks/experimental_tasks.py` production-bound or scaffolding that should be renamed/flagged?
-- [ ] `apgi-api`: is `tests/e2e/`'s empty scaffold (conftest only, zero test files) planned or abandoned?
-- [ ] `apgi-api`: confirm `pyproject.toml`'s `--cov-fail-under=100` is intentional and currently achievable.
-- [ ] `apgi-api`: `deployment/kubernetes/redis-cluster.yaml` — Cloud Run + Memorystore, or a genuine intent to self-host Redis? Needed before Phase 7 of DEPLOY_PLAN.md.
-- [ ] `apgi-api`: does `docs/DEPLOYMENT.md` reference the stale AWS terraform/K8s? Needs a rewrite pass alongside the infra rewrite either way.
-
-## Security & infrastructure
-
-- [ ] CSRF token validation — server-side verification on state-changing requests
-- [ ] Rate limiting — 5/min on login, 3/hour on password reset
-- [ ] Account lockout — lock after 10 failed attempts (30-min cooldown)
-- [ ] Password reset expiration — 24-hour expiration, one-time use
-- [ ] Session management — HttpOnly cookie auth & validation
-- [ ] reCAPTCHA verification — backend token verification (pairs with `assets/js/recaptcha-helper.js` in §3's roadmap list)
-- [ ] Webhook signature verification — Stripe webhook security
-- [ ] Complete apex HTTPS: `www.apgiframework.com` works, but the apex domain currently has a Namecheap redirect and no HTTPS listener. Follow `DEPLOY_RUNBOOK.md` to configure A/AAAA records and wait for the Cloud Run certificate.
-- [ ] Database permissions — least-privilege user access
-- [ ] Access logging — security event logging & monitoring
-- [ ] Secure configuration — verify API-side environment-secret handling in `apgi-api`; its checkout is unavailable here. Never place secrets in frontend assets.
-
-Most backend-specific items belong to `apgi-api`, whose source checkout is not present in this workspace; verify them there before changing their status.
-
-## apgi-api — structural/code tasks
-
-- [ ] Delete `requirements-prod.txt` — confirmed stale, missing `stripe`/`pyotp`/`cryptography`/`aiohttp`; would break the build if the Dockerfile were ever switched to use it (it currently uses `requirements.txt`).
-- [ ] Archive `web/Landing.html` and `web/API.html` — unwired, duplicate the real marketing/API-doc content that should live on `apgiframework.com`/its API-docs surface instead.
-- [ ] Decide fate of `web/register.html` and `web/checkout.html` — both hardcode `http://127.0.0.1:8000`; either env-configure the API base URL for real use, or archive as dev scratch pages.
-- [ ] Resolve `app/create_db.py` / `create_demo_user.py` / `reset_db.py` / `alter_alembic.py` shipping inside the prod image (Dockerfile currently `COPY app/` wholesale) — confirm intended or exclude via `.dockerignore`.
-- [ ] Move or rename `app/tests/api_contract_tests.py` — lives inside `app/` rather than `tests/`, inconsistent with the rest of the suite.
-- [ ] Run a `git filter-repo`/BFG pass to scrub the old `.env` blob still recoverable from git history (4 commits, `f3c25b5`→`0a6ad9d`) — low urgency given placeholder content, but real hygiene debt.
-
-
-## Deployment infrastructure — both repos (per DEPLOY_PLAN.md)
-
-- [ ] Rewrite `apgi-api/deployment/terraform/main.tf` for GCP — the existing file targets AWS (VPC, RDS, ElastiCache) and cannot be adapted, only rewritten, before any staging deploy can proceed. See DEPLOY_PLAN.md Phase 3.
-- [ ] Archive `apgi-api/deployment/kubernetes/postgres-shards.yaml` (conflicts with managed Cloud SQL target) and `hpa.yaml`/`service.yaml`/`deployment.yaml` if Cloud Run is adopted (redundant with serverless autoscaling).
-- [ ] Implement the signed audit log for scoring/report access (governing doc §9.2.1) — does not exist anywhere in `apgi-api` today; the governing doc calls this "the cheapest of the seven controls and the highest-leverage." See DEPLOY_PLAN.md Phase 7.
-- [ ] Implement the `cohort_type`-required norms service (governing doc §5) — replaces the neutral fallback in `assessment.html` with a real, versioned pipeline when reference data is available.
-- [ ] Implement the tested cascading-deletion job across Cloud SQL, Cloud Storage, and BigQuery (governing doc §7.4/§9.2.1) — run against a seeded test participant on every deploy in staging before trusting it in production.
-- [ ] Migrate Celery workers from self-hosted to Cloud Run Jobs (`apgi-jobs`).
-- [ ] Stand up Cloud Scheduler jobs for monthly re-scoring, retest reminders, norm refreshes.
-- [ ] Add a GCP deploy job to `apgi-api/.github/workflows/ci.yml` — currently lint/typecheck/security/test/build/docs only, no deploy step.
+## Summary
+ **index-deepseek.html contains unique content, features, and information that are entirely absent from index-1.html**. This document catalogs what index-deepseek adds to the framework.
 
 ---
 
-## Human action required — cannot be automated
+## 1. COMPREHENSIVE RESEARCH INFRASTRUCTURE & GOVERNANCE
 
-- [ ] OSF pre-registration (governing doc §0.1) — required before any pilot recruitment.
-- [ ] Privacy lawyer review of the item bank (governing doc §7.2) — required given Article 9 special-category-data exposure (interoceptive/mood items).
-- [ ] IRB approval — commercial IRB, university affiliation, or professional-association ethics committee (governing doc §7.3); attach the approval number to the OSF registration during the pilot phase, not later.
-- [ ] Data-residency decision for EU participants (concrete GCP region choice).
-- [ ] Decide and state in the consent text whether research consent is irrevocable for already-published aggregate results.
+### A. Explicit Governance & Transparency Section (/governance)
+- **Status:** COMPLETE IN DEEPSEEK, MISSING IN index-1
+- **Location in deepseek:** Lines 2250-2300
+- **Contains:**
+  - Governance principles table (10 explicit principles)
+  - Scientific change control workflow (7 steps)
+  - Scientific corrections submission process
+  - Canonical source authority documentation
+  - Prospective registration requirements
+  - Version control and evidence traceability
+  - Falsification integrity preservation
+  - Conflict disclosure requirements
+
+### B. Scientific Corrections & Change Management
+- **Status:** DOCUMENTED IN DEEPSEEK ONLY
+- **Features:**
+  - Explicit process for submitting mathematical inconsistencies
+  - Implementation discrepancy reporting
+  - Citation error correction
+  - Methodological concern submission
+  - Contradictory evidence channels
+  - Change control approval workflow
+  - Historical record preservation
+
+### C. Privacy & Data Handling Policy (/privacy)
+- **Status:** COMPLETE IN DEEPSEEK, MINIMAL IN index-1
+- **Location in deepseek:** Lines 2170-2220
+- **Coverage:**
+  - Data transparency disclosure requirements
+  - 9-point information disclosure table
+  - Research participation governance
+  - Clinical and sensitive information guidelines
+  - Service-specific privacy documentation
+  - Participant rights and procedures
+  - Data retention specifications
+  - Research ethics application
+
+### D. Research & Development Roadmap (/roadmap)
+- **Status:** DETAILED IN DEEPSEEK, ABSENT IN index-1
+- **Location in deepseek:** Lines 2050-2130
+- **Contains:**
+  - 5 sequential milestone blocks (Q4 2026 → Q4 2027)
+  - December 2026 scientific release plan
+  - Q1 2027 independent evaluation phase
+  - Q2 2027 empirical research preparation
+  - Q3 2027 research and software expansion
+  - Q4 2027 scientific progress assessment
+  - Long-term objectives articulation
+  - Version-dependency commitments
+
+### E. Comprehensive Release History & Versioning (/releases)
+- **Status:** DETAILED TABLE IN DEEPSEEK, BASIC IN index-1
+- **Features:**
+  - APGI v1.2 planned release (Dec 7, 2026)
+  - APGI v1.1 archived release (Oct 22, 2026)
+  - Version-specific DOI tracking
+  - Release record requirements (10 items):
+    - Framework version identification
+    - Release date chronology
+    - Version-specific DOI
+    - Concept DOI persistence
+    - Git commit and tag records
+    - File hash verification
+    - Changelog documentation
+    - Verification report requirements
+    - Known limitations disclosure
+    - License specifications
+  - Historical integrity preservation procedures
+
+---
+
+## 2. COMMUNITY & ENGAGEMENT INFRASTRUCTURE
+
+### A. Student Research Opportunities (/students)
+- **Status:** DETAILED IN DEEPSEEK, MINIMAL IN index-1
+- **Location in deepseek:** Lines 1920-1980
+- **Contains:**
+  - 15 specific research projects with difficulty levels
+  - Undergraduate project suggestions (5 projects)
+  - Master's thesis topics (5 projects)
+  - Doctoral research proposals (5 projects)
+  - Project documentation standards
+  - Scope and skill requirement descriptions
+  - Credit and supervision clarifications
+
+### B. Open Scientific Challenges Program (/challenges)
+- **Status:** FULLY DEVELOPED IN DEEPSEEK, BASIC IN index-1
+- **Location in deepseek:** Lines 1850-1920
+- **Eight Specific Challenges:**
+  1. **CH-01 Falsification Challenge** - Identify disconfirming evidence
+  2. **CH-02 Threshold vs Sensitivity** - Separation methodology
+  3. **CH-03 Interoceptive Measurement Challenge** - HEP proxy validation
+  4. **CH-04 APGI Proof Challenge** - Mathematical obligations (Lean)
+  5. **CH-05 Open Data Challenge** - Public dataset analysis
+  6. **CH-06 Model Comparison Challenge** - Competing frameworks
+  7. **CH-07 Cross-Tier Bridge Challenge** - Thermodynamic mappings
+  8. **CH-08 Reproducibility Challenge** - Implementation verification
+- **Additional content:**
+  - Expected contribution descriptions per challenge
+  - Recognition and research support guidelines
+  - Reward criteria and eligibility
+  - Financial incentive transparency
+
+### C. Community Discussion Standards (/community)
+- **Status:** EXPLICITLY DOCUMENTED IN DEEPSEEK, NOT IN index-1
+- **Features:**
+  - Research discussion facilitation
+  - Journal club organization
+  - Research office hours
+  - Developer discussions
+  - Verification workshops
+  - Replication meetings
+  - Research presentations
+  - Open symposium planning
+  - Discussion standards (distinguish observations from interpretations)
+  - Scientific disagreement encouragement
+  - Personal attack prevention
+  - Newsletter subscription mechanism
+
+### D. Media & Press Resources (/press)
+- **Status:** COMPREHENSIVE IN DEEPSEEK, ABSENT IN index-1
+- **Contains:**
+  - Project fact sheet (12-row reference table)
+  - Short description (1 paragraph)
+  - Extended description (2 paragraphs)
+  - Suggested interview topics (8 topics)
+  - Media resources package description
+  - Logo download options
+  - Scientific illustration assets
+  - Author information
+  - Publication summaries
+  - Presentation materials
+
+---
+
+## 3. RESEARCH PARTICIPATION & COLLABORATION INFRASTRUCTURE
+
+### A. Formal Collaboration Proposal System
+- **Status:** INTERACTIVE FORM IN DEEPSEEK, BASIC IN index-1
+- **Features in deepseek:**
+  - Collaboration inquiry form with fields:
+    - Name/Affiliation
+    - Institution
+    - Professional email
+    - Research area dropdown
+    - Proposed research question textarea
+  - Copy-to-clipboard functionality
+  - Privacy note about data transmission
+  - Research area categorization (9 categories)
+
+### B. Research Collaboration Details (/collaborate)
+- **Status:** FULLY DOCUMENTED IN DEEPSEEK, BRIEF IN index-1
+- **Contains:**
+  - Priority collaboration areas table (9 research areas)
+  - Collaboration principles (5 explicit principles)
+  - Scientific independence guarantee
+  - Inquiry preparation guidance
+  - Partnership structure transparency
+  - Ethical oversight requirements
+
+### C. Replication Workflow Documentation (/replicate)
+- **Status:** COMPLETE IN DEEPSEEK, MINIMAL IN index-1
+- **Contains:**
+  - Four replication types:
+    1. Computational reproduction
+    2. Formal verification
+    3. Empirical replication
+    4. Conceptual replication
+  - 7-step replication workflow:
+    1. Select a claim or prediction
+    2. Freeze the framework version
+    3. Review registered criteria
+    4. Prepare the study
+    5. Execute independently
+    6. Report all outcomes
+    7. Archive the materials
+  - Replication register documentation standards
+  - Scientific independence guarantees
+  - Non-requirement of theoretical agreement
+
+### D. Contribution Process & Pathways
+- **Status:** SYSTEMATIZED IN DEEPSEEK, GENERAL IN index-1
+- **Features:**
+  - 10 expertise categories with specific contribution pathways:
+    - Neuroscience → experimental design
+    - Psychology → psychophysics
+    - Mathematics → dynamical systems
+    - Statistics → model identification
+    - Computer science → algorithms
+    - Software engineering → testing
+    - Philosophy → conceptual analysis
+    - Clinical research → biomarker investigation
+    - Education → tutorials
+    - Independent research → criticism
+  - Contribution process flowchart (5 steps)
+  - Attribution standards
+  - Authorship criteria
+  - Software contribution recognition
+
+---
+
+## 4. RESEARCH DATA & REPRODUCIBILITY FRAMEWORK
+
+### A. Data Categories & Organization (/data)
+- **Status:** SYSTEMATIZED IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - 6 explicit data categories with purposes:
+    1. Synthetic data (computational testing)
+    2. Golden vectors (implementation verification)
+    3. Benchmark datasets (comparative evaluation)
+    4. Public neuroscience datasets (reanalysis)
+    5. Protocol-generated datasets (empirical research)
+    6. Exploratory assessment data (measurement research)
+  - Dataset documentation requirements (11 items)
+  - Synthetic/empirical distinction protocols
+  - Reproducibility requirements (7 items):
+    - Framework version and software commit
+    - Model configuration and parameters
+    - Random seeds and execution environment
+    - Input data provenance
+    - Analysis scripts and output files
+    - Numerical tolerances
+    - Known deviations documentation
+  - External research resources (OpenNeuro, DANDI, OSF)
+  - Dataset suitability criteria
+
+### B. Verification Register & Status Framework
+- **Status:** DEFINED IN DEEPSEEK, ABSENT IN index-1
+- **Contains:**
+  - 5 verification statuses:
+    1. Proved (audited formal theorem)
+    2. Tested (computational test support)
+    3. Assumed (model assumption)
+    4. Empirically supported (scientific evidence)
+    5. Unresolved (requires investigation)
+  - Status distinctiveness clarification
+  - Verification status table
+
+### C. Formal Verification Areas (/verify)
+- **Status:** COMPREHENSIVE IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - 8 specific verification objectives:
+    1. Canonical parameters (definitions, ranges, consistency)
+    2. Mathematical equations (formalized relationships)
+    3. Numerical invariants (declared conditions)
+    4. Stochastic ignition (event-generation rules)
+    5. State transitions (admissible state preservation)
+    6. Stability (conditional results)
+    7. Thermodynamic constraints (units, inequalities)
+    8. Registry integrity (formal/canonical correspondence)
+  - Open mathematical challenges documentation
+  - Participation guidelines for mathematicians
+  - Proof obligation identification
+
+---
+
+## 5. COMPREHENSIVE DOCUMENTATION & REFERENCE
+
+### A. Extended FAQ Database (/faq)
+- **Status:** 18 Q&A PAIRS IN DEEPSEEK, MINIMAL IN index-1
+- **Coverage includes:**
+  - What APGI is
+  - Conscious access definition
+  - Subjective experience explanation
+  - Personality test clarification
+  - Relationship to predictive processing
+  - Comparison to Global Neuronal Workspace
+  - Validation status
+  - Peer review status
+  - Lean proof implications
+  - Falsification capability
+  - Clinical diagnostic limitations
+  - AI consciousness clarification
+  - Accessibility for non-specialists
+  - Open-source status
+  - Simulation reproducibility
+  - Evidence contribution pathways
+  - Collaboration without endorsement
+  - Citation procedures
+
+### B. Detailed Glossary (/glossary)
+- **Status:** 24-TERM GLOSSARY IN DEEPSEEK, BASIC IN index-1
+- **Terms include:**
+  - Access consciousness (definition)
+  - Allostasis
+  - Prediction error
+  - Precision
+  - Exteroception/Interoception distinction
+  - Evidence accumulation
+  - Dynamic threshold vs. effective threshold distinction
+  - Ignition propensity vs. ignition event distinction
+  - Refractory mechanism
+  - Reservoir computing
+  - Somatic marker
+  - Temporal stratum
+  - Epistemic tier
+  - Bridge hypothesis
+  - Latent variable
+  - Falsification
+  - Formal verification
+  - Computational validation
+  - Empirical validation
+  - SSOT (Single Source of Truth)
+  - Golden vector
+
+### C. Project Background & Mission (/about)
+- **Status:** DETAILED IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - Mission statement
+  - 7 explicit research principles:
+    1. Scientific transparency
+    2. Falsifiability
+    3. Reproducibility
+    4. Scientific independence
+    5. Mathematical clarity
+    6. Empirical accountability
+    7. Open development
+  - Project author biography card:
+    - Name: Dimitry Pesochin
+    - Research interests
+    - ORCID link (0009-0005-0328-2896)
+    - GitHub link
+    - OSF link
+  - Project infrastructure description
+
+### D. Citation Standards (/cite)
+- **Status:** COMPREHENSIVE IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - General project citation template
+  - Author information table
+  - Citation format options (APA, BibTeX, RIS)
+  - Software citation guidelines
+  - Protocol citation guidelines
+  - Version-specific DOI usage
+  - Citation artifacts by type
+
+---
+
+## 6. TECHNICAL & DEVELOPER INFRASTRUCTURE
+
+### A. Ecosystem Components Registry
+- **Status:** DETAILED TABLE IN DEEPSEEK, BASIC IN index-1
+- **Contains 11 components with:**
+  - Component name
+  - Purpose description
+  - GitHub repository link
+  - Repository status/maturity
+- **Components:**
+  1. APGI Framework
+  2. APGI Research
+  3. APGI System
+  4. APGI Implementation
+  5. APGI Validation
+  6. APGI Lean (formal verification)
+  7. APGI API
+  8. APGI Empirical Data Collection
+  9. APGI Verify (public verification interface)
+  10. APGI Assessment (behavioral research tools)
+  11. APGI Website (documentation)
+
+### B. API Documentation (/developers)
+- **Status:** DETAILED IN DEEPSEEK, BASIC IN index-1
+- **Features:**
+  - Configuration selection interface
+  - Machine-readable parameters
+  - Integration instructions
+  - Code snippet display (Python reference code)
+  - Copy-to-clipboard functionality
+  - Developer support guidelines
+  - Software issue reporting procedures
+  - Reproducible example frameworks
+
+### C. Validation & Benchmarking (/validation)
+- **Status:** SYSTEMATIZED IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - 10 validation dimensions:
+    1. Specification compliance
+    2. Parameter consistency
+    3. Numerical correctness
+    4. Deterministic reproducibility
+    5. Stochastic reproducibility
+    6. Configuration integrity
+    7. Stability and boundary behavior
+    8. Cross-platform consistency
+    9. Integration testing
+    10. Comparative performance
+  - Validation report requirements
+  - Benchmark reproduction procedures
+  - Tolerance specifications
+
+---
+
+## 7. USER INTERFACE & EXPERIENCE IMPROVEMENTS
+
+### A. Responsive Design & Mobile Optimization
+- **Status:** MORE ROBUST IN DEEPSEEK
+- **Features:**
+  - Explicit mobile breakpoints (600px, 900px)
+  - Touch device considerations
+  - Flexible grid system (auto-fit, minmax)
+  - Mobile-first CSS approach
+  - Responsive typography (clamp functions)
+
+### B. Tabular Data Presentation
+- **Status:** MORE SYSTEMATIC IN DEEPSEEK
+- **Features:**
+  - Consistent table wrapper styling
+  - Overflow-x auto for mobile
+  - Standard thead/tbody structure
+  - Consistent cell padding
+  - Readable font sizes on mobile
+
+### C. Accessibility Standards
+- **Status:** EXPLICITLY DOCUMENTED IN DEEPSEEK
+- **Features:**
+  - Skip link to main content
+  - ARIA labels on search inputs
+  - Form labels with for= attributes
+  - Semantic HTML5 (main, section, nav)
+  - Color contrast specifications
+  - Focus visible state documentation
+
+### D. Navigation Structure
+- **Status:** MORE ORGANIZED IN DEEPSEEK
+- **Features:**
+  - Hierarchical dropdown menus with aria-haspopup
+  - Touch-device dropdown toggle (click instead of hover)
+  - Mobile drawer with aria-controls
+  - Breadcrumb-style route organization
+  - Consistent navigation across all pages
+
+---
+
+## 8. RESEARCH DOCUMENTATION COMPLETENESS
+
+### A. Replication & Reproducibility Standards
+- **Status:** FULLY SPECIFIED IN DEEPSEEK, GENERAL IN index-1
+- **Coverage:**
+  - Four replication types with definitions
+  - Workflow documentation (7 steps)
+  - Methodology transparency requirements
+  - Data archival standards
+  - Material accessibility requirements
+  - Scientific independence preservation
+
+### B. Limitations & Open Questions (/limitations)
+- **Status:** COMPREHENSIVE TABLE IN DEEPSEEK, BASIC IN index-1
+- **Contains 12 explicit limitations:**
+  1. Phenomenal consciousness scope
+  2. Measurement validity challenges
+  3. Interoceptive precision proxy issues
+  4. Parameter identification ambiguity
+  5. Biological implementation assumptions
+  6. Temporal organization characterization
+  7. Cross-tier mapping requirements
+  8. Metabolic calibration needs
+  9. Clinical applicability validation
+  10. Mathematical stability proofs
+  11. Comparative performance evaluation
+  12. Generalizability across conditions
+- **For each:** Scientific challenge description and research opportunity
+
+### C. Protocols Documentation (/protocols)
+- **Status:** MORE COMPLETE IN DEEPSEEK
+- **Contains:**
+  - 8 protocols with consistent documentation
+  - Protocol filter system (by research area)
+  - 4 filter categories:
+    1. Measurement & Physiology (P0–P2)
+    2. Allostatic C2 (P3–P4)
+    3. Neural & Clinical (P5–P7)
+  - Research governance requirements
+  - Ethical oversight requirements
+  - Participant authorization procedures
+
+---
+
+## 9. RESEARCH INFRASTRUCTURE & GOVERNANCE DOCUMENTATION
+
+### A. Scientific Commitments Clarity
+- **Status:** EXPLICITLY DISTINGUISHED IN DEEPSEEK
+- **Features:**
+  - Core vs. Extensions clarity
+  - Three classes of scientific claims table
+  - Falsification severity framework (A, B, C)
+  - Severity lock-in procedures
+
+### B. Evidence Framework
+- **Status:** SYSTEMATIZED IN DEEPSEEK
+- **Contains:**
+  - 6 evidence grades (E0–E5)
+  - 4 evidence categories (supporting, contradictory, inconclusive, unexamined)
+  - Evidence record format (9 fields)
+  - Directness specifications
+  - Methodological limitation documentation
+
+### C. Comparative Model Framework
+- **Status:** FULLY DOCUMENTED IN DEEPSEEK, BASIC IN index-1
+- **Contains:**
+  - Comparison standards (comparable datasets, declared assumptions, complexity penalties, transparency)
+  - Questions for comparative research (6 questions)
+  - Comparative evaluation standards
+  - Explicit non-superiority claims without evidence
+
+---
+
+## 10. MISSING FEATURES index-1 DOESN'T HAVE
+
+### A. Interactive Collaboration Inquiry Form
+- **Status:** FULLY FUNCTIONAL IN DEEPSEEK, ABSENT IN index-1
+- **Features:**
+  - Form validation
+  - Research area categorization dropdown
+  - Text field pre-population
+  - Copy-to-clipboard export
+  - Privacy notice
+
+### B. Systematic Challenge Program Structure
+- **Status:** 8 EXPLICIT CHALLENGES IN DEEPSEEK, GENERAL LANGUAGE IN index-1
+- **Features:**
+  - Challenge numbering system (CH-01 through CH-08)
+  - Expected deliverables per challenge
+  - Difficulty calibration
+  - Recognition procedures
+
+### C. Governance & Ethics Documentation
+- **Status:** COMPREHENSIVE IN DEEPSEEK, MINIMAL IN index-1
+- **Coverage:**
+  - 10 governance principles
+  - Change control procedures
+  - Conflict disclosure requirements
+  - Research ethics requirements
+  - Correction procedures
+
+---
+
+## CONTENT ORGANIZATION ADVANTAGES
+
+| Aspect | index-1 | index-deepseek |
+|--------|---------|----------------|
+| **FAQ Items** | Minimal | 18 comprehensive Q&A |
+| **Glossary Terms** | Basic | 24 defined terms |
+| **Governance Documentation** | Minimal | Comprehensive section |
+| **Privacy Policy** | Basic | Detailed 9-item framework |
+| **Versioning/Releases** | Basic timeline | Detailed version tracking |
+| **Student Opportunities** | Basic | 15 specific projects |
+| **Open Challenges** | General | 8 specific challenges |
+| **Replication Workflow** | General | 7-step documented process |
+| **Data Categories** | Basic | 6 explicit categories |
+| **Verification Framework** | Basic | 5-status system |
+| **Developer Ecosystem** | Basic | 11-component registry |
+| **Community Standards** | Minimal | 8 activity types documented |
+| **Citation Standards** | Basic | Multiple format options |
+| **Media Kit** | Absent | Comprehensive |
+| **Roadmap** | Absent | 5-milestone plan |
+| **Governance Principles** | Absent | 10 explicit principles |
+
+---
+
+## KEY ORGANIZATIONAL IMPROVEMENTS IN DEEPSEEK
+
+1. **Systematic Categorization**
+   - Research challenges are numbered (CH-01 to CH-08)
+   - Protocols have filter categories
+   - Student projects have difficulty levels
+   - Verification has status taxonomy
+
+2. **Process Documentation**
+   - Replication workflow (7 steps)
+   - Change control (7 steps)
+   - Contribution process (5 steps)
+   - Scientific change procedures
+
+3. **Framework Clarity**
+   - Governance principles (10 explicit items)
+   - Evidence grades (E0–E5)
+   - Verification statuses (5 types)
+   - Scientific claim classes (3 categories)
+   - Falsification severity (A, B, C)
+
+4. **Governance Transparency**
+   - Scientific change control documented
+   - Prospective registration requirements
+   - Conflict disclosure procedures
+   - Correction submission pathways
+   - Ethics oversight requirements
+
+5. **Developer Infrastructure**
+   - 11-component ecosystem clearly mapped
+   - Validation dimensions (10 areas)
+   - Data categories (6 types)
+   - Reproducibility requirements documented
+
+6. **Community Building**
+   - 8 specific open challenges
+   - 15 student research projects
+   - 10 contribution pathways
+   - Community activity types documented
+   - Discussion standards articulated
+
+7. **Research Support**
+   - Detailed replication workflow
+   - Collaboration inquiry system
+   - Challenge recognition procedures
+   - Media kit components
+   - Research roadmap visibility
+
+---
+
+## STRATEGIC ADVANTAGES OF DEEPSEEK VERSION
+
+### Information Organization
+- **More systematic** - Uses numbered systems, tables, and frameworks
+- **More accessible** - FAQ, glossary, and clear documentation
+- **More transparent** - Explicit governance and procedures
+- **More actionable** - Specific projects, challenges, and pathways
+
+### Research Infrastructure
+- **Better documented** - Replication workflow, verification framework
+- **More inclusive** - Multiple contribution pathways, student opportunities
+- **More professional** - Governance, ethics, and legal frameworks
+- **More trustworthy** - Explicit standards and procedures
+
+### Developer Experience
+- **Better organized** - Component registry with links
+- **More complete** - 11 ecosystem components mapped
+- **More maintainable** - Clear versioning and change procedures
+- **More supportive** - Developer guidelines and issue procedures
+
+### Community Engagement
+- **More structured** - 8 specific challenges vs. general language
+- **More accessible** - 15 student projects with levels
+- **More inclusive** - 10 contribution pathways documented
+- **More transparent** - Community standards and discussion guidelines
+
+---
+
+## RECOMMENDATION
+
+The index-deepseek.html version should be considered as the **foundational governance and documentation layer**, providing:
+
+1. **Systematic frameworks** that could benefit from index-1's visual sophistication
+2. **Clear procedures** that formalize research participation
+3. **Transparency infrastructure** for governance and ethics
+4. **Developer support** through ecosystem mapping
+
+**Integration Strategy:** Merge index-deepseek's governance, documentation, and framework structures with index-1's interactive visualizations and design sophistication to create a comprehensive, interactive, and professionally-governed research platform.
