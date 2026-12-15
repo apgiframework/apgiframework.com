@@ -1,13 +1,5 @@
 # APGI Cognitive Assessment v2 — Quick Start Guide
 
-**Version:** 0.6.1  
-**Status:** Production Ready ✅  
-**Last Updated:** 2026-10-18
-
----
-
-## 🎯 What This Is
-
 A comprehensive cognitive assessment tool measuring:
 - **Detection sensitivity** (d-prime, contrast thresholds)
 - **Masking resilience** (backward masking, SOA thresholds)
@@ -102,23 +94,6 @@ A comprehensive cognitive assessment tool measuring:
 - Inline explanations for algorithms
 - Clear section organization
 - Maintainer-friendly code
-
----
-
-## 🧪 Verification
-
-Run automated tests:
-```
-Open test-apgi-assessment.html in browser
-```
-
-Expected results:
-- ✅ 15/15 tests passed
-- ✅ All key features present
-- ✅ Valid HTML structure
-- ✅ No duplicate functions
-
----
 
 ## 🎨 Customization
 
@@ -392,33 +367,3 @@ No medical or clinical claims are made. Consult qualified professionals for heal
 - Persistence: Check localStorage permissions
 - Exports: Disable popup blockers
 - Quality: Close unnecessary tabs, use fullscreen
-
----
-
-## 🎯 Success Criteria
-
-**Ready for Use When:**
-- ✅ All 15 automated tests pass
-- ✅ Full session completes without errors
-- ✅ Results display correctly
-- ✅ Exports download successfully
-- ✅ Session persistence works
-
-**Deployment Checklist:**
-- ✅ Code implementation complete (6/6 improvements)
-- ✅ Documentation complete (4 files)
-- ✅ Tests passing (15/15)
-- ✅ Browser compatibility verified
-- [ ] User testing completed
-- [ ] Accessibility audit completed
-- [ ] Cross-browser testing completed
-- [ ] Staging deployment successful
-- [ ] Production deployment planned
-
----
-
-**Version:** 0.6.1  
-**Status:** Production Ready 🚀  
-**Last Updated:** 2026-10-18
-
-For detailed information, see `IMPLEMENTATION-SUMMARY.md`
