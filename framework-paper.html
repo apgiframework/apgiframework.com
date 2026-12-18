@@ -283,6 +283,39 @@
       }
 
       /* ── SECTION LAYOUT ── */
+      .module {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-default);
+        border-radius: 12px;
+      }
+      .particle-module {
+        padding: 1.5rem;
+      }
+      .card-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+      }
+      #particleCanvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 44 / 19;
+        border-radius: 8px;
+        background: #080c14;
+        cursor: crosshair;
+      }
+      #particleCanvas:focus-visible {
+        outline: 2px solid var(--apgi-threshold);
+        outline-offset: 4px;
+      }
+
       section {
         position: relative;
         z-index: 1;
@@ -694,6 +727,13 @@
       }
 
       @media (max-width: 640px) {
+        .particle-module {
+          padding: 1rem;
+        }
+        .card-label {
+          align-items: flex-start;
+          font-size: 0.75rem;
+        }
         .param-grid {
           grid-template-columns: 1fr;
         }
@@ -760,6 +800,20 @@
         </div>
       </div>
     </div>
+
+    <section class="module particle-module" aria-label="Interactive particle field">
+      <div class="card-label">
+        <span>Paper: Allostatic Precision-Gating of Conscious Access</span>
+        <span>Hover to Disperse — the core APG</span>
+      </div>
+      <canvas
+        id="particleCanvas"
+        width="440"
+        height="190"
+        tabindex="0"
+        aria-label="Interactive neural topology particle field. Hover, tap, or focus to disperse."
+      ></canvas>
+    </section>
 
     <div class="divider"><hr /></div>
 
@@ -1073,5 +1127,119 @@
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const canvas = document.getElementById("particleCanvas");
+        const context = canvas?.getContext("2d");
+        if (!canvas || !context) return;
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const palette = ["#00b4ff", "#a98aff", "#00cc99"];
+        const particles = Array.from({ length: 170 }, (_, index) => {
+          const angle = Math.random() * Math.PI * 2;
+          const radius = Math.sqrt(Math.random());
+          const x = 0.5 + Math.cos(angle) * radius * 0.42;
+          const y = 0.5 + Math.sin(angle) * radius * 0.38;
+          return {
+            x,
+            y,
+            originX: x,
+            originY: y,
+            targetX: x,
+            targetY: y,
+            color: palette[index % palette.length],
+          };
+        });
+        let width = 440;
+        let height = 190;
+        let frameId = 0;
+        let dispersed = false;
+
+        const draw = () => {
+          context.clearRect(0, 0, width, height);
+          for (const particle of particles) {
+            context.fillStyle = particle.color;
+            context.globalAlpha = dispersed ? 0.85 : 0.7;
+            context.fillRect(particle.x * width, particle.y * height, 2, 2);
+          }
+          context.globalAlpha = 1;
+        };
+
+        const animate = () => {
+          frameId = 0;
+          let moving = false;
+          for (const particle of particles) {
+            const dx = particle.targetX - particle.x;
+            const dy = particle.targetY - particle.y;
+            if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
+              particle.x += dx * 0.12;
+              particle.y += dy * 0.12;
+              moving = true;
+            } else {
+              particle.x = particle.targetX;
+              particle.y = particle.targetY;
+            }
+          }
+          draw();
+          if (moving) frameId = requestAnimationFrame(animate);
+        };
+
+        const renderMotion = () => {
+          if (reducedMotion) {
+            particles.forEach((particle) => {
+              particle.x = particle.targetX;
+              particle.y = particle.targetY;
+            });
+            draw();
+          } else if (!frameId) {
+            frameId = requestAnimationFrame(animate);
+          }
+        };
+
+        const setDispersed = (value) => {
+          if (dispersed === value) return;
+          dispersed = value;
+          particles.forEach((particle) => {
+            particle.targetX = value ? 0.03 + Math.random() * 0.94 : particle.originX;
+            particle.targetY = value ? 0.04 + Math.random() * 0.92 : particle.originY;
+          });
+          renderMotion();
+        };
+
+        const resize = () => {
+          const bounds = canvas.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          width = bounds.width;
+          height = bounds.height;
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * pixelRatio);
+          canvas.height = Math.round(height * pixelRatio);
+          context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+          draw();
+        };
+
+        canvas.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") setDispersed(true);
+        });
+        canvas.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "touch") setDispersed(false);
+        });
+        canvas.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "touch") setDispersed(true);
+        });
+        canvas.addEventListener("focus", () => setDispersed(true));
+        canvas.addEventListener("blur", () => setDispersed(false));
+        canvas.addEventListener("keydown", (event) => {
+          if (event.key === " " || event.key === "Enter") {
+            event.preventDefault();
+            setDispersed(!dispersed);
+          }
+        });
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+      })();
+    </script>
   </body>
 </html>

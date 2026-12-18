@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APGI Interactive Modules — Exploded View, Holographic Card, Split-Flap & Liquid Field</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0B0F19;
+      --bg-panel: #111827;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-blue: #00B4FF;
+      --accent-crimson: #FF3366;
+      --accent-gold: #FFCC00;
+      --accent-emerald: #00CC99;
+      --accent-violet: #9966FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 4rem 1.5rem 8rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grid-layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .module-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+    }
+
+    .module-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .toggle-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      background: rgba(0, 180, 255, 0.08);
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(0, 180, 255, 0.18);
+    }
+
+    /* =========================================
+       #20 EXPLODED VIEW (3D ISOMETRIC STACK)
+       ========================================= */
+    .exploded-stage {
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .iso-stack {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      transform-style: preserve-3d;
+      transform: rotateX(58deg) rotateZ(-38deg);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .iso-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--layer-color);
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      transform: translateZ(calc(var(--z) * 14px));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .exploded-stage.is-exploded .iso-layer {
+      transform: translateZ(calc(var(--z) * 68px - 60px));
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .iso-layer-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--layer-color);
+      letter-spacing: 0.06em;
+    }
+
+    .iso-layer-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       #1 HOLOGRAPHIC CARD
+       ========================================= */
+    .holo-wrapper {
+      perspective: 900px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .holo-card {
+      width: 100%;
+      max-width: 380px;
+      height: 240px;
+      border-radius: 12px;
+      position: relative;
+      background: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    /* Holographic interference sheen */
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 180, 255, 0.28),
+        rgba(153, 102, 255, 0.16) 35%,
+        rgba(255, 51, 102, 0.12) 60%,
+        transparent 80%
+      );
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    /* Micro-grid overlay illuminated on hover */
+    .holo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), black, transparent);
+      -webkit-mask-image: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), black, transparent);
+      pointer-events: none;
+    }
+
+    .holo-card:hover::before {
+      opacity: 1;
+    }
+
+    .holo-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+    }
+
+    .holo-formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .holo-footer {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       #9 SPLIT-FLAP DISPLAY
+       ========================================= */
+    .split-flap-board {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 1.5rem 0;
+    }
+
+    .flap-char {
+      width: 34px;
+      height: 48px;
+      background: #090D16;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Horizontal mechanical split seam */
+    .flap-char::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .flap-char.is-flipping {
+      transform: scaleY(0.88);
+      color: var(--text-primary);
+      transition: transform 0.08s ease;
+    }
+
+    /* =========================================
+       #22 LIQUID DISTORTION (SVG FILTER FIELD)
+       ========================================= */
+    .liquid-container {
+      position: relative;
+      height: 220px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #080C14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: move;
+    }
+
+    .liquid-manifold {
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 14px, rgba(0, 180, 255, 0.22) 15px, transparent 16px),
+        linear-gradient(to right, rgba(0, 204, 153, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 204, 153, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      filter: url(#apgi-liquid-filter);
+      transition: transform 0.3s ease;
+    }
+
+    .liquid-caption {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent-emerald);
+      background: rgba(11, 15, 25, 0.85);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Filter Definition for #22 Liquid Distortion -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="apgi-liquid-filter">
+        <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap id="disp" in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="grid-layout">
+
+    <!-- MODULE 1: #20 EXPLODED VIEW -->
+    <section class="module-box">
+      <div class="module-header">
+        <span class="module-title">20 // Exploded Architecture</span>
+        <button class="toggle-btn" id="explodeToggle">Toggle Explode</button>
+      </div>
+      <div class="exploded-stage" id="explodedStage" title="Click to separate layers">
+        <div class="iso-stack">
+          <div class="iso-layer" style="--z: 0; --layer-color: var(--accent-violet);">
+            <span class="iso-layer-label">L0 // ALLOSTATIC DRIVE</span>
+            <span class="iso-layer-sub">Homeostatic Priors</span>
+          </div>
+          <div class="iso-layer" style="--z: 1; --layer-color: var(--accent-emerald);">
+            <span class="iso-layer-label">L1 // SENSORY MANIFOLD</span>
+            <span class="iso-layer-sub">Prediction Error (ε)</span>
+          </div>
+          <div class="iso-layer" style="--z: 2; --layer-color: var(--accent-gold);">
+            <span class="iso-layer-label">L2 // PRECISION GATE</span>
+            <span class="iso-layer-sub">Gain Modulation (Π)</span>
+          </div>
+          <div class="iso-layer" style="--z: 3; --layer-color: var(--accent-crimson);">
+            <span class="iso-layer-label">L3 // GLOBAL IGNITION</span>
+            <span class="iso-layer-sub">Threshold Crossover (θ)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: #1 HOLOGRAPHIC CARD -->
+    <section class="module-box">
+      <div class="module-header">
+        <span class="module-title">01 // Holographic Invariant</span>
+        <span class="module-title" style="color: var(--accent-blue);">Hover to Inspect</span>
+      </div>
+      <div class="holo-wrapper">
+        <div class="holo-card" id="holoCard">
+          <div class="holo-top">
+            <span>APGI CORE AXIOM</span>
+            <span>ORCID // 0009-0005-0328-2896</span>
+          </div>
+          <div class="holo-formula">
+            I(t) = Θ[ Π(t) · ‖ε(t)‖ − θ_A(t) ]
+          </div>
+          <div class="holo-footer">
+            Conscious access occurs strictly when precision-weighted surprise exceeds dynamic allostatic threshold θ_A.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: #9 SPLIT-FLAP DISPLAY -->
+    <section class="module-box">
+      <div class="module-header">
+        <span class="module-title">09 // Telemetry Split-Flap</span>
+        <button class="toggle-btn" id="flapCycleBtn">Next State</button>
+      </div>
+      <div class="split-flap-board" id="splitFlapBoard"></div>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+        Real-time protocol state indicator cycling through pre-registered experimental batteries.
+      </p>
+    </section>
+
+    <!-- MODULE 4: #22 LIQUID DISTORTION -->
+    <section class="module-box">
+      <div class="module-header">
+        <span class="module-title">22 // Hydrodynamic Field</span>
+        <span class="module-title" style="color: var(--accent-emerald);">Move Cursor</span>
+      </div>
+      <div class="liquid-container" id="liquidContainer">
+        <div class="liquid-manifold"></div>
+        <span class="liquid-caption">∇ · (ρu) + ∂ρ/∂t = 0 // Interactive Perturbation</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================
+    // #20 EXPLODED VIEW TOGGLE
+    // =========================================
+    const explodedStage = document.getElementById('explodedStage');
+    const explodeToggle = document.getElementById('explodeToggle');
+    const toggleExplode = () => explodedStage.classList.toggle('is-exploded');
+
+    explodedStage.addEventListener('click', toggleExplode);
+    explodeToggle.addEventListener('click', toggleExplode);
+
+    // Auto-explode slightly on load for immediate visual clarity
+    setTimeout(() => explodedStage.classList.add('is-exploded'), 500);
+
+    // =========================================
+    // #1 HOLOGRAPHIC CARD 3D TILT + SPECULAR TRACKING
+    // =========================================
+    const holoCard = document.getElementById('holoCard');
+    holoCard.addEventListener('mousemove', (e) => {
+      const rect = holoCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+
+      const rotateY = ((x / rect.width) - 0.5) * 16;
+      const rotateX = ((y / rect.height) - 0.5) * -16;
+
+      holoCard.style.setProperty('--mx', `${px}%`);
+      holoCard.style.setProperty('--my', `${py}%`);
+      holoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    holoCard.addEventListener('mouseleave', () => {
+      holoCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // =========================================
+    // #9 SPLIT-FLAP MECHANICAL DISPLAY
+    // =========================================
+    const states = [
+      'IGNITION ON ',
+      'PROTOCOL EP0',
+      'SUBLIMINAL  ',
+      'CRITICALITY '
+    ];
+    let currentStateIdx = 0;
+    const board = document.getElementById('splitFlapBoard');
+    const alphabet = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const slots = [];
+
+    // Initialize 12 flap cells
+    for (let i = 0; i < 12; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'flap-char';
+      cell.textContent = ' ';
+      board.appendChild(cell);
+      slots.push(cell);
+    }
+
+    function flipToText(targetText) {
+      const padded = targetText.padEnd(12, ' ').slice(0, 12);
+      slots.forEach((cell, idx) => {
+        const targetChar = padded[idx];
+        let steps = 4 + idx * 2;
+        const interval = setInterval(() => {
+          cell.classList.add('is-flipping');
+          if (steps > 0) {
+            cell.textContent = alphabet[Math.floor(Math.random() * alphabet.length)];
+            steps--;
+          } else {
+            cell.textContent = targetChar;
+            cell.classList.remove('is-flipping');
+            clearInterval(interval);
+          }
+        }, 45);
+      });
+    }
+
+    flipToText(states[0]);
+    document.getElementById('flapCycleBtn').addEventListener('click', () => {
+      currentStateIdx = (currentStateIdx + 1) % states.length;
+      flipToText(states[currentStateIdx]);
+    });
+
+    // =========================================
+    // #22 LIQUID DISTORTION PERTURBATION
+    // =========================================
+    const liquidContainer = document.getElementById('liquidContainer');
+    const turb = document.getElementById('turb');
+    const disp = document.getElementById('disp');
+    let phase = 0;
+
+    // Gentle ambient hydrodynamic flow
+    function animateLiquid() {
+      phase += 0.015;
+      const bfX = 0.014 + Math.sin(phase) * 0.003;
+      const bfY = 0.022 + Math.cos(phase) * 0.003;
+      turb.setAttribute('baseFrequency', `${bfX.toFixed(4)} ${bfY.toFixed(4)}`);
+      requestAnimationFrame(animateLiquid);
+    }
+    animateLiquid();
+
+    // Cursor velocity amplifies local displacement
+    liquidContainer.addEventListener('mousemove', (e) => {
+      const rect = liquidContainer.getBoundingClientRect();
+      const normX = (e.clientX - rect.left) / rect.width;
+      const scaleVal = 14 + normX * 28;
+      disp.setAttribute('scale', scaleVal.toFixed(1));
+    });
+
+    liquidContainer.addEventListener('mouseleave', () => {
+      disp.setAttribute('scale', '18');
+    });
+  </script>
+
+</body>
+</html>

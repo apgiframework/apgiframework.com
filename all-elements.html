@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APGI Interactive Modules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #111827;
+      --panel-strong: #080c14;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #00b4ff;
+      --crimson: #ff3366;
+      --gold: #ffcc00;
+      --emerald: #00cc99;
+      --violet: #9966ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.55;
+      padding: 4rem 1.5rem 8rem;
+    }
+    button { font: inherit; }
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .page { max-width: 1120px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .module {
+      min-width: 0;
+      min-height: 320px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    .module-wide { grid-column: 1 / -1; }
+    .module-header, .card-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 44px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-title, .mono-tag, .card-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .control {
+      min-height: 38px;
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      border-radius: 4px;
+      background: rgba(0, 180, 255, 0.08);
+      color: var(--blue);
+      padding: 0.45rem 0.75rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .control:hover { background: rgba(0, 180, 255, 0.18); }
+
+    /* 20: Exploded architecture */
+    .exploded-stage {
+      height: 250px;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+      cursor: pointer;
+    }
+    .iso-stack {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      transform-style: preserve-3d;
+      transform: rotateX(58deg) rotateZ(-38deg);
+      transition: transform 0.6s cubic-bezier(.16,1,.3,1);
+    }
+    .iso-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid var(--layer);
+      border-radius: 8px;
+      background: rgba(11, 15, 25, 0.92);
+      padding: 0.8rem;
+      transform: translateZ(calc(var(--z) * 12px));
+      transition: transform 0.65s cubic-bezier(.16,1,.3,1), box-shadow 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,.45);
+    }
+    .exploded-stage.is-exploded .iso-layer {
+      transform: translateZ(calc(var(--z) * 54px - 48px));
+    }
+    .iso-label { color: var(--layer); font: 600 0.68rem "JetBrains Mono", monospace; }
+    .iso-sub { color: var(--muted); font: 0.62rem "JetBrains Mono", monospace; }
+
+    /* 1: Holographic card */
+    .holo-wrap { height: 250px; display: grid; place-items: center; perspective: 900px; }
+    .holo-card {
+      width: min(100%, 420px);
+      height: 230px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0f172a;
+      padding: 1.5rem;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+    }
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,180,255,.28), rgba(153,102,255,.16) 35%, rgba(255,51,102,.12) 60%, transparent 80%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .holo-card:hover::before { opacity: 1; }
+    .holo-top { display:flex; justify-content:space-between; gap:1rem; color:var(--blue); font:0.68rem "JetBrains Mono", monospace; }
+    .holo-formula { font:600 1.05rem "JetBrains Mono", monospace; }
+    .holo-footer { color:var(--muted); font-size:.78rem; }
+
+    /* 21/35: Before-after and ribbon */
+    .ba-hero {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #07111f;
+      touch-action: pan-y;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+    .ba-after { background: radial-gradient(circle at 72% 35%, rgba(0,204,153,.18), transparent 38%), #07111f; }
+    .ba-before {
+      width: 50%;
+      background: linear-gradient(135deg, #dfe7ef, #aeb8c4);
+      color: #1f2937;
+      border-right: 1px solid var(--blue);
+      overflow: hidden;
+    }
+    .ba-before p { color: #475569; }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--blue);
+    }
+    .ba-handle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid var(--blue);
+      background: var(--panel);
+      color: var(--blue);
+      cursor: ew-resize;
+      user-select: none;
+    }
+    .ribbon { overflow:hidden; border-block:1px solid var(--border); background:var(--panel); }
+    .ribbon-track {
+      display:flex;
+      width:max-content;
+      animation:ribbon 26s linear infinite;
+    }
+    .ribbon-item {
+      padding:.75rem 1.5rem;
+      border-right:1px solid var(--border);
+      color:var(--muted);
+      font:500 .68rem "JetBrains Mono", monospace;
+      white-space:nowrap;
+    }
+    .ribbon-item span { color:var(--emerald); margin-right:.5rem; }
+    @keyframes ribbon { to { transform:translateX(-50%); } }
+
+    /* 10: Scroll reveal */
+    .scroll-reveal {
+      min-height: 160px;
+      display:grid;
+      align-items:center;
+      font-size:clamp(1.35rem, 3vw, 2.25rem);
+      line-height:1.35;
+      color:var(--muted);
+    }
+    .scroll-reveal.is-visible { color:var(--text); }
+
+    /* 15, 26, 14, 2 */
+    .flip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; }
+    .flip-tile {
+      min-height:78px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:var(--panel-strong);
+      color:var(--blue);
+      font:600 .72rem "JetBrains Mono", monospace;
+      transition:transform .55s cubic-bezier(.16,1,.3,1), opacity .55s;
+    }
+    .accordion { display:flex; height:210px; gap:.5rem; }
+    .acc-panel {
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:linear-gradient(150deg, var(--panel-strong), #17233a);
+      padding:.75rem;
+      transition:flex .35s ease, background .35s;
+    }
+    .acc-panel:hover, .acc-panel:focus { flex:2.5; background:linear-gradient(150deg, #17233a, #12334a); }
+    .hover-list { display:grid; gap:.5rem; }
+    .hr-row {
+      min-height:54px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border:1px solid var(--border);
+      border-radius:6px;
+      padding:.75rem 1rem;
+      cursor:pointer;
+      transition:border-color .2s, background .2s;
+    }
+    .hr-row:hover, .hr-row:focus { border-color:var(--blue); background:rgba(0,180,255,.06); }
+    .trail-zone {
+      height:210px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:8px;
+      display:grid;
+      place-items:center;
+      color:var(--muted);
+      cursor:crosshair;
+    }
+    .trail-dot {
+      position:absolute;
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--blue);
+      pointer-events:none;
+      animation:trail-out .7s ease-out forwards;
+    }
+    @keyframes trail-out { to { transform:scale(.1); opacity:0; } }
+
+    /* 9, 36, 27, 33 */
+    .flap-row { display:flex; justify-content:center; gap:.35rem; min-height:70px; flex-wrap:wrap; align-items:center; }
+    .flap-char {
+      width:34px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      position:relative;
+      border:1px solid var(--border);
+      border-radius:5px;
+      background:#090d16;
+      color:var(--gold);
+      box-shadow:inset 0 2px 6px rgba(0,0,0,.7);
+      font:600 1.25rem "JetBrains Mono", monospace;
+    }
+    .flap-char::after {
+      content:""; position:absolute; left:0; right:0; top:50%; height:1px;
+      background:#02040a; box-shadow:0 1px rgba(255,255,255,.06);
+    }
+    .flap-char.is-flipping { transform:scaleY(.88); color:var(--text); }
+    .halftone-card {
+      height:210px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background-image:radial-gradient(circle, rgba(0,180,255,.8) 1.2px, transparent 1.4px);
+      background-size:10px 10px;
+      background-position:var(--hx,50%) var(--hy,50%);
+      color:var(--text);
+      font:600 .72rem "JetBrains Mono", monospace;
+    }
+    .ascii-box {
+      height:210px;
+      margin:0;
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      color:var(--emerald);
+      font:400 .72rem/1.55 "JetBrains Mono", monospace;
+      white-space:pre-wrap;
+    }
+
+    /* 25,29,32,37,34,22 */
+    canvas { width:100%; height:190px; display:block; border:1px solid var(--border); border-radius:8px; background:#080c14; }
+    canvas.heat { height:170px; }
+    .eyes-row {
+      height:190px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:1.5rem;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#080c14;
+    }
+    .eye-socket {
+      width:90px;
+      height:90px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#dfe7ef;
+      border:2px solid #64748b;
+    }
+    .eye-pupil { width:28px; height:28px; border-radius:50%; background:#111827; box-shadow:inset 6px 0 #00b4ff; transition:transform .08s; }
+    .liquid-stage {
+      height:220px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--border);
+      border-radius:8px;
+      background:#080c14;
+      cursor:move;
+      touch-action:none;
+    }
+    .liquid-manifold {
+      position:absolute;
+      inset:-20px;
+      background-image:
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 13px, rgba(0,180,255,.22) 14px 15px, transparent 16px),
+        linear-gradient(rgba(0,204,153,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,204,153,.08) 1px, transparent 1px);
+      background-size:100% 100%,24px 24px,24px 24px;
+      filter:url(#liquid-filter);
+      transition:transform .12s;
+    }
+    .liquid-caption {
+      position:absolute; left:.75rem; bottom:.75rem;
+      border:1px solid rgba(0,204,153,.25); border-radius:4px;
+      background:rgba(11,15,25,.9); color:var(--emerald);
+      padding:.25rem .5rem; font:0.68rem "JetBrains Mono", monospace;
+    }
+
+    @media (max-width: 820px) {
+      body { padding:2rem 1rem 5rem; }
+      .grid { grid-template-columns:1fr; }
+      .module-wide { grid-column:auto; }
+      .module { min-height:0; }
+      .ba-layer { padding:1.25rem; }
+      .ba-layer h2 { font-size:1.35rem !important; }
+      .ba-layer p { max-width:70%; }
+    }
+    @media (max-width: 520px) {
+      .module-header, .card-label { align-items:flex-start; }
+      .module-title:last-child { display:none; }
+      .holo-top { flex-direction:column; }
+      .holo-formula { font-size:.82rem; }
+      .flip-grid { grid-template-columns:repeat(2,1fr); }
+      .eye-socket { width:72px; height:72px; }
+      .ba-layer p { max-width:60%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="liquid-filter">
+        <feTurbulence id="liquid-turbulence" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap id="liquid-displacement" in="SourceGraphic" in2="noise" scale="18" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="page">
+    <div class="grid">
+      <section class="module">
+        <div class="module-header">
+          <span class="module-title">20 // Exploded Architecture</span>
+          <button class="control" id="explodeToggle" type="button" aria-pressed="false">Toggle Explode</button>
+        </div>
+        <div class="exploded-stage" id="explodedStage" role="button" tabindex="0" aria-label="Separate architecture layers" aria-pressed="false">
+          <div class="iso-stack" aria-hidden="true">
+            <div class="iso-layer" style="--z:0;--layer:var(--violet)"><span class="iso-label">L0 // ALLOSTATIC DRIVE</span><span class="iso-sub">Homeostatic Priors</span></div>
+            <div class="iso-layer" style="--z:1;--layer:var(--emerald)"><span class="iso-label">L1 // SENSORY MANIFOLD</span><span class="iso-sub">Prediction Error (ε)</span></div>
+            <div class="iso-layer" style="--z:2;--layer:var(--gold)"><span class="iso-label">L2 // PRECISION GATE</span><span class="iso-sub">Gain Modulation (Π)</span></div>
+            <div class="iso-layer" style="--z:3;--layer:var(--crimson)"><span class="iso-label">L3 // GLOBAL IGNITION</span><span class="iso-sub">Threshold Crossover (θ)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="module">
+        <div class="module-header"><span class="module-title">01 // Holographic Invariant</span><span class="module-title">Hover to Inspect</span></div>
+        <div class="holo-wrap">
+          <article class="holo-card" id="holoCard" aria-label="APGI core axiom">
+            <div class="holo-top"><span>APGI CORE AXIOM</span><span>ORCID // 0009-0005-0328-2896</span></div>
+            <div class="holo-formula">I(t) = Θ[ Π(t) · ‖ε(t)‖ − θA(t) ]</div>
+            <div class="holo-footer">Conscious access occurs when precision-weighted surprise exceeds the dynamic allostatic threshold θA.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="module module-wide">
+        <div class="module-header"><span class="module-title">21 // Before / After</span><span class="module-title">Drag Divider</span></div>
+        <div class="ba-hero" id="baHero" aria-label="Before and after comparison">
+          <div class="ba-layer ba-after">
+            <span class="mono-tag" style="color:var(--emerald)">AFTER // IGNITED STATE</span>
+            <h2 style="margin:.5rem 0">Global Cortical Coherence</h2>
+            <p style="color:var(--muted);max-width:500px">Precision-gated ignition routes semantic parameters across temporal hierarchies.</p>
+          </div>
+          <div class="ba-layer ba-before" id="baBefore">
+            <span class="mono-tag" style="color:#0284c7">BEFORE // SUBLIMINAL BASELINE</span>
+            <h2 style="margin:.5rem 0">Unfiltered Sensory Flux</h2>
+            <p style="max-width:500px">High-entropy prediction errors remain below the allostatic activation threshold.</p>
+          </div>
+          <div class="ba-divider" id="baDivider" aria-hidden="true"></div>
+          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="Before and after divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">↔</div>
+        </div>
+      </section>
+
+      <section class="module module-wide" style="padding:0">
+        <div class="ribbon" aria-label="APGI video stream labels">
+          <div class="ribbon-track">
+            <span class="ribbon-item"><span>●</span>EP-0 THRESHOLD CALIBRATION</span><span class="ribbon-item"><span>●</span>EP-2 HYDRODYNAMIC MANIFOLD</span><span class="ribbon-item"><span>●</span>EP-5 TEMPORAL NESTING</span><span class="ribbon-item"><span>●</span>EP-7 EMPIRICAL BENCHMARKS</span>
+            <span class="ribbon-item"><span>●</span>EP-0 THRESHOLD CALIBRATION</span><span class="ribbon-item"><span>●</span>EP-2 HYDRODYNAMIC MANIFOLD</span><span class="ribbon-item"><span>●</span>EP-5 TEMPORAL NESTING</span><span class="ribbon-item"><span>●</span>EP-7 EMPIRICAL BENCHMARKS</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="module module-wide">
+        <span class="mono-tag">10 // Scroll Text Reveal</span>
+        <p class="scroll-reveal" id="scrollReveal">Consciousness is not a continuous passive mirror of the world; it is an active, metabolically gated phase transition triggered when precision-weighted surprise crosses an allostatic threshold.</p>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>15 // Flip Animation</span><button class="control" id="flipShuffle" type="button">Shuffle Order</button></div>
+        <div class="flip-grid" id="flipGrid">
+          <div class="flip-tile" data-id="A">α-WAVE</div><div class="flip-tile" data-id="B">β-GAIN</div><div class="flip-tile" data-id="C">γ-SYNC</div>
+          <div class="flip-tile" data-id="D">δ-SLOW</div><div class="flip-tile" data-id="E">θ-GATE</div><div class="flip-tile" data-id="F">ε-FLUX</div>
+        </div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>26 // Image Accordion</span><span>Hover or Focus</span></div>
+        <div class="accordion" aria-label="APGI processing stages">
+          <div class="acc-panel" tabindex="0"><span class="mono-tag">01</span><strong>Sensory</strong></div>
+          <div class="acc-panel" tabindex="0"><span class="mono-tag">02</span><strong>Precision</strong></div>
+          <div class="acc-panel" tabindex="0"><span class="mono-tag">03</span><strong>Allostasis</strong></div>
+          <div class="acc-panel" tabindex="0"><span class="mono-tag">04</span><strong>Ignition</strong></div>
+        </div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>14 // Hover Reveal</span><span>Hover Rows</span></div>
+        <div class="hover-list" id="hoverList">
+          <div class="hr-row" tabindex="0" data-preview="CORTICAL WAVE"><span>01. Hydrodynamic Cortex</span><span>FIG 1</span></div>
+          <div class="hr-row" tabindex="0" data-preview="PRECISION GATE"><span>02. Precision Gating Matrix</span><span>FIG 2</span></div>
+          <div class="hr-row" tabindex="0" data-preview="TEMPORAL NEST"><span>03. Nested Time Horizons</span><span>FIG 3</span></div>
+        </div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>02 // Image Trail</span><span>Move Cursor Inside</span></div>
+        <div class="trail-zone" id="trailZone">Move cursor to spawn vector trail</div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>09 // Split-Flap Display</span><button class="control" id="flapCycle" type="button">Cycle State</button></div>
+        <div class="flap-row" id="flapRow" aria-live="polite"></div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>36 // Halftone Hover</span><span>Hover Matrix</span></div>
+        <div class="halftone-card" id="halftoneCard"><span>DENSITY MODULATION</span></div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>27 // ASCII Animation</span><span>Live Waveform</span></div>
+        <pre class="ascii-box" id="asciiAnim" aria-label="Animated waveform"></pre>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>33 // ASCII Reveal</span><button class="control" id="asciiReveal" type="button">Decode</button></div>
+        <pre class="ascii-box" id="asciiRevealBox">#X9@!%$0&amp;*?+~</pre>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>25 // Particle Portrait</span><span>Hover to Disperse</span></div>
+        <canvas id="particleCanvas" width="440" height="190" aria-label="Interactive neural topology particle field"></canvas>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>29 // Dither Explosion</span><button class="control" id="ditherBurst" type="button">Trigger Burst</button></div>
+        <canvas id="ditherCanvas" width="440" height="190" aria-label="Dither particle burst canvas"></canvas>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>32 // Interactive Heat Map</span><span>Move Cursor</span></div>
+        <canvas class="heat" id="heatmapCanvas" width="440" height="170" aria-label="Interactive heat map"></canvas>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>37 // Swimming Pixel Animals</span><span>Click to Feed</span></div>
+        <canvas class="heat" id="pixelSwimCanvas" width="440" height="170" aria-label="Swimming boid animation"></canvas>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>34 // Eyes That Follow</span><span>Cursor Observer</span></div>
+        <div class="eyes-row" id="eyesRow"><div class="eye-socket"><div class="eye-pupil"></div></div><div class="eye-socket"><div class="eye-pupil"></div></div></div>
+      </section>
+
+      <section class="module">
+        <div class="card-label"><span>22 // Liquid Distortion</span><span>Move Across Field</span></div>
+        <div class="liquid-stage" id="liquidStage" tabindex="0" aria-label="Interactive liquid distortion field">
+          <div class="liquid-manifold" id="liquidManifold"></div>
+          <span class="liquid-caption">HYDRODYNAMIC MANIFOLD // LIVE</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 20: Exploded view
+    const explodedStage = document.getElementById("explodedStage");
+    const explodeToggle = document.getElementById("explodeToggle");
+    const setExploded = (value) => {
+      explodedStage.classList.toggle("is-exploded", value);
+      explodedStage.setAttribute("aria-pressed", String(value));
+      explodeToggle.setAttribute("aria-pressed", String(value));
+    };
+    const toggleExploded = () => setExploded(!explodedStage.classList.contains("is-exploded"));
+    explodeToggle.addEventListener("click", toggleExploded);
+    explodedStage.addEventListener("click", toggleExploded);
+    explodedStage.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleExploded(); }
+    });
+    if (!reduceMotion) setTimeout(() => setExploded(true), 500);
+
+    // 1: Holographic card
+    const holoCard = document.getElementById("holoCard");
+    holoCard.addEventListener("mousemove", (event) => {
+      const rect = holoCard.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      holoCard.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+      holoCard.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+      if (!reduceMotion) holoCard.style.transform = `rotateX(${((y / rect.height) - .5) * -12}deg) rotateY(${((x / rect.width) - .5) * 12}deg)`;
+    });
+    holoCard.addEventListener("mouseleave", () => holoCard.style.transform = "rotateX(0deg) rotateY(0deg)");
+
+    // 21: Before/after divider
+    const baHero = document.getElementById("baHero");
+    const baBefore = document.getElementById("baBefore");
+    const baDivider = document.getElementById("baDivider");
+    const baHandle = document.getElementById("baHandle");
+    let baDragging = false;
+    const setBefore = (value) => {
+      const percent = Math.max(8, Math.min(92, value));
+      baBefore.style.width = `${percent}%`;
+      baDivider.style.left = `${percent}%`;
+      baHandle.style.left = `${percent}%`;
+      baHandle.setAttribute("aria-valuenow", String(Math.round(percent)));
+    };
+    const updateBefore = (event) => {
+      const rect = baHero.getBoundingClientRect();
+      setBefore(((event.clientX - rect.left) / rect.width) * 100);
+    };
+    baHero.addEventListener("pointerdown", (event) => {
+      baDragging = true;
+      baHero.setPointerCapture?.(event.pointerId);
+      updateBefore(event);
+    });
+    baHero.addEventListener("pointermove", (event) => { if (baDragging) updateBefore(event); });
+    baHero.addEventListener("pointerup", () => { baDragging = false; });
+    baHero.addEventListener("pointercancel", () => { baDragging = false; });
+    baHandle.addEventListener("keydown", (event) => {
+      const current = Number(baHandle.getAttribute("aria-valuenow"));
+      if (event.key === "ArrowLeft") { event.preventDefault(); setBefore(current - 5); }
+      if (event.key === "ArrowRight") { event.preventDefault(); setBefore(current + 5); }
+    });
+
+    // 10: Scroll reveal
+    const scrollReveal = document.getElementById("scrollReveal");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => scrollReveal.classList.toggle("is-visible", entry.isIntersecting), { threshold:.45 }).observe(scrollReveal);
+    } else { scrollReveal.classList.add("is-visible"); }
+
+    // 15: FLIP-style shuffle
+    document.getElementById("flipShuffle").addEventListener("click", () => {
+      const grid = document.getElementById("flipGrid");
+      const tiles = [...grid.children];
+      const positions = new Map(tiles.map((tile) => [tile, tile.getBoundingClientRect()]));
+      const shuffled = tiles.sort(() => Math.random() - .5);
+      shuffled.forEach((tile) => grid.appendChild(tile));
+      tiles.forEach((tile) => {
+        const oldRect = positions.get(tile);
+        const newRect = tile.getBoundingClientRect();
+        tile.animate([
+          { transform:`translate(${oldRect.left-newRect.left}px,${oldRect.top-newRect.top}px)` },
+          { transform:"translate(0,0)" }
+        ], { duration:reduceMotion ? 1 : 550, easing:"cubic-bezier(.16,1,.3,1)" });
+      });
+    });
+
+    // 14: Hover reveal text feedback
+    document.querySelectorAll(".hr-row").forEach((row) => {
+      const reveal = () => row.style.setProperty("--preview", row.dataset.preview);
+      row.addEventListener("mouseenter", reveal);
+      row.addEventListener("focus", reveal);
+    });
+
+    // 2: Cursor trail
+    const trailZone = document.getElementById("trailZone");
+    trailZone.addEventListener("pointermove", (event) => {
+      const rect = trailZone.getBoundingClientRect();
+      const dot = document.createElement("span");
+      dot.className = "trail-dot";
+      dot.style.left = `${event.clientX - rect.left - 3}px`;
+      dot.style.top = `${event.clientY - rect.top - 3}px`;
+      trailZone.appendChild(dot);
+      setTimeout(() => dot.remove(), 700);
+    });
+
+    // 9: Split-flap
+    const flapStates = ["IGNITION ON ", "PROTOCOL EP0", "SUBLIMINAL  ", "CRITICALITY "];
+    const alphabet = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const flapRow = document.getElementById("flapRow");
+    const flapSlots = [];
+    for (let i = 0; i < 12; i++) {
+      const cell = document.createElement("div");
+      cell.className = "flap-char";
+      cell.textContent = " ";
+      flapRow.appendChild(cell);
+      flapSlots.push(cell);
+    }
+    let flapIndex = 0;
+    const flipToText = (target) => {
+      const padded = target.padEnd(12, " ").slice(0,12);
+      flapSlots.forEach((cell, index) => {
+        let steps = 4 + index * 2;
+        const timer = setInterval(() => {
+          cell.classList.add("is-flipping");
+          if (steps-- > 0) cell.textContent = alphabet[Math.floor(Math.random()*alphabet.length)];
+          else {
+            cell.textContent = padded[index];
+            cell.classList.remove("is-flipping");
+            clearInterval(timer);
+          }
+        }, reduceMotion ? 1 : 45);
+      });
+    };
+    flipToText(flapStates[0]);
+    document.getElementById("flapCycle").addEventListener("click", () => flipToText(flapStates[++flapIndex % flapStates.length]));
+
+    // 36: Halftone
+    const halftoneCard = document.getElementById("halftoneCard");
+    halftoneCard.addEventListener("pointermove", (event) => {
+      const rect = halftoneCard.getBoundingClientRect();
+      halftoneCard.style.setProperty("--hx", `${event.clientX - rect.left}px`);
+      halftoneCard.style.setProperty("--hy", `${event.clientY - rect.top}px`);
+    });
+
+    // 27: ASCII animation
+    const asciiAnim = document.getElementById("asciiAnim");
+    let asciiFrame = 0;
+    const drawAscii = () => {
+      let out = "";
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 34; x++) {
+          const wave = Math.sin((x * .55) + asciiFrame * .16) + Math.sin((x * .18) - asciiFrame * .1);
+          out += Math.abs(wave - (y - 5) * .18) < .55 ? "●" : ".";
+        }
+        out += "\n";
+      }
+      asciiAnim.textContent = out;
+      asciiFrame++;
+      if (!reduceMotion) requestAnimationFrame(drawAscii);
+    };
+    drawAscii();
+
+    // 33: ASCII reveal
+    document.getElementById("asciiReveal").addEventListener("click", () => {
+      const box = document.getElementById("asciiRevealBox");
+      const target = "PRECISION GATING";
+      let chars = [...box.textContent];
+      let step = 0;
+      const decode = setInterval(() => {
+        chars = chars.map((char, index) => index < step ? target[index] || " " : alphabet[Math.floor(Math.random()*alphabet.length)]);
+        box.textContent = chars.join("").slice(0,16).padEnd(16," ");
+        if (++step > target.length) {
+          box.textContent = target;
+          clearInterval(decode);
+        }
+      }, reduceMotion ? 1 : 70);
+    });
+
+    // 25: Particle portrait
+    const particleCanvas = document.getElementById("particleCanvas");
+    const particleCtx = particleCanvas.getContext("2d");
+    const particles = Array.from({length:170}, (_, i) => ({
+      ox:220 + (Math.sin(i*2.1)*25) + (Math.random()*120-60),
+      oy:95 + (Math.sin(i*.36)*55) + (Math.random()*50-25),
+      x:0,y:0,vx:0,vy:0
+    })).map(p => ({...p,x:p.ox,y:p.oy}));
+    let disperse = false;
+    particleCanvas.addEventListener("pointerenter", () => disperse = true);
+    particleCanvas.addEventListener("pointerleave", () => disperse = false);
+    const drawParticles = () => {
+      particleCtx.clearRect(0,0,440,190);
+      particles.forEach((p) => {
+        if (disperse) { p.vx += (Math.random()-.5)*.8; p.vy += (Math.random()-.5)*.8; }
+        p.vx += (p.ox-p.x)*.018; p.vy += (p.oy-p.y)*.018;
+        p.vx *= .92; p.vy *= .92; p.x += p.vx; p.y += p.vy;
+        particleCtx.fillStyle = disperse ? "#ff3366" : "#00b4ff";
+        particleCtx.fillRect(p.x,p.y,2,2);
+      });
+      if (!reduceMotion) requestAnimationFrame(drawParticles);
+    };
+    drawParticles();
+
+    // 29: Dither burst
+    const ditherCanvas = document.getElementById("ditherCanvas");
+    const ditherCtx = ditherCanvas.getContext("2d");
+    let ditherDots = [];
+    const drawDither = () => {
+      ditherCtx.clearRect(0,0,440,190);
+      ditherDots = ditherDots.filter((dot) => dot.life > 0);
+      ditherDots.forEach((dot) => {
+        dot.x += dot.vx; dot.y += dot.vy; dot.life -= 1;
+        ditherCtx.fillStyle = `rgba(255,204,0,${dot.life/50})`;
+        ditherCtx.fillRect(Math.round(dot.x),Math.round(dot.y),2,2);
+      });
+      if (!reduceMotion) requestAnimationFrame(drawDither);
+    };
+    document.getElementById("ditherBurst").addEventListener("click", () => {
+      ditherDots = [];
+      for (let i=0;i<650;i++) {
+        const angle=Math.random()*Math.PI*2, speed=1+Math.random()*5;
+        ditherDots.push({x:220,y:95,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:30+Math.random()*40});
+      }
+    });
+    drawDither();
+
+    // 32: Heat map
+    const heatCanvas = document.getElementById("heatmapCanvas");
+    const heatCtx = heatCanvas.getContext("2d");
+    const heatGrid = Array.from({length:26}, (_, y) => Array.from({length:66}, (_, x) => ({
+      x:x*6.67,y:y*6.54,
+      v:Math.sin(x*.3)*Math.cos(y*.35)*.5+.5
+    }))).flat();
+    let heatPointer={x:-100,y:-100};
+    const drawHeat = () => {
+      heatCtx.clearRect(0,0,440,170);
+      heatGrid.forEach((cell) => {
+        const distance=Math.hypot(cell.x-heatPointer.x,cell.y-heatPointer.y);
+        const value=Math.max(cell.v,distance<70 ? 1-distance/70 : 0);
+        heatCtx.fillStyle=`rgba(${Math.round(value*255)},${Math.round((1-value)*204)},${Math.round(153*(1-value))},.8)`;
+        heatCtx.fillRect(cell.x,cell.y,7,7);
+      });
+    };
+    heatCanvas.addEventListener("pointermove",(event)=>{
+      const rect=heatCanvas.getBoundingClientRect();
+      heatPointer={x:(event.clientX-rect.left)/rect.width*440,y:(event.clientY-rect.top)/rect.height*170};
+      drawHeat();
+    });
+    heatCanvas.addEventListener("pointerleave",()=>{heatPointer={x:-100,y:-100};drawHeat();});
+    drawHeat();
+
+    // 37: Boids
+    const swimCanvas=document.getElementById("pixelSwimCanvas");
+    const swimCtx=swimCanvas.getContext("2d");
+    const boids=Array.from({length:28},()=>({x:Math.random()*440,y:Math.random()*170,vx:Math.random()*2-1,vy:Math.random()*2-1}));
+    let feed={x:220,y:85};
+    swimCanvas.addEventListener("pointerdown",(event)=>{
+      const rect=swimCanvas.getBoundingClientRect();
+      feed={x:(event.clientX-rect.left)/rect.width*440,y:(event.clientY-rect.top)/rect.height*170};
+    });
+    const drawBoids=()=>{
+      swimCtx.fillStyle="rgba(8,12,20,.22)";
+      swimCtx.fillRect(0,0,440,170);
+      boids.forEach((b)=>{
+        b.vx+=(feed.x-b.x)*.0008+(Math.random()-.5)*.04;
+        b.vy+=(feed.y-b.y)*.0008+(Math.random()-.5)*.04;
+        b.vx=Math.max(-2,Math.min(2,b.vx)); b.vy=Math.max(-2,Math.min(2,b.vy));
+        b.x=(b.x+b.vx+440)%440; b.y=(b.y+b.vy+170)%170;
+        swimCtx.fillStyle="#00cc99"; swimCtx.fillRect(Math.round(b.x),Math.round(b.y),4,4);
+      });
+      if(!reduceMotion) requestAnimationFrame(drawBoids);
+    };
+    drawBoids();
+
+    // 34: Tracking eyes
+    const eyesRow=document.getElementById("eyesRow");
+    const pupils=[...document.querySelectorAll(".eye-pupil")];
+    eyesRow.addEventListener("pointermove",(event)=>{
+      pupils.forEach((pupil)=>{
+        const rect=pupil.parentElement.getBoundingClientRect();
+        const dx=event.clientX-(rect.left+rect.width/2);
+        const dy=event.clientY-(rect.top+rect.height/2);
+        const angle=Math.atan2(dy,dx);
+        pupil.style.transform=`translate(${Math.cos(angle)*18}px,${Math.sin(angle)*18}px)`;
+      });
+    });
+    eyesRow.addEventListener("pointerleave",()=>pupils.forEach((pupil)=>pupil.style.transform="translate(0,0)"));
+
+    // 22: Liquid distortion
+    const liquidStage=document.getElementById("liquidStage");
+    const liquidManifold=document.getElementById("liquidManifold");
+    const turbulence=document.getElementById("liquid-turbulence");
+    const displacement=document.getElementById("liquid-displacement");
+    let liquidPhase=0;
+    const animateLiquid=()=>{
+      liquidPhase+=.015;
+      if (!reduceMotion) {
+        turbulence.setAttribute("baseFrequency",`${(.014+Math.sin(liquidPhase)*.003).toFixed(4)} ${(.022+Math.cos(liquidPhase)*.003).toFixed(4)}`);
+        requestAnimationFrame(animateLiquid);
+      }
+    };
+    liquidStage.addEventListener("pointermove",(event)=>{
+      const rect=liquidStage.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      displacement.setAttribute("scale",String(14+Math.abs(x)*28));
+      liquidManifold.style.transform=`translate(${-x*8}px,${-y*8}px)`;
+    });
+    liquidStage.addEventListener("pointerleave",()=>{
+      displacement.setAttribute("scale","18");
+      liquidManifold.style.transform="translate(0,0)";
+    });
+    animateLiquid();
+  </script>
+</body>
+</html>

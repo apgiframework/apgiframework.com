@@ -294,6 +294,71 @@
         color: var(--text-primary);
       }
 
+      /* Interactive liquid distortion module */
+      .liquid-module {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 2rem 0;
+      }
+      .liquid-module .card-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        min-height: 44px;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-subtle);
+        font-family: "Courier New", monospace;
+        font-size: 0.72rem;
+      }
+      .liquid-stage {
+        height: 260px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border-default);
+        border-radius: 16px;
+        background: #080c14;
+        cursor: move;
+        touch-action: none;
+      }
+      .liquid-stage:focus-visible {
+        outline: 2px solid var(--apgi-threshold);
+        outline-offset: 4px;
+      }
+      .liquid-manifold {
+        position: absolute;
+        inset: -24px;
+        background-image:
+          repeating-radial-gradient(
+            circle at 50% 50%,
+            transparent 0 13px,
+            rgba(0, 180, 255, 0.22) 14px 15px,
+            transparent 16px
+          ),
+          linear-gradient(rgba(0, 204, 153, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 204, 153, 0.08) 1px, transparent 1px);
+        background-size: 100% 100%, 24px 24px, 24px 24px;
+        filter: url(#liquid-networks-filter);
+        transition: transform 0.12s ease-out;
+      }
+      .liquid-caption {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        max-width: calc(100% - 2rem);
+        border: 1px solid rgba(0, 204, 153, 0.25);
+        border-radius: 4px;
+        background: rgba(8, 12, 20, 0.92);
+        color: var(--apgi-neuromod);
+        padding: 0.45rem 0.65rem;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        font-size: 0.72rem;
+        line-height: 1.5;
+        pointer-events: none;
+      }
+
       section {
         position: relative;
         z-index: 1;
@@ -606,6 +671,12 @@
       }
 
       @media (max-width: 640px) {
+        .liquid-module {
+          padding: 1.25rem 1rem 0;
+        }
+        .liquid-module .card-label {
+          align-items: flex-start;
+        }
         .paradox-grid {
           grid-template-columns: 1fr;
         }
@@ -622,6 +693,26 @@
 <script src="/assets/js/site-enhancements.js" defer></script>
 </head>
   <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <filter id="liquid-networks-filter">
+          <feTurbulence
+            id="liquid-networks-turbulence"
+            type="fractalNoise"
+            baseFrequency="0.015 0.025"
+            numOctaves="2"
+            seed="3"
+            result="noise"
+          />
+          <feDisplacementMap
+            id="liquid-networks-displacement"
+            in="SourceGraphic"
+            in2="noise"
+            scale="18"
+          />
+        </filter>
+      </defs>
+    </svg>
     <nav aria-label="Series navigation">
       <div class="nav-logo"><img src="assets/images/apgi-logo.png" alt="APGI" style="height: 24px; width: auto; vertical-align: middle;"></div>
       <span class="nav-series">Paper 2 of 4</span>
@@ -672,6 +763,25 @@
         </div>
       </div>
     </div>
+
+    <section class="liquid-module" aria-label="Liquid distortion module">
+      <div class="card-label">
+        <span>22 // Liquid Distortion</span>
+        <span>Move Across Field</span>
+      </div>
+      <div
+        class="liquid-stage"
+        id="liquidNetworksStage"
+        tabindex="0"
+        aria-label="Interactive liquid distortion field"
+      >
+        <div class="liquid-manifold" id="liquidNetworksManifold"></div>
+        <span class="liquid-caption"
+          >Paper 2 · Liquid Networks // Conscious Access Through<br />
+          Liquid Network Dynamics</span
+        >
+      </div>
+    </section>
 
     <div class="divider"><hr /></div>
 
@@ -1007,5 +1117,60 @@
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        const stage = document.getElementById("liquidNetworksStage");
+        const manifold = document.getElementById("liquidNetworksManifold");
+        const turbulence = document.getElementById(
+          "liquid-networks-turbulence",
+        );
+        const displacement = document.getElementById(
+          "liquid-networks-displacement",
+        );
+        if (!stage || !manifold || !turbulence || !displacement) return;
+
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        let phase = 0;
+
+        const animate = () => {
+          if (reduceMotion) return;
+          phase += 0.015;
+          turbulence.setAttribute(
+            "baseFrequency",
+            `${(0.014 + Math.sin(phase) * 0.003).toFixed(4)} ${(0.022 + Math.cos(phase) * 0.003).toFixed(4)}`,
+          );
+          requestAnimationFrame(animate);
+        };
+
+        const resetField = () => {
+          displacement.setAttribute("scale", "18");
+          manifold.style.transform = "translate(0, 0)";
+        };
+
+        stage.addEventListener("pointermove", (event) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          displacement.setAttribute("scale", String(14 + Math.abs(x) * 28));
+          manifold.style.transform = `translate(${-x * 8}px, ${-y * 8}px)`;
+        });
+        stage.addEventListener("pointerleave", resetField);
+        stage.addEventListener("blur", resetField);
+        stage.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            const direction = event.key === "ArrowLeft" ? -1 : 1;
+            manifold.style.transform =
+              `translate(${direction * 8}px, ${direction * 2}px)`;
+            displacement.setAttribute("scale", "32");
+          }
+          if (event.key === "Home" || event.key === "Escape") resetField();
+        });
+
+        animate();
+      })();
+    </script>
   </body>
 </html>
