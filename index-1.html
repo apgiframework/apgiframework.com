@@ -256,6 +256,59 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
   padding: 0;
 }
 
+.apgi-eyes-module {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--apgi-border);
+}
+.apgi-eyes-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--apgi-ink);
+  font: 700 0.7rem/1.4 "JetBrains Mono", monospace;
+  text-transform: uppercase;
+}
+.apgi-eyes-row {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 1px solid var(--apgi-border);
+  border-radius: 4px;
+  background: var(--apgi-surface-control);
+}
+.apgi-eye-socket {
+  width: 68px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--apgi-ink-border);
+  border-radius: 50%;
+  background: var(--apgi-surface);
+}
+.apgi-eye-pupil {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--apgi-blue);
+  transition: transform 80ms ease-out;
+}
+.apgi-eye-pupil::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--apgi-surface);
+}
+
 /* Module header */
 .module-header {
   display: flex;
@@ -3049,6 +3102,13 @@ def apgi_step(S_t, eps_ext, pi_ext, eps_int, pi_int, theta_0, V_t, M_t, alpha=0.
               <div class="font-mono font-extrabold uppercase text-enigma-ink">Governance, Privacy, Press & Contact</div>
               <p><strong>Scientific Governance (/governance):</strong> Registered criteria on OSF take precedence over narrative manuscripts and software defaults. Falsification severity ratings (A–C) are locked prior to data inspection.</p>
               <p><strong>Research Data & Privacy (/privacy):</strong> Public research artifacts contain no personally identifiable clinical records. Ethical oversight is mandated for human protocols P0–P7.</p>
+              <div class="apgi-eyes-module">
+                <div class="apgi-eyes-row" id="eyesRow" aria-hidden="true">
+                  <div class="apgi-eye-socket"><div class="apgi-eye-pupil"></div></div>
+                  <div class="apgi-eye-socket"><div class="apgi-eye-pupil"></div></div>
+                </div>
+              </div>
+
               <div class="flex flex-wrap gap-2 pt-1">
                 <button type="button" data-modal-topic="Media & Press Inquiry (/press)" class="open-inquiry-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2.5 py-1 rounded-[3px]">RESOURCES</button>
                 <button type="button" data-modal-topic="Research Inquiry (/contact)" class="open-inquiry-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment border border-enigma-ink px-2.5 py-1 rounded-[3px]">INQUIRIES</button>
@@ -3139,6 +3199,32 @@ def apgi_step(S_t, eps_ext, pi_ext, eps_int, pi_int, theta_0, V_t, M_t, alpha=0.
           holoCard.style.setProperty('--mx', '0deg');
           holoCard.style.setProperty('--my', '0deg');
           holoCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      const eyesRow = document.getElementById('eyesRow');
+      const eyePupils = eyesRow?.querySelectorAll('.apgi-eye-pupil');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (eyesRow && eyePupils?.length && !reducedMotion) {
+        eyesRow.addEventListener('pointermove', (event) => {
+          eyePupils.forEach((pupil) => {
+            const socket = pupil.parentElement;
+            const bounds = socket.getBoundingClientRect();
+            const dx = event.clientX - (bounds.left + bounds.width / 2);
+            const dy = event.clientY - (bounds.top + bounds.height / 2);
+            const maxX = (bounds.width - pupil.offsetWidth) / 2 - 4;
+            const maxY = (bounds.height - pupil.offsetHeight) / 2 - 4;
+            const x = Math.max(-maxX, Math.min(maxX, dx * 0.18));
+            const y = Math.max(-maxY, Math.min(maxY, dy * 0.18));
+            pupil.style.transform = `translate(${x}px, ${y}px)`;
+          });
+        });
+
+        eyesRow.addEventListener('pointerleave', () => {
+          eyePupils.forEach((pupil) => {
+            pupil.style.transform = 'translate(0, 0)';
+          });
         });
       }
 
