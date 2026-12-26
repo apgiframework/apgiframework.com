@@ -662,6 +662,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
   outline-offset: 2px;
 }
   /* Narrow phones only: keep long headings inside the viewport */
+    @media (max-width: 429px) { h1.font-display { font-size: 1.75rem; } }
     @media (max-width: 389px) { h1.font-display { font-size: 1.625rem; } h2.font-display { font-size: 1.25rem; overflow-wrap: anywhere; } }
 
   /* Utilities the markup uses but the precompiled block leaves out */
