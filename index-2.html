@@ -4,15 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>APGI — A Computational Framework for Conscious Access (v1.2)</title>
-  <meta name="description" content="APGI v1.2 is an open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access.">
+  <meta name="description" content="APGI v1.2 (Allostatic Precision-Gated Ignition) is an open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access.">
   <meta name="author" content="Dimitry Pesochin">
   <meta name="keywords" content="APGI, Access Consciousness, Computational Neuroscience, Predictive Processing, Allostasis, Threshold Regulation, Dimitry Pesochin, Open Science">
   <meta property="og:title" content="APGI — A Computational Framework for Conscious Access">
+  <meta property="og:site_name" content="APGI Framework">
   <meta property="og:description" content="Open computational research framework investigating threshold-dependent access consciousness and allostatic threshold regulation (v1.2).">
-  <meta property="og:url" content="https://apgiframework.com">
+  <meta property="og:url" content="https://www.apgiframework.com/">
+  <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png">
+  <meta property="og:image:alt" content="Diagram of the APGI framework">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.apgiframework.com/">
   <meta property="og:type" content="website">
 
   <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/profile-picture-1080-white-bg.png">
 
   <!-- Google Fonts: Rebus Edition Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -662,7 +668,41 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
   outline: 2px solid var(--apgi-red);
   outline-offset: 2px;
 }
-</style>
+  /* Narrow phones only: keep long headings inside the viewport */
+    @media (max-width: 429px) { h1.font-display { font-size: 1.75rem; } }
+    @media (max-width: 389px) { h1.font-display { font-size: 1.625rem; } h2.font-display { font-size: 1.25rem; overflow-wrap: anywhere; } }
+
+  /* Utilities the markup uses but the precompiled block leaves out */
+    .h-0\.5 { height: 0.125rem; }
+    .h-10 { height: 2.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .min-h-\[290px\] { min-height: 290px; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .ml-auto { margin-left: auto; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .gap-x-6 { column-gap: 1.5rem; }
+    .gap-y-4 { row-gap: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .rounded-full { border-radius: 9999px; }
+    .border-dashed { border-style: dashed; }
+    .cursor-crosshair { cursor: crosshair; }
+    .bg-blue-enigma\/10 { background-color: color-mix(in srgb, var(--apgi-blue-surface) 10%, transparent); }
+    .bg-cipher-red\/10 { background-color: color-mix(in srgb, var(--apgi-red) 10%, transparent); }
+    @media (min-width: 640px) { .sm\:min-h-\[320px\] { min-height: 320px; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* 1024–1279 px: the full menu does not fit beside search, so use the menu button */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      body > header nav.hidden { display: none; }
+      #mobile-menu-btn { display: inline-flex; }
+      #mobile-nav-drawer:not(.hidden) { display: block; }
+    }
+    @media (min-width: 1280px) { #site-search { width: 14rem; } #theme-toggle, #theme-toggle + div > button { flex-shrink: 0; } }
+  </style>
 </head>
 <body class="antialiased selection:bg-cipher-red selection:text-parchment">
   <!-- Background Watermark -->
@@ -700,6 +740,9 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </a>
               <a href="#theory" class="block px-2.5 py-1.5 rounded-[4px] hover:bg-surface-inset text-xs font-bold text-enigma-ink">
                 /theory — Scientific Commitments
+              </a>
+              <a href="#novelty" class="block px-2.5 py-1.5 rounded-[4px] hover:bg-surface-inset text-xs font-bold text-enigma-ink">
+                /novelty — Allostatically Gated Access
               </a>
               <a href="#architecture" class="block px-2.5 py-1.5 rounded-[4px] hover:bg-surface-inset text-xs font-bold text-enigma-ink">
                 /architecture — Prediction Error to Access
@@ -862,10 +905,10 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             id="open-sitemap-btn"
             type="button"
             class="hidden sm:inline-flex items-center gap-1.5 bg-surface-control hover:bg-surface-control-hover text-enigma-ink font-mono text-xs font-bold px-3 py-1.5 rounded-[4px] border-[1.5px] border-enigma-ink transition-colors"
-            title="View Complete 32-Page Website Architecture"
+            title="View Complete Index of 34 Site Sections"
           >
             <span>⊞</span>
-            <span>INDEX (32)</span>
+            <span>INDEX (34)</span>
           </button>
 
           <!-- Mobile Drawer Toggle -->
@@ -905,6 +948,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             <li><a href="https://www.apgiframework.com/" class="mobile-nav-link block hover:text-cipher-red">/ — Homepage</a></li>
             <li><a href="#start" class="mobile-nav-link block hover:text-cipher-red">/start — APGI in Five Minutes</a></li>
             <li><a href="#theory" class="mobile-nav-link block hover:text-cipher-red">/theory — Scientific Commitments</a></li>
+            <li><a href="#novelty" class="mobile-nav-link block hover:text-cipher-red">/novelty — Allostatically Gated Access</a></li>
             <li><a href="#architecture" class="mobile-nav-link block hover:text-cipher-red">/architecture — From Prediction Error</a></li>
             <li><a href="#compare" class="mobile-nav-link block hover:text-cipher-red">/compare — Competing Theories</a></li>
             <li><a href="#applications" class="mobile-nav-link block hover:text-cipher-red">/applications — Research & Applications</a></li>
@@ -962,14 +1006,14 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             </h1>
           </div>
           <p class="text-sm sm:text-base leading-relaxed text-enigma-ink">
-            APGI is an open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access
+            APGI (Allostatic Precision-Gated Ignition) is an open computational research framework investigating how prediction errors, bodily states, metabolic constraints and adaptive thresholds regulate conscious access
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#start" class="bg-cipher-red hover:bg-cipher-red-hover text-parchment font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-[4px] border-[1.5px] border-enigma-ink shadow-btn-primary transition-transform active:translate-x-[1px] active:translate-y-[1px]">
               Explore APGI
             </a>
             <a href="#playground" class="bg-surface-control hover:bg-surface-control-hover text-enigma-ink font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-[4px] border-[1.5px] border-enigma-ink transition-colors">
-              Explore the code
+              Run the simulation
             </a>
           </div>  
         </div>
@@ -1129,14 +1173,14 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
       <div class="holo-wrapper">
         <div class="holo-card" id="holoCard" style="--mx: 0deg; --my: 0deg;">
           <div class="holo-top">
-            <span>APGI CORE AXIOM</span>
+            <span>APGI CORE CRITERION</span>
             <span>ORCID // 0009-0005-0328-2896</span>
           </div>
           <div class="holo-formula">
             <span class="symbol-sigma">Access</span><sub>t</sub> = <span class="symbol-theta">1</span>[ <span class="symbol-pi">S</span><sub>t</sub> &gt; <span class="symbol-theta">θ_eff</span>,<sub>t</sub> ]
           </div>
           <div class="holo-footer">
-            Conscious access occurs strictly when accumulated precision-weighted excess surprise S<sub>t</sub> exceeds the effective allostatic threshold θ_eff (equality is subthreshold).
+            In the hard-threshold limit, conscious access occurs only when accumulated precision-weighted evidence S<sub>t</sub> exceeds the effective threshold θ_eff; equality is subthreshold. The full model makes ignition probabilistic near this boundary.
           </div>
         </div>
       </div>
@@ -1462,6 +1506,111 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
         </details>
       </section>
 
+      <!-- /novelty — Allostatically Gated Access -->
+      <section id="novelty" class="searchable-section scroll-mt-24 bg-parchment border-2 border-enigma-ink rounded-[8px] shadow-window p-6 sm:p-8 cipher-frame space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-cipher-red">ROUTE: /novelty</span>
+            <h3 class="font-display text-2xl font-extrabold text-enigma-ink">Allostatically Gated Access</h3>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 bg-cipher-red text-parchment rounded-[4px] font-bold">HYPOTHESIS · NOT YET TESTED</span>
+        </div>
+
+        <!-- Flagship claim -->
+        <div class="space-y-2 text-sm leading-relaxed">
+          <h4 class="font-mono text-sm font-extrabold uppercase">The main novelty claim</h4>
+          <p class="font-bold">
+            Anticipatory regulation of the access criterion, separable from post-ignition fatigue and from arousal.
+          </p>
+          <p>
+            <strong>Allostatically gated access.</strong> APGI’s distinctive claim is that the criterion for conscious access is regulated allostatically: it is a dynamical state variable governed by an explicit control law that shifts with forecasted metabolic cost and expected information value prior to expenditure, distinct from post-ignition refractory resets, short-timescale metabolic debt, and arousal. APGI specifies the threshold’s differential dynamics and couples it to discrete, all-or-none ignition.
+          </p>
+          <p>
+            To our knowledge, this is the one APGI claim with no direct prior art, and it fits the theory’s own name: Allostatic Precision-Gated Ignition. It remains a hypothesis, not a principle, until Prediction 4.D is tested.
+          </p>
+        </div>
+
+        <!-- Two protecting consequences + falsifier -->
+        <div class="space-y-3">
+          <h4 class="font-mono text-xs font-extrabold uppercase tracking-wider text-cipher-red">Two testable consequences that inference-only accounts do not share</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-widget-rebus border-[1.5px] border-enigma-ink rounded-[6px] p-4 shadow-widget space-y-2">
+              <h5 class="font-mono text-sm font-extrabold text-cipher-red">1. The criterion shifts before load onset</h5>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                In a cued-load design matched for realized expenditure and controlled for arousal, the criterion shifts before the load begins, while sensitivity (d′) stays inside the derived bound.
+              </p>
+            </div>
+            <div class="bg-widget-rebus border-[1.5px] border-enigma-ink rounded-[6px] p-4 shadow-widget space-y-2">
+              <h5 class="font-mono text-sm font-extrabold text-clue-gold">2. Access dissociates from inference</h5>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                The criterion and a report-independent ignition marker shift, while discrimination and metacognitive efficiency remain comparatively intact under a fixed observation model.
+              </p>
+            </div>
+          </div>
+          <div class="bg-surface-inset border-[1.5px] border-enigma-ink rounded-[6px] p-4 text-xs sm:text-sm">
+            <strong class="text-cipher-red">What counts against it:</strong> no pre-load criterion shift, established under equivalence bounds.
+          </div>
+        </div>
+
+        <!-- Positioning -->
+        <div class="space-y-2">
+          <h4 class="font-mono text-xs font-extrabold uppercase tracking-wider text-enigma-ink">What is new, and what is borrowed</h4>
+          <div class="overflow-x-auto border-[1.5px] border-enigma-ink rounded-[6px] bg-widget-rebus">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-enigma-ink text-parchment font-mono text-xs">
+                  <th class="p-3 border-r border-border-control">Distinction and role</th>
+                  <th class="p-3">Position</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="bg-surface-inset">
+                  <td class="p-3 font-bold border-r border-border-subtle">Anticipatory vs. reactive<div class="font-mono text-[11px] text-cipher-red font-bold">The claim</div></td>
+                  <td class="p-3">The criterion shifts on predicted cost, before expenditure. The shift is separable from post-ignition fatigue and from arousal.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold border-r border-border-subtle">Signal vs. gate<div class="font-mono text-[11px] text-clue-gold font-bold">Guardrail</div></td>
+                  <td class="p-3">The structure is borrowed from signal detection theory, which separates sensitivity (d′) from criterion (c), and from alpha-power effects on the criterion (Iemi et al., 2017). The access–inference dissociation is specific to APGI.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold border-r border-border-subtle">Cost vs. value<div class="font-mono text-[11px] text-text-muted font-bold">Input</div></td>
+                  <td class="p-3">Reward-rate-optimal bounds, expected value of control and opportunity-cost accounts of effort already cover this trade-off. APGI’s contribution here is limited to applying it to access rather than choice.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Current status -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface-inset border-[1.5px] border-enigma-ink rounded-[6px] p-4 space-y-2">
+            <h4 class="font-mono text-xs font-extrabold uppercase text-enigma-ink">The canonical equation does not yet contain the claim</h4>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Paper 1 calls anticipation the core contribution, but the canonical update (EQ-ALLO-1) is reactive: it responds to current cost C(t). The anticipatory form (EQ-ANT-1) replaces C(t) with a forecast and is still a proposed extension.
+            </p>
+            <div class="overflow-x-auto bg-widget-rebus border border-border-control rounded-[4px] p-3 font-mono text-xs space-y-1.5">
+              <div><strong>EQ-ALLO-1 · Canonical:</strong> θ′ = θₜ + η_θ[C(t) − V(t)] + δ_reset·B(t)</div>
+              <div><strong>EQ-ANT-1 · Proposed:</strong> Ĉ(t) = E[C(t + T_ant) | information at t]</div>
+            </div>
+          </div>
+          <div class="bg-surface-inset border-[1.5px] border-enigma-ink rounded-[6px] p-4 space-y-2">
+            <h4 class="font-mono text-xs font-extrabold uppercase text-enigma-ink">What the test can and cannot show</h4>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Prediction 4.D is exploratory and is not one of the registered predictions. The claim is testable at group level only. In simulation, about 65 participants with 4 repetitions per condition give 80% power for the group contrast.
+            </p>
+            <p class="text-xs sm:text-sm font-bold">
+              A single session cannot reliably classify an individual participant.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a href="#predictions" class="font-mono text-xs font-bold bg-cipher-red text-parchment px-3 py-1.5 rounded-[4px] border border-enigma-ink">EXAMINE THE PREDICTIONS</a>
+          <a href="#compare" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">COMPARE THEORIES</a>
+          <a href="#challenges" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">CHALLENGE THE CLAIM</a>
+        </div>
+      </section>
+
       <!-- 5. /architecture — From Prediction Error to Conscious Access -->
       <section id="architecture" class="searchable-section scroll-mt-24 bg-parchment border-2 border-enigma-ink rounded-[8px] shadow-window p-6 sm:p-8 cipher-frame space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
@@ -1505,7 +1654,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               <text x="252" y="118" font-size="10" fill="var(--apgi-ink)">temporal integration</text>
               <rect x="440" y="15" width="175" height="64" rx="4" fill="var(--apgi-canvas)" stroke="var(--apgi-blue-ink)" stroke-width="1.5"/>
               <text x="450" y="36" font-size="10" font-weight="bold" fill="var(--apgi-blue-ink)">ALLOSTATIC REGULATOR</text>
-              <text x="450" y="52" font-size="10" fill="var(--apgi-ink)">θ₀, V(t), A(t), β_SM</text>
+              <text x="450" y="52" font-size="10" fill="var(--apgi-ink)">θ₀, C(t), V(t)</text>
               <text x="450" y="66" font-size="10" font-weight="bold" fill="var(--apgi-ink)">→ θₜ / θ_eff</text>
 
               <!-- Arrows to Stochastic Ignition -->
@@ -1515,7 +1664,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               <!-- Stochastic Ignition -->
               <rect x="460" y="108" width="165" height="72" rx="4" fill="var(--apgi-surface)" stroke="var(--apgi-red)" stroke-width="2"/>
               <text x="470" y="130" font-size="11" font-weight="bold" fill="var(--apgi-red-text)">IGNITION GATE</text>
-              <text x="470" y="148" font-size="10" fill="var(--apgi-ink)">Propensity: Bₜ = σ(Sₜ - θ_eff)</text>
+              <text x="470" y="148" font-size="10" fill="var(--apgi-ink)">Bₜ = σ(γ[Sₜ − θ_eff])</text>
               <text x="470" y="164" font-size="10" fill="var(--apgi-muted)">Stochastic boundary</text>
 
               <!-- Arrow to Binary Event -->
@@ -1556,9 +1705,10 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
                   <tr><td class="p-2 font-mono font-bold text-clue-gold border-r border-border-subtle">θ_eff</td><td class="p-2">Effective comparison threshold</td></tr>
                   <tr><td class="p-2 font-mono font-bold text-emerald-enigma border-r border-border-subtle">Bₜ</td><td class="p-2">Logistic ignition propensity</td></tr>
                   <tr><td class="p-2 font-mono font-bold text-cipher-red border-r border-border-subtle">B(t)</td><td class="p-2">Sampled binary ignition event</td></tr>
-                  <tr><td class="p-2 font-mono font-bold text-purple-puzzle border-r border-border-subtle">β_SM</td><td class="p-2">Somatic-marker modulation gain</td></tr>
-                  <tr><td class="p-2 font-mono font-bold text-blue-enigma border-r border-border-subtle">V(t)</td><td class="p-2">Information value</td></tr>
-                  <tr><td class="p-2 font-mono font-bold text-blue-enigma border-r border-border-subtle">A(t)</td><td class="p-2">Arousal</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-purple-puzzle border-r border-border-subtle">β_SM</td><td class="p-2">Somatic-marker gain on interoceptive precision (extension)</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-enigma border-r border-border-subtle">C(t)</td><td class="p-2">Metabolic cost (raises the threshold)</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-enigma border-r border-border-subtle">V(t)</td><td class="p-2">Information value (lowers the threshold)</td></tr>
+                  <tr><td class="p-2 font-mono font-bold text-blue-enigma border-r border-border-subtle">A(t)</td><td class="p-2">Arousal (reduced-form extension)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1807,8 +1957,8 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
-              <button type="button" data-doc-url="https://www.apgiframework.com/framework-paper.html" data-doc-label="Open resource" data-doc-title="Part I — Thresholds Make Consciousness Selective" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20Part%20I%20PDF%20%28APGI%20v1.2%29" data-doc-label="Request this resource by email" data-doc-title="Part I PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/preview/APGI-Paper1-Thresholds.pdf" data-doc-label="Read on Zenodo" data-doc-title="Part I — Thresholds Make Consciousness Selective" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-Paper1-Thresholds.pdf?download=1" data-doc-label="Download from Zenodo" data-doc-title="Part I PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
               <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">CITATION</a>
               <a href="#predictions" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">RELATED PREDICTIONS</a>
             </div>
@@ -1831,8 +1981,8 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
-              <button type="button" data-doc-url="https://www.apgiframework.com/liquid-networks-paper.html" data-doc-label="Open resource" data-doc-title="Part II — The Cortex Computes Like Water" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20Part%20II%20PDF%20%28APGI%20v1.2%29" data-doc-label="Request this resource by email" data-doc-title="Part II PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/preview/APGI-Paper2-LiquidCortex.pdf" data-doc-label="Read on Zenodo" data-doc-title="Part II — The Cortex Computes Like Water" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-Paper2-LiquidCortex.pdf?download=1" data-doc-label="Download from Zenodo" data-doc-title="Part II PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
               <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">CITATION</a>
               <a href="#playground" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">RUN SIMULATIONS</a>
             </div>
@@ -1855,8 +2005,8 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
-              <button type="button" data-doc-url="https://www.apgiframework.com/multi-scale-consciousness-paper.html" data-doc-label="Open resource" data-doc-title="Part III — Consciousness Nests Across Time" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20Part%20III%20PDF%20%28APGI%20v1.2%29" data-doc-label="Request this resource by email" data-doc-title="Part III PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/preview/APGI-Paper3-NestedTimescales.pdf" data-doc-label="Read on Zenodo" data-doc-title="Part III — Consciousness Nests Across Time" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-Paper3-NestedTimescales.pdf?download=1" data-doc-label="Download from Zenodo" data-doc-title="Part III PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
               <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">CITATION</a>
               <a href="#architecture" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">EXPLORE TEMPORAL MODELS</a>
             </div>
@@ -1879,8 +2029,8 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2 border-t border-border-subtle">
-              <button type="button" data-doc-url="https://www.apgiframework.com/epistemic-architecture-paper.html" data-doc-label="Open resource" data-doc-title="Part IV — Tiers, Bridges and Benchmarks" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20Part%20IV%20PDF%20%28APGI%20v1.2%29" data-doc-label="Request this resource by email" data-doc-title="Part IV PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/preview/APGI-Paper4-EpistemicTiers.pdf" data-doc-label="Read on Zenodo" data-doc-title="Part IV — Tiers, Bridges and Benchmarks" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">READ PAPER</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-Paper4-EpistemicTiers.pdf?download=1" data-doc-label="Download from Zenodo" data-doc-title="Part IV PDF (APGI v1.2)" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">DOWNLOAD PDF</button>
               <a href="#governance-section" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">CITATION</a>
               <a href="#protocols" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">EXPLORE PROTOCOLS</a>
             </div>
@@ -1983,7 +2133,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             </div>
 
             <div class="flex flex-wrap gap-2">
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20APGI%20v1.2%20Single%20Source%20of%20Truth%20%28Dec%201%2C%202026%29" data-doc-label="Request this resource by email" data-doc-title="APGI v1.2 Single Source of Truth (Dec 9, 2026)" class="doc-preview-btn font-mono text-xs font-bold bg-cipher-red text-parchment px-3 py-1.5 rounded-[4px] border border-enigma-ink">DOWNLOAD SSOT</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-Single-Source-of-Truth.pdf?download=1" data-doc-label="Download from Zenodo" data-doc-title="APGI v1.2 Single Source of Truth (Dec 9, 2026)" class="doc-preview-btn font-mono text-xs font-bold bg-cipher-red text-parchment px-3 py-1.5 rounded-[4px] border border-enigma-ink">DOWNLOAD SSOT</button>
               <a href="#architecture" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">MATHEMATICAL SPECIFICATION</a>
               <a href="#evidence" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">EXPLORE THE REGISTRY</a>
               <a href="#governance-section" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">VIEW CHANGELOG</a>
@@ -2102,9 +2252,9 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               </table>
             </div>
             <div class="flex flex-wrap gap-2 pt-2">
-              <button type="button" data-doc-url="https://github.com/apgiframework/apgi-framework/blob/main/docs/validation/evidence-index.yaml" data-doc-label="Open resource" data-doc-title="APGI Evidence Register (v1.2)" class="doc-preview-btn font-mono text-xs font-bold bg-cipher-red text-parchment px-3 py-1.5 rounded-[4px] border border-enigma-ink">EXPLORE EVIDENCE</button>
+              <button type="button" data-doc-url="https://github.com/apgiframework/apgi-framework/blob/main/traceability/evidence-map.yaml" data-doc-label="Open resource" data-doc-title="APGI Evidence Register (v1.2)" class="doc-preview-btn font-mono text-xs font-bold bg-cipher-red text-parchment px-3 py-1.5 rounded-[4px] border border-enigma-ink">EXPLORE EVIDENCE</button>
               <a href="#contribute" class="font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">SUBMIT CONTRADICTORY EVIDENCE</a>
-              <button type="button" data-doc-url="mailto:dimitry@apgiframework.com?subject=APGI%3A%20APGI%20Bibliography%20%28v1.2%29" data-doc-label="Request this resource by email" data-doc-title="APGI Bibliography (v1.2)" class="doc-preview-btn font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">DOWNLOAD BIBLIOGRAPHY</button>
+              <button type="button" data-doc-url="https://zenodo.org/records/25024109/files/APGI-References.bib?download=1" data-doc-label="Download from Zenodo" data-doc-title="APGI Bibliography (v1.2)" class="doc-preview-btn font-mono text-xs font-bold bg-surface-control border border-enigma-ink px-3 py-1.5 rounded-[4px]">DOWNLOAD BIBLIOGRAPHY</button>
             </div>
           </div>
         </div>
@@ -2197,12 +2347,12 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             <div class="space-y-2">
               <h4 class="font-mono text-xs font-extrabold uppercase text-enigma-ink">Prediction status & Submit a challenge</h4>
               <p>Each prediction is accompanied by a versioned record describing its registration, testing status, results, interpretation and applicable falsification criteria.</p>
-              <p>Predictions without qualifying empirical results remain untested or unresolved.</p>
+              <p>All 41 registered predictions are currently untested: no participant data have been collected.</p>
               <p class="font-bold">Researchers are invited to propose experiments that distinguish APGI from alternative explanations, identify inconsistent predictions or examine registered falsification conditions.</p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-2">
               <button type="button" data-doc-url="https://github.com/apgiframework/apgi-framework/blob/main/traceability/predictions.yaml" data-doc-label="Open resource" data-doc-title="APGI Canonical Prediction Registry" class="doc-preview-btn font-mono text-[10px] font-bold bg-cipher-red text-parchment px-2 py-1 rounded-[3px]">VIEW PREDICTION REGISTRY</button>
-              <button type="button" data-doc-url="https://www.apgiframework.com/how-to-falsify-apgi.html" data-doc-label="Open resource" data-doc-title="APGI Falsification Criteria Register" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">VIEW FALSIFICATION CRITERIA</button>
+              <button type="button" data-doc-url="https://github.com/apgiframework/apgi-framework/blob/main/specifications/model/decision-rule-registry.yaml" data-doc-label="Open resource" data-doc-title="APGI Falsification Criteria Register" class="doc-preview-btn font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">VIEW FALSIFICATION CRITERIA</button>
               <a href="#collaborate" class="font-mono text-[10px] font-bold bg-surface-control border border-enigma-ink px-2 py-1 rounded-[3px]">PROPOSE AN EXPERIMENT</a>
             </div>
           </div>
@@ -2241,10 +2391,10 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-sm font-extrabold px-2 py-0.5 bg-enigma-ink text-parchment rounded-[3px]">P0</span>
-                <span class="font-mono text-[10px] text-text-muted">EEG · ECG</span>
+                <span class="font-mono text-[10px] text-text-muted">EEG · fMRI</span>
               </div>
               <h5 class="font-mono text-sm font-extrabold text-enigma-ink">HEP Proxy Validation</h5>
-              <div class="font-mono text-[11px] text-clue-gold font-bold">EEG · ECG · Measurement validation</div>
+              <div class="font-mono text-[11px] text-clue-gold font-bold">EEG · ECG · fMRI · Pharmacology</div>
               <p class="text-xs leading-relaxed">
                 Investigates the validity of heartbeat-evoked potentials as candidate measurements relevant to interoceptive precision. Establishes measurement requirements before stronger mechanistic interpretations are made.
               </p>
@@ -2351,7 +2501,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-sm font-extrabold px-2 py-0.5 bg-cipher-red text-parchment rounded-[3px]">P5</span>
-                <span class="font-mono text-[10px] text-text-muted">TMS</span>
+                <span class="font-mono text-[10px] text-text-muted">tFUS · dTMS</span>
               </div>
               <h5 class="font-mono text-sm font-extrabold text-enigma-ink">Causal Insula-TMS</h5>
               <div class="font-mono text-[11px] text-clue-gold font-bold">Brain stimulation · Behavioral and physiological measurement</div>
@@ -2414,7 +2564,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
         </div>
 
         <div class="bg-surface-inset border border-border-control rounded-[6px] p-3.5 text-xs">
-          <strong>Protocol documentation:</strong> Each protocol specifies its registration identifier, sample size and power rationale, experimental manipulation, measurement model, primary endpoints, exclusion rules, statistical analysis plan, falsification criteria and ethical oversight requirements. All eight protocols were pre-registered before data collection.
+          <strong>Protocol documentation:</strong> Each protocol specifies its registration identifier, sample size and power rationale, experimental manipulation, measurement model, primary endpoints, exclusion rules, statistical analysis plan, falsification criteria and ethical oversight requirements. All eight protocols are registered on OSF (<a href="https://osf.io/yk29g" class="font-bold underline text-cipher-red">osf.io/yk29g</a>). No participant data have been collected.
         </div>
       </section>
 
@@ -2431,7 +2581,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
           </p>
           <ul class="text-xs space-y-1.5 list-disc list-inside">
             <li>Pre-registered OSF analysis plans and open protocol specifications (P0–P7).</li>
-            <li>Version-pinned reference code, synthetic benchmark generators and blinded verification suites.</li>
+            <li>Version-pinned reference code, synthetic benchmarks and automated verification tests.</li>
             <li>Open submission of replication outcomes—supporting, inconclusive or disconfirming—to the Evidence Register.</li>
           </ul>
         </section>
@@ -2488,7 +2638,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
         </div>
 
         <p class="text-sm leading-relaxed">
-          Explore the minimal APGI computational core (<code>CFG-CORE</code>) and refractory extension (<code>CFG-CORE-R</code>) in real time. Adjust incoming external/internal prediction errors (<strong>ε</strong>), precision weighting (<strong>Π</strong>), baseline threshold (<strong>θ₀</strong>), metabolic cost, and anticipated information value <strong>V(t)</strong> to observe how dynamic threshold regulation (<strong>θ_eff</strong>) governs stochastic ignition <strong>B(t)</strong>.
+          Explore simplified dynamics based on the minimal APGI computational core (<code>CFG-CORE</code>) and refractory extension (<code>CFG-CORE-R</code>) in real time. Adjust incoming external/internal prediction errors (<strong>ε</strong>), precision weighting (<strong>Π</strong>), baseline threshold (<strong>θ₀</strong>), metabolic cost, and anticipated information value <strong>V(t)</strong> to observe how dynamic threshold regulation (<strong>θ_eff</strong>) governs stochastic ignition <strong>B(t)</strong>.
         </p>
 
         <!-- Interactive Simulator Grid -->
@@ -2589,7 +2739,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
             </div>
 
             <p class="font-mono text-[11px] text-text-muted">
-              Illustrative algorithmic simulation (Tier 3). Demonstrates interaction between precision-weighted prediction error, allostatic threshold shifts and stochastic ignition. Slider values are on an illustrative scale, not the canonical parameter defaults listed in the Single Source of Truth.
+              Illustrative algorithmic simulation (Tier 3), not the reference implementation. Demonstrates the interaction between precision-weighted prediction error, allostatic threshold shifts and stochastic ignition. Slider values are on an illustrative scale, not the canonical parameter defaults listed in the Single Source of Truth.
             </p>
           </div>
         </div>
@@ -2692,7 +2842,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               <div class="flex items-start justify-between gap-2 mb-3">
                 <div>
                   <h4 class="text-sm font-bold text-enigma-ink">2. Differential Effect ΔB(|z|) = B_perturbed − B_base</h4>
-                  <p class="text-xs text-text-muted mt-0.5">Uniform displacement (Δθ) vs. sign-reversing modulation (ΔΠ)</p>
+                  <p class="text-xs text-text-muted mt-0.5">Same-sign shift (Δθ) vs. sign-reversing modulation (ΔΠ)</p>
                 </div>
                 <span id="regimeBadge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-[4px] border border-border-control bg-surface-inset text-text-muted">
                   Sub-criterion (x &lt; 0)
@@ -2857,14 +3007,14 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
               <div class="space-y-1.5">
                 <div class="text-xs font-bold uppercase tracking-wider text-text-muted">Analytical Derivatives &amp; Identifiability Takeaway</div>
                 <p class="text-xs sm:text-sm text-enigma-ink leading-relaxed">
-                  Because standardized excess evidence is centered at the half-normal expectation <span class="font-mono text-enigma-ink bg-widget-rebus px-1.5 py-0.5 rounded-[4px] border border-border-subtle">E[|Z|] = √(2/π) ≈ 0.798</span>, a threshold shift (<span class="font-mono text-blue-enigma font-bold">Δθ</span>) displaces ignition propensity uniformly across all error magnitudes, whereas a precision shift (<span class="font-mono text-cipher-red font-bold">ΔΠ</span>) reverses sign at <span class="font-mono text-enigma-ink bg-widget-rebus px-1.5 py-0.5 rounded-[4px] border border-border-subtle">|z| = 0.798</span>—empirically separating boundary regulation from sensory gain.
+                  Because standardized excess evidence is centered at the half-normal expectation <span class="font-mono text-enigma-ink bg-widget-rebus px-1.5 py-0.5 rounded-[4px] border border-border-subtle">E[|Z|] = √(2/π) ≈ 0.798</span>, a threshold shift (<span class="font-mono text-blue-enigma font-bold">Δθ</span>) moves ignition propensity in the same direction at every error magnitude (a constant shift in log-odds), whereas a precision shift (<span class="font-mono text-cipher-red font-bold">ΔΠ</span>) reverses sign at <span class="font-mono text-enigma-ink bg-widget-rebus px-1.5 py-0.5 rounded-[4px] border border-border-subtle">|z| = 0.798</span>. This contrast makes boundary regulation and sensory gain separable in principle.
                 </p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
                 <div class="p-3 rounded-[6px] bg-blue-enigma/10 border border-blue-enigma">
                   <div class="text-[11px] font-sans font-bold text-blue-enigma mb-1">Threshold Derivative (Uniform Sign)</div>
                   <div class="text-enigma-ink font-bold">∂B/∂θ = −γ · B(1 − B)</div>
-                  <div class="text-[11px] font-sans text-text-muted mt-1">Strictly negative for all |z|; shifts boundary equally across weak &amp; strong errors.</div>
+                  <div class="text-[11px] font-sans text-text-muted mt-1">Strictly negative for all |z|; largest where B is near 0.5.</div>
                 </div>
                 <div class="p-3 rounded-[6px] bg-cipher-red/10 border border-cipher-red">
                   <div class="text-[11px] font-sans font-bold text-cipher-red mb-1">Precision Derivative (Sign-Reversing)</div>
@@ -2930,7 +3080,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
     <div class="space-y-10">
       <div class="flex items-center gap-3 border-b-2 border-enigma-ink pb-2">
         <span class="bg-blue-enigma text-parchment font-mono text-xs font-bold px-2.5 py-1 rounded-[4px]">PART IV</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">PARTICIPATE — CONTRIBUTE, CHALLENGES & COLLABORATION</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">PARTICIPATE — CONTRIBUTE, CHALLENGE & COLLABORATE</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -2987,7 +3137,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             </div>
             <h3 class="font-display text-xl font-extrabold text-enigma-ink">About the APGI Project, FAQ & Glossary</h3>
             <p class="text-xs sm:text-sm leading-relaxed">
-              Initiated by <strong>Dimitry Pesochin</strong>, the APGI project (<code>apgiframework.com</code>) is an open scientific research program positioned as a computational theory of access consciousness and a verifiable software ecosystem.
+              Initiated by <strong>Dimitry Pesochin</strong>, the APGI project is an open scientific research program. It combines a computational theory of access consciousness with a verifiable software ecosystem. The manuscripts are archived on Zenodo and have not been peer reviewed; no participant data have been collected.
             </p>
 
             <!-- Expandable FAQ -->
@@ -3045,7 +3195,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
                   <span>Dec 9, 2026</span>
                 </div>
                 <p class="text-[11px] text-text-muted font-body">
-                  Single Source of Truth finalized Dec 9, 2026. Preserves C1/C2 commitments, separates minimal core from extensions, separates formal verification from empirical validation, and removes unsupported clinical/psychometric/commercial claims.
+                  Single Source of Truth finalized Dec 9, 2026; archived on Zenodo Dec 25, 2026. Preserves C1/C2 commitments, separates minimal core from extensions, separates formal verification from empirical validation, and removes unsupported clinical/psychometric/commercial claims.
                 </p>
               </div>
             </div>
@@ -3056,12 +3206,12 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
               </div>
               <pre id="apgi-citation-text" class="bg-surface-inset border border-border-control rounded-[4px] p-3 font-mono text-[11px] overflow-x-auto leading-relaxed"><code>@misc{pesochin2026apgi,
   author       = {Pesochin, Dimitry},
-  title        = {APGI: A Computational Framework for Conscious Access (v1.2)},
+  title        = {Allostatic Precision-Gated Ignition (APGI) Framework: Manuscripts, Architecture, and Protocol Battery (v1.2)},
   year         = {2026},
   month        = {December},
   version      = {1.2},
-  doi          = {10.5281/zenodo.21632263},
-  note         = {Zenodo concept DOI (all versions)},
+  doi          = {10.5281/zenodo.25024109},
+  note         = {All versions: 10.5281/zenodo.21632263},
   url          = {https://apgiframework.com}
 }</code></pre>
             </div>
@@ -3069,7 +3219,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             <div class="pt-2 border-t border-border-subtle space-y-2 text-xs">
               <div class="font-mono font-extrabold uppercase text-enigma-ink">Governance, Privacy, Press & Contact</div>
               <p><strong>Scientific Governance (/governance):</strong> Registered criteria on OSF take precedence over narrative manuscripts and software defaults. Falsification severity ratings (A–C) are locked prior to data inspection.</p>
-              <p><strong>Research Data & Privacy (/privacy):</strong> Public research artifacts contain no personally identifiable clinical records. Ethical oversight is mandated for human protocols P0–P7.</p>
+              <p><strong>Research Data & Privacy (/privacy):</strong> Public research artifacts contain no personally identifiable clinical records. Every protocol involving human participants requires ethics approval before recruitment.</p>
               <div class="apgi-eyes-module">
                 <div class="apgi-eyes-row" id="eyesRow" aria-hidden="true">
                   <div class="apgi-eye-socket"><div class="apgi-eye-pupil"></div></div>
@@ -3197,12 +3347,13 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
       }
 
       // -----------------------------------------------------------------------
-      // 1. COMPLETE 32-ROUTE ARCHITECTURE DATA (FOR SITE INDEX MODAL)
+      // 1. COMPLETE 34-ROUTE ARCHITECTURE DATA (FOR SITE INDEX MODAL)
       // -----------------------------------------------------------------------
       const SITE_ARCHITECTURE = [
         { cat: 'Home', nav: 'Home', url: '/', title: 'APGI — A Computational Framework for Conscious Access', anchor: '#home' },
         { cat: 'Understand', nav: 'Introduction', url: '/start', title: 'APGI in Five Minutes', anchor: '#start' },
         { cat: 'Understand', nav: 'Theory', url: '/theory', title: 'Scientific Commitments and Architecture', anchor: '#theory' },
+        { cat: 'Understand', nav: 'Novelty', url: '/novelty', title: 'Allostatically Gated Access', anchor: '#novelty' },
         { cat: 'Understand', nav: 'Architecture', url: '/architecture', title: 'From Prediction Error to Conscious Access', anchor: '#architecture' },
         { cat: 'Understand', nav: 'Comparison', url: '/compare', title: 'APGI and Competing Theories', anchor: '#compare' },
         { cat: 'Understand', nav: 'Applications', url: '/applications', title: 'Research and Potential Applications', anchor: '#applications' },
@@ -3254,7 +3405,9 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
       const modalBody = document.getElementById('rebus-modal-body');
       const modalClose = document.getElementById('rebus-modal-close');
 
+      let modalReturnFocus = null;
       function openModal(tag, title, htmlContent) {
+        modalReturnFocus = document.activeElement;
         modalTag.textContent = tag;
         modalTitle.textContent = title;
         modalBody.innerHTML = htmlContent;
@@ -3264,6 +3417,8 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
 
       function closeModal() {
         modalBackdrop.classList.add('hidden');
+        modalReturnFocus?.focus({ preventScroll: true });
+        modalReturnFocus = null;
       }
 
       modalClose.addEventListener('click', closeModal);
@@ -3329,10 +3484,10 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             `
               <p><a href="${docUrl}" class="font-mono text-xs font-bold underline text-cipher-red">${docLabel} →</a></p>
               <div class="bg-surface-inset border border-border-control rounded-[4px] p-3 font-mono text-xs space-y-1">
-                <div><strong>VERSION:</strong> APGI v1.2 (SSOT Dated December 1, 2026)</div>
-                <div><strong>PLANNED RELEASE:</strong> December 7, 2026</div>
+                <div><strong>VERSION:</strong> APGI v1.2 (SSOT dated December 9, 2026)</div>
+                <div><strong>ARCHIVED:</strong> December 25, 2026 · DOI 10.5281/zenodo.25024109</div>
                 <div><strong>AUTHOR:</strong> Dimitry Pesochin</div>
-                <div><strong>ARCHIVAL REPOSITORIES:</strong> Zenodo Concept DOI · OSF Project · OSF Registration · GitHub</div>
+                <div><strong>ARCHIVAL REPOSITORIES:</strong> Zenodo · OSF Project · OSF Registration · GitHub</div>
               </div>
               <p>This record is governed by the APGI v1.2 Single Source of Truth. Registered experimental procedures and falsification criteria on OSF take precedence over narrative summaries and software defaults.</p>
               <p class="font-mono text-xs text-text-muted">Every research output referencing this document must declare the framework version, configuration (CFG-CORE / CFG-CORE-R / CFG-FULL), and parameter set.</p>
@@ -3349,7 +3504,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             'OPEN SCIENCE PARTICIPATION',
             topic,
             `
-              <p class="text-xs">Submit a structured inquiry, replication proposal, or adversarial critique for the APGI research program (<code>apgiframework.com</code>).</p>
+              <p class="text-xs">Submit a structured inquiry, replication proposal, or adversarial critique for the APGI research program. This form opens a draft in your email app; press send there to submit it.</p>
               <form id="inquiry-form" class="space-y-3 text-xs font-mono">
                 <div>
                   <label class="block font-bold mb-1" for="inq-name">NAME / AFFILIATION</label>
@@ -3370,7 +3525,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
                   <textarea id="inq-notes" rows="3" required placeholder="Specify target commitment (C1/C2), protocol ID, or comparative hypothesis..." class="w-full bg-white border-[1.5px] border-enigma-ink rounded-[4px] px-3 py-1.5"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-1">
-                  <button type="submit" class="bg-cipher-red text-parchment font-bold px-4 py-2 rounded-[4px] border border-enigma-ink shadow-btn-primary">RECORD SUBMISSION</button>
+                  <button type="submit" class="bg-cipher-red text-parchment font-bold px-4 py-2 rounded-[4px] border border-enigma-ink shadow-btn-primary">OPEN EMAIL DRAFT</button>
                 </div>
               </form>
             `
@@ -3378,8 +3533,11 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
 
           document.getElementById('inquiry-form')?.addEventListener('submit', (e) => {
             e.preventDefault();
+            const field = (id) => document.getElementById(id).value.trim();
+            const body = `Name / affiliation: ${field('inq-name')}\r\nTrack: ${field('inq-track')}\r\n\r\n${field('inq-notes')}`;
             closeModal();
-            showToast('INQUIRY LOGGED FOR APGI v1.2 REVIEW');
+            window.location.href = `mailto:dimitry@apgiframework.com?subject=${encodeURIComponent('APGI: ' + topic)}&body=${encodeURIComponent(body)}`;
+            showToast('EMAIL DRAFT OPENED — PRESS SEND TO SUBMIT');
           });
         });
       });
@@ -3467,6 +3625,8 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
       const searchList = document.getElementById('search-results-list');
       const closeSearchPanelBtn = document.getElementById('close-search-panel');
 
+      const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
       function performSearch(query) {
         const q = query.trim().toLowerCase();
         if (!q) {
@@ -3489,7 +3649,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             const start = Math.max(0, idx - 45);
             const end = Math.min(text.length, idx + q.length + 75);
             const snippet = text.slice(start, end).replace(/\s+/g, ' ');
-            matches.push({ id: sec.id, heading, snippet });
+            matches.push({ id: sec.closest('[id]')?.id || 'home', heading: escapeHtml(heading), snippet: escapeHtml(snippet) });
           }
         });
 
@@ -3601,9 +3761,9 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
           });
           ctx.stroke();
 
-          // Ignition markers where S_t >= threshold
+          // Ignition markers where S_t > threshold (equality is subthreshold)
           history.forEach((v, i) => {
-            if (v >= threshold && i % 4 === 0) {
+            if (v > threshold && i % 4 === 0) {
               const x = (i / (history.length - 1)) * w;
               const y = h * (1 - v);
               ctx.fillStyle = themeColor('--apgi-red-text');
@@ -3670,7 +3830,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
         updateLabels();
 
         document.getElementById('inject-salient-btn')?.addEventListener('click', () => {
-          cuePulse = 1.35;
+          cuePulse = 2.0;
         });
 
         document.getElementById('reset-sim-btn')?.addEventListener('click', () => {
@@ -3707,13 +3867,15 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
             const epsInt = Math.sin(frame * 0.08) * 0.15;
             cuePulse *= 0.82;
 
+            // Somatic-marker modulation scales interoceptive precision, never the threshold
+            const betaSM = cfg === 'CFG-FULL' ? 0.5 * Math.cos(frame * 0.05) : 0;
+
             // Evidence integration S_t
-            S_t = Math.max(0, 0.88 * S_t + 0.22 * pi * (epsExt + 0.5 * epsInt));
+            S_t = Math.max(0, 0.88 * S_t + 0.22 * pi * (epsExt + 0.5 * Math.exp(betaSM) * epsInt));
 
             // Effective threshold theta_eff
-            const betaSM = cfg === 'CFG-FULL' ? 0.15 * Math.cos(frame * 0.05) : 0;
-            const refPenalty = cfg === 'CFG-CORE-R' ? refractory : 0;
-            const thetaEff = Math.max(0.2, theta0 + M_t - V_t + refPenalty - betaSM);
+            const refPenalty = cfg !== 'CFG-CORE' ? refractory : 0;
+            const thetaEff = Math.max(0.2, theta0 + M_t - V_t + refPenalty);
 
             // Logistic ignition propensity B_t
             const B_t = 1 / (1 + Math.exp(-k * (S_t - thetaEff)));
@@ -3721,7 +3883,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
 
             if (ignited === 1) {
               ignitionCount++;
-              if (cfg === 'CFG-CORE-R') {
+              if (cfg !== 'CFG-CORE') {
                 refractory = 0.85;
               }
               S_t *= 0.45;
@@ -3883,7 +4045,7 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
         }
 
         // Plot Margin Configuration
-        const PAD = { top: 28, right: 20, bottom: 42, left: 52 };
+        const PAD = { top: 28, right: 20, bottom: 42, left: 60 };
 
         function zToX(z, plotW) {
           return PAD.left + ((z - Z_MIN) / (Z_MAX - Z_MIN)) * plotW;
@@ -3966,8 +4128,9 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
           ctx.fillText('Standardized Prediction-Error Magnitude |z|', PAD.left + plotW / 2, height - 14);
 
           ctx.save();
-          ctx.translate(14, PAD.top + plotH / 2);
+          ctx.translate(13, PAD.top + plotH / 2);
           ctx.rotate(-Math.PI / 2);
+          ctx.textBaseline = 'alphabetic';
           ctx.fillText('Ignition Propensity B(|z|)', 0, 0);
           ctx.restore();
 
@@ -4134,8 +4297,9 @@ def apgi_step(S_t, z_ext, pi_ext_rel, z_int, pi_int_rel, theta_eff,
           ctx.fillText('Standardized Prediction-Error Magnitude |z|', PAD.left + plotW / 2, height - 14);
 
           ctx.save();
-          ctx.translate(14, PAD.top + plotH / 2);
+          ctx.translate(13, PAD.top + plotH / 2);
           ctx.rotate(-Math.PI / 2);
+          ctx.textBaseline = 'alphabetic';
           ctx.fillText('Differential Effect ΔB(|z|)', 0, 0);
           ctx.restore();
 
