@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" data-season="winter">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APGI — Master Unified Interactive & WebGL Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       UNIFIED DESIGN TOKENS & SEASON SWAP (#38)
+       ========================================================================== */
+    :root, [data-season="winter"] {
+      --bg-canvas: #070A12;
+      --bg-surface: #0B0F19;
+      --bg-panel: rgba(17, 24, 39, 0.72);
+      --bg-elevated: #1E293B;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-blue: #00B4FF;
+      --accent-crimson: #FF3366;
+      --accent-gold: #FFCC00;
+      --accent-emerald: #00CC99;
+      --accent-violet: #9966FF;
+      --season-glow: rgba(0, 180, 255, 0.15);
+    }
+
+    [data-season="summer"] {
+      --bg-canvas: #14100C;
+      --bg-surface: #1A140F;
+      --bg-panel: rgba(31, 24, 18, 0.78);
+      --bg-elevated: #2D2219;
+      --border-subtle: rgba(255, 204, 0, 0.22);
+      --text-primary: #FFFBEB;
+      --text-secondary: #D6C7B2;
+      --accent-blue: #FFCC00;
+      --accent-crimson: #FF5533;
+      --accent-gold: #00CC99;
+      --accent-emerald: #00B4FF;
+      --accent-violet: #FF3366;
+      --season-glow: rgba(255, 204, 0, 0.18);
+    }
+
+    @property --grad-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible, [tabindex]:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       GLOBAL OVERLAYS: PRELOADER, CURTAIN, GRAIN, VIGNETTE, CRT, CURSORS
+       ========================================================================== */
+    #page-preloader {
+      position: fixed; inset: 0; z-index: 10000; background: #05070D;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+    }
+    #page-preloader.loaded { transform: translateY(-100%); pointer-events: none; }
+    .loader-bar { width: 220px; height: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .loader-fill { height: 100%; width: 0%; background: var(--accent-blue); animation: bootFill 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes bootFill { to { width: 100%; } }
+
+    #curtain-wipe {
+      position: fixed; inset: 0; z-index: 9995; background: var(--accent-blue);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+      pointer-events: none; display: flex; align-items: center; justify-content: center;
+      color: #05070D; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+    }
+    #curtain-wipe.active { transform: scaleY(1); transform-origin: top; }
+
+    #curved-wipe-overlay {
+      position: fixed; inset: 0; background: var(--accent-crimson); z-index: 9994;
+      pointer-events: none; clip-path: circle(0% at 50% 100%);
+      transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 1.25rem;
+    }
+    #curved-wipe-overlay.active { clip-path: circle(150% at 50% 100%); }
+
+    body.crt-active::after {
+      content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.28) 50%),
+                  linear-gradient(90deg, rgba(255,0,0,0.04), rgba(0,255,0,0.02), rgba(0,0,255,0.04));
+      background-size: 100% 3px, 6px 100%;
+    }
+
+    .scroll-progress-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet), var(--accent-crimson));
+      transform-origin: 0% 50%; transform: scaleX(0); z-index: 9000;
+      animation: growProgress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes growProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .film-grain {
+      position: fixed; inset: 0; z-index: 8500; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .cinematic-vignette {
+      position: fixed; inset: 0; z-index: 8400; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 58%, rgba(0,0,0,0.7) 100%);
+      transition: box-shadow 0.4s ease;
+    }
+    body.letterbox-on .cinematic-vignette { box-shadow: inset 0 46px 0 #000, inset 0 -46px 0 #000; }
+
+    .cursor-blend-dot {
+      position: fixed; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF;
+      mix-blend-mode: difference; pointer-events: none; transform: translate(-50%, -50%); z-index: 9500;
+    }
+    .cursor-trail-ring {
+      position: fixed; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(0,180,255,0.65); pointer-events: none; transform: translate(-50%, -50%); z-index: 9499;
+    }
+    .cursor-goo-blob {
+      position: fixed; width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(153,102,255,0.22), rgba(0,180,255,0.08) 55%, transparent 75%);
+      filter: blur(18px); pointer-events: none; transform: translate(-50%, -50%); z-index: 1;
+    }
+
+    .aurora-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 20%, rgba(0,180,255,0.14), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 25%, rgba(153,102,255,0.14), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 50% 85%, rgba(0,204,153,0.10), transparent 70%);
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift { 0% { transform: scale(1) translate(0, 0); } 100% { transform: scale(1.08) translate(-2%, 2%); } }
+
+    #webgl-bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.3; pointer-events: none; }
+
+    /* ==========================================================================
+       MAIN LAYOUT & CARDS
+       ========================================================================== */
+    .main-wrapper {
+      position: relative; z-index: 2; background: transparent;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem; }
+    section.snap-band { scroll-snap-align: start; padding: 4.5rem 0; border-bottom: 1px solid var(--border-subtle); background: rgba(7,10,18,0.45); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.75rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.5rem; }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
+    .bento-span-8 { grid-column: span 8; }
+    .bento-span-6 { grid-column: span 6; }
+    .bento-span-4 { grid-column: span 4; }
+    @media (max-width: 900px) {
+      .bento-span-8, .bento-span-6, .bento-span-4 { grid-column: span 12; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .glass-card {
+      background: var(--bg-panel); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.5rem;
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 45%, rgba(0,180,255,0.08) 100%);
+      backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-radius: 18px; border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.55), inset 0 -1px 2px rgba(0,180,255,0.25), 0 20px 40px rgba(0,0,0,0.5);
+      padding: 1.5rem;
+    }
+    .gradient-border-box { position: relative; border-radius: 14px; padding: 1.5rem; background: #0D1322; z-index: 1; }
+    .gradient-border-box::before {
+      content: ""; position: absolute; inset: -1.5px; border-radius: 15.5px;
+      background: conic-gradient(from var(--grad-angle), var(--accent-blue), var(--accent-violet), var(--accent-crimson), var(--accent-emerald), var(--accent-blue));
+      z-index: -1; animation: spinBorder 4s linear infinite;
+    }
+    @keyframes spinBorder { to { --grad-angle: 360deg; } }
+
+    .mono-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-blue); display: block; margin-bottom: 0.35rem; }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.65rem; margin-bottom: 1.1rem;
+    }
+    .btn-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; padding: 0.35rem 0.75rem;
+      border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-pill:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    /* ==========================================================================
+       MODULE-SPECIFIC STYLES
+       ========================================================================== */
+    /* Spotlight Hero & Gradient Text */
+    .spotlight-hero { position: relative; padding: 3rem 2.25rem; border-radius: 18px; border: 1px solid var(--border-subtle); background: rgba(11,15,25,0.72); overflow: hidden; margin-bottom: 2rem; }
+    .spotlight-hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(to right, rgba(0,180,255,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,180,255,0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle 220px at var(--hx, 50%) var(--hy, 50%), black, transparent);
+      -webkit-mask-image: radial-gradient(circle 220px at var(--hx, 50%) var(--hy, 50%), black, transparent);
+    }
+    .gradient-text-anim {
+      font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+      background: linear-gradient(90deg, #FFFFFF, var(--accent-blue), var(--accent-violet), var(--accent-emerald), #FFFFFF);
+      background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+    @keyframes textShimmer { to { background-position: 250% center; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* Before/After Hero */
+    .ba-hero { position: relative; height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-subtle); user-select: none; touch-action: pan-y; }
+    .ba-layer { position: absolute; inset: 0; padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .ba-after { background: radial-gradient(circle at 80% 30%, var(--season-glow), transparent 60%), #080C14; }
+    .ba-before { background: #F8FAFC; color: #0B0F19; clip-path: inset(0 50% 0 0); }
+    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--accent-crimson); pointer-events: none; box-shadow: 0 0 12px var(--accent-crimson); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px;
+      border-radius: 50%; background: var(--accent-crimson); color: #fff; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem; display: grid; place-items: center; cursor: ew-resize;
+    }
+
+    /* Marquee & Video Ribbon */
+    .marquee-wrap { overflow: hidden; display: flex; mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+    .marquee-track { display: flex; gap: 2rem; padding: 0.75rem 0; width: max-content; animation: marqueeSlide 24s linear infinite; white-space: nowrap; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeSlide { to { transform: translateX(-50%); } }
+    .ribbon-item { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); }
+    .ribbon-item span { color: var(--accent-emerald); margin-right: 0.45rem; }
+
+    /* Scroll Text Reveal */
+    .scroll-reveal-text { font-size: clamp(1.35rem, 2.7vw, 2.15rem); font-weight: 600; line-height: 1.35; max-width: 900px; }
+    .scroll-reveal-text span { opacity: 0.2; transition: opacity 0.3s ease, color 0.3s ease; }
+    .scroll-reveal-text span.lit { opacity: 1; color: var(--text-primary); }
+
+    /* Exploded Architecture (#20) */
+    .exploded-stage { height: 260px; display: grid; place-items: center; perspective: 1000px; cursor: pointer; }
+    .iso-stack { position: relative; width: 190px; height: 190px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); }
+    .iso-layer {
+      position: absolute; inset: 0; border-radius: 8px; border: 1.5px solid var(--layer-color);
+      background: rgba(11,15,25,0.9); display: flex; flex-direction: column; justify-content: space-between;
+      padding: 0.85rem; transform: translateZ(calc(var(--z) * 12px)); transition: transform 0.65s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .exploded-stage.is-exploded .iso-layer { transform: translateZ(calc(var(--z) * 52px - 48px)); }
+    .iso-label { color: var(--layer-color); font: 600 0.68rem 'JetBrains Mono', monospace; }
+    .iso-sub { color: var(--text-secondary); font: 0.62rem 'JetBrains Mono', monospace; }
+
+    /* Holographic Card (#1) & 3D Parallax (#28) */
+    .holo-card {
+      height: 220px; border-radius: 12px; position: relative; background: #0F172A; border: 1px solid rgba(255,255,255,0.16);
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+      transform-style: preserve-3d; transition: transform 0.15s ease-out; overflow: hidden; cursor: crosshair;
+    }
+    .holo-card::before {
+      content: ""; position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0; transition: opacity 0.25s; pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,180,255,0.3), rgba(153,102,255,0.18) 35%, rgba(255,51,102,0.12) 60%, transparent 80%);
+    }
+    .holo-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), black, transparent);
+      -webkit-mask-image: radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), black, transparent);
+    }
+    .holo-card:hover::before { opacity: 1; }
+
+    .parallax-stage { height: 220px; perspective: 800px; display: grid; place-items: center; background: #080C14; border-radius: 10px; }
+    .parallax-card { width: 220px; height: 130px; border: 1px solid var(--accent-emerald); border-radius: 8px; background: rgba(0,204,153,0.08); transform-style: preserve-3d; display: grid; place-items: center; position: relative; }
+    .p-layer-1 { transform: translateZ(20px); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-emerald); }
+    .p-layer-2 { position: absolute; inset: 10px; border: 1px dashed rgba(255,255,255,0.22); transform: translateZ(42px); border-radius: 6px; pointer-events: none; }
+
+    /* Liquid Metal (#5), Liquid Distortion (#22), Buttons (#3, #7, #23) */
+    .liquid-metal-orb {
+      width: 130px; height: 130px; margin: 1.25rem auto;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #94A3B8 35%, #1E293B 75%, #00B4FF 100%);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      box-shadow: inset -10px -10px 24px rgba(0,0,0,0.8), 0 0 25px rgba(0,180,255,0.25);
+      animation: liquidMorph 6s ease-in-out infinite;
+    }
+    @keyframes liquidMorph { 0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } 50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; } }
+
+    .liquid-stage { height: 200px; position: relative; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: 8px; background: #080C14; cursor: move; }
+    .liquid-manifold {
+      position: absolute; inset: -20px;
+      background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0 13px, rgba(0,180,255,0.22) 14px 15px, transparent 16px),
+                        linear-gradient(rgba(0,204,153,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,204,153,0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px; filter: url(#apgi-liquid-filter); transition: transform 0.12s;
+    }
+    .liquid-caption { position: absolute; left: 0.75rem; bottom: 0.75rem; border: 1px solid rgba(0,204,153,0.25); border-radius: 4px; background: rgba(11,15,25,0.9); color: var(--accent-emerald); padding: 0.25rem 0.5rem; font: 0.68rem 'JetBrains Mono', monospace; }
+
+    .btn-playground { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: center; padding: 1.5rem 0; }
+    .magnetic-btn, .magnetic-link { padding: 0.65rem 1.2rem; border: 1px solid var(--accent-blue); background: rgba(0,180,255,0.08); color: var(--text-primary); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.15s ease-out; }
+    .roll-btn { padding: 0.65rem 1.2rem; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-primary); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; cursor: pointer; overflow: hidden; }
+    .roll-inner { display: block; height: 1.2em; overflow: hidden; position: relative; }
+    .roll-inner span { display: block; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+    .roll-inner span:last-child { position: absolute; top: 100%; left: 0; color: var(--accent-gold); }
+    .roll-btn:hover .roll-inner span { transform: translateY(-100%); }
+
+    .venom-wrap { filter: url(#svg-venom-goo); position: relative; display: inline-block; }
+    .venom-btn { padding: 0.65rem 1.35rem; background: var(--accent-crimson); color: #fff; border: none; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; cursor: pointer; position: relative; z-index: 2; }
+    .venom-drop { position: absolute; width: 14px; height: 14px; background: var(--accent-crimson); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); z-index: 1; }
+    .venom-wrap:hover .venom-drop:nth-child(2) { transform: translate(-42px, -20px) scale(1.2); }
+    .venom-wrap:hover .venom-drop:nth-child(3) { transform: translate(36px, 16px) scale(1.3); }
+    .venom-wrap:hover .venom-drop:nth-child(4) { transform: translate(-24px, 22px) scale(0.9); }
+
+    /* Scrollytelling + Pinning + Stacking Cards */
+    .scrolly-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 820px) { .scrolly-grid { grid-template-columns: 1fr; } }
+    .pinned-monitor { position: sticky; top: 5.5rem; }
+    .stack-cards-col { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stack-card-item { position: sticky; top: calc(5.5rem + var(--idx, 0) * 1.25rem); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; box-shadow: 0 -10px 25px rgba(0,0,0,0.45); }
+
+    /* Horizontal Scroll, Cover Flow, Spiral Gallery */
+    .h-scroll-track { display: flex; gap: 1.15rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+    .h-scroll-track::-webkit-scrollbar { height: 6px; }
+    .h-scroll-track::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+    .h-card { min-width: 240px; height: 140px; scroll-snap-align: start; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .coverflow-stage { display: flex; align-items: center; justify-content: center; gap: 0.4rem; height: 190px; perspective: 900px; }
+    .cf-item { width: 120px; height: 140px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 8px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; cursor: pointer; transition: transform 0.4s ease, border-color 0.4s ease; }
+
+    .spiral-stage { position: relative; height: 210px; display: grid; place-items: center; }
+    .spiral-node { position: absolute; width: 40px; height: 40px; border-radius: 6px; border: 1px solid var(--accent-violet); background: rgba(153,102,255,0.14); display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; transition: transform 0.25s ease; }
+    .spiral-node:hover { transform: scale(1.25) !important; z-index: 10; background: var(--accent-violet); color: #fff; }
+
+    /* FLIP, Accordion, Hover Reveal, Trail */
+    .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    .flip-tile { height: 68px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 6px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-blue); }
+    .accordion-row { display: flex; height: 170px; gap: 0.5rem; }
+    .acc-panel { flex: 1; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-elevated); padding: 0.85rem; overflow: hidden; transition: flex 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.3s; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; }
+    .acc-panel:hover, .acc-panel:focus { flex: 3; border-color: var(--accent-emerald); }
+    .hr-row { padding: 0.8rem 0; border-bottom: 1px solid var(--border-subtle); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; cursor: pointer; display: flex; justify-content: space-between; }
+    .hr-row:hover { color: var(--accent-gold); }
+    #floating-preview {
+      position: fixed; width: 180px; height: 90px; border-radius: 8px; border: 1px solid var(--accent-gold); background: #080C14;
+      pointer-events: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.2s; z-index: 500;
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent-gold); box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+    }
+    .trail-zone { height: 170px; border: 1px dashed var(--border-subtle); border-radius: 8px; position: relative; overflow: hidden; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-secondary); cursor: crosshair; }
+    .trail-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-blue); pointer-events: none; animation: trailOut 0.65s ease-out forwards; }
+    @keyframes trailOut { to { transform: scale(0.1); opacity: 0; } }
+
+    /* Split-Flap, Halftone, ASCII */
+    .flap-row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; min-height: 60px; align-items: center; }
+    .flap-char {
+      width: 30px; height: 44px; background: #090D16; border: 1px solid rgba(255,255,255,0.14); border-radius: 5px;
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 600;
+      color: var(--accent-gold); position: relative; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
+    }
+    .flap-char::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.85); }
+    .flap-char.is-flipping { transform: scaleY(0.88); color: #fff; }
+    .halftone-card {
+      height: 170px; border-radius: 8px; background-color: #080C14;
+      background-image: radial-gradient(var(--accent-crimson) 1.5px, transparent 1.5px);
+      background-size: 10px 10px; background-position: var(--hx, 50%) var(--hy, 50%);
+      display: grid; place-items: center; transition: background-size 0.3s ease; cursor: crosshair;
+    }
+    .halftone-card:hover { background-size: 6px 6px; }
+    .halftone-card span { background: var(--bg-surface); padding: 0.35rem 0.75rem; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    .ascii-box { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; line-height: 1.25; background: #080C14; padding: 0.85rem; border-radius: 6px; color: var(--accent-emerald); white-space: pre; overflow: hidden; text-align: center; height: 165px; display: grid; align-items: center; }
+
+    /* Kinetic Font, Glitch, Mask Reveal, Prism Sticker, Skeleton */
+    .kinetic-var-font { font-size: 1.45rem; font-variation-settings: "wght" 350; transition: font-variation-settings 0.15s ease; }
+    .glitch-text { position: relative; font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700; display: inline-block; }
+    .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; opacity: 0.75; }
+    .glitch-text::before { color: var(--accent-crimson); clip-path: inset(15% 0 55% 0); animation: glitchShift 2.2s infinite linear alternate-reverse; }
+    .glitch-text::after { color: var(--accent-blue); clip-path: inset(60% 0 10% 0); animation: glitchShift 1.7s infinite linear alternate; }
+    @keyframes glitchShift { 0% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 100% { transform: translate(-1px, 0); } }
+    .mask-reveal-card { position: relative; height: 160px; border-radius: 10px; background: #090D16; border: 1px solid var(--border-subtle); display: grid; place-items: center; overflow: hidden; }
+    .mask-secret-layer {
+      position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,180,255,0.22), rgba(153,102,255,0.25));
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent-gold);
+      mask-image: radial-gradient(circle 75px at var(--lx, 50%) var(--ly, 50%), black, transparent);
+      -webkit-mask-image: radial-gradient(circle 75px at var(--lx, 50%) var(--ly, 50%), black, transparent);
+    }
+    .prism-sticker { width: 128px; height: 128px; margin: 0.5rem auto; border-radius: 50%; background: conic-gradient(from 45deg, #00B4FF, #FF3366, #FFCC00, #00CC99, #9966FF, #00B4FF); padding: 3px; cursor: pointer; transition: transform 0.15s ease; }
+    .prism-sticker-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at var(--sx, 30%) var(--sy, 30%), rgba(255,255,255,0.65), #0F172A 65%); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; }
+    .skeleton-line { height: 12px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.05) 75%); background-size: 200% 100%; animation: shimmerSkeleton 1.6s infinite linear; margin-bottom: 0.65rem; }
+    @keyframes shimmerSkeleton { to { background-position: -200% 0; } }
+
+    /* Galaxy, Sky Tear, Eyes, Zoom */
+    .galaxy-box { height: 170px; border-radius: 8px; background: #060911; position: relative; overflow: hidden; display: grid; place-items: center; }
+    .galaxy-glow { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(153,102,255,0.45), rgba(0,180,255,0.15) 50%, transparent 70%); pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.25s; }
+    .galaxy-box:hover .galaxy-glow { opacity: 1; }
+    .sky-tear-box { height: 170px; border-radius: 8px; position: relative; overflow: hidden; cursor: pointer; background: #0F172A; }
+    .tear-under { position: absolute; inset: 0; background: linear-gradient(135deg, var(--accent-crimson), var(--accent-violet)); display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .tear-top { position: absolute; inset: 0; background: #1E293B; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transition: clip-path 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .sky-tear-box.is-torn .tear-top { clip-path: polygon(0 0, 100% 0, 100% 18%, 0 82%); }
+    .eyes-row { display: flex; gap: 1.5rem; justify-content: center; align-items: center; height: 170px; background: #080C14; border-radius: 8px; border: 1px solid var(--border-subtle); }
+    .eye-socket { width: 72px; height: 72px; border-radius: 50%; background: #F8FAFC; border: 2px solid var(--accent-blue); display: grid; place-items: center; }
+    .eye-pupil { width: 24px; height: 24px; border-radius: 50%; background: #0B0F19; box-shadow: inset 5px 0 var(--accent-blue); transition: transform 0.05s linear; }
+    .zoom-portal { height: 170px; border-radius: 8px; background: #080C14; border: 1px solid var(--border-subtle); display: grid; place-items: center; overflow: hidden; cursor: zoom-in; }
+    .zoom-target { padding: 1.25rem 1.75rem; border: 1px solid var(--accent-emerald); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; transition: transform 0.55s cubic-bezier(0.16,1,0.3,1); }
+    .zoom-portal.zoomed .zoom-target { transform: scale(2.4); background: var(--bg-surface); }
+
+    /* SVG Draw & Reveal */
+    .svg-draw-path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawStroke 3.2s ease-in-out infinite alternate; }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+    .svg-scroll-line { stroke-dasharray: 800; stroke-dashoffset: 800; animation: scrollDrawLine linear both; animation-timeline: view(); animation-range: entry 15% cover 65%; }
+    @keyframes scrollDrawLine { to { stroke-dashoffset: 0; } }
+
+    .reveal-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); transition-delay: calc(var(--stagger, 0) * 70ms); }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Dock & Reveal Footer */
+    .dock-bar {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 900;
+      background: rgba(17,24,39,0.88); backdrop-filter: blur(12px); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 0.5rem 0.85rem; display: flex; align-items: flex-end; gap: 0.65rem;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+    .dock-item { width: 40px; height: 40px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-primary); cursor: pointer; transition: width 0.15s ease, height 0.15s ease, border-color 0.2s; }
+    .dock-item:hover { border-color: var(--accent-blue); }
+    .footer-spacer { height: 240px; pointer-events: none; }
+    .reveal-footer { position: fixed; bottom: 0; left: 0; right: 0; height: 240px; z-index: 1; background: #05080F; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+
+    canvas { width: 100%; display: block; border-radius: 8px; background: #05080F; }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Filters -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="apgi-liquid-filter">
+        <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap id="disp" in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="svg-venom-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Overlays -->
+  <div id="page-preloader"><span class="mono-tag" style="margin:0;">INITIALIZING UNIFIED APGI SUITE</span><div class="loader-bar"><div class="loader-fill"></div></div></div>
+  <div id="curtain-wipe">VIEW TRANSITION // CURTAIN WIPE</div>
+  <div id="curved-wipe-overlay">PHASE TRANSITION // CURVED WIPE</div>
+  <div class="scroll-progress-bar"></div>
+  <div class="film-grain"></div>
+  <div class="cinematic-vignette"></div>
+  <div class="cursor-blend-dot" id="cursorDot"></div>
+  <div class="cursor-trail-ring" id="cursorRing"></div>
+  <div class="cursor-goo-blob" id="cursorBlob"></div>
+  <div class="aurora-bg"></div>
+  <canvas id="webgl-bg-canvas"></canvas>
+  <canvas id="confettiCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:9600; background:transparent;"></canvas>
+  <div id="floating-preview">[MANIFOLD PREVIEW]</div>
+
+  <div class="main-wrapper">
+    <!-- STICKY TOP CONTROL BAR -->
+    <header style="border-bottom:1px solid var(--border-subtle); padding:0.85rem 0; backdrop-filter:blur(12px); position:sticky; top:0; z-index:500; background:rgba(7,10,18,0.8);">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <span class="mono-tag" style="margin:0;">APGI // ALL UNIQUE ELEMENTS COMBINED</span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button class="btn-pill sfx-hover" id="btnSeason">Season Swap</button>
+          <button class="btn-pill sfx-hover" id="btnCrt">CRT</button>
+          <button class="btn-pill sfx-hover" id="btnWipe">Curved Wipe</button>
+          <button class="btn-pill sfx-hover" id="btnCurtain">Curtain Wipe</button>
+          <button class="btn-pill sfx-hover" id="btnViewTrans">View Trans</button>
+          <button class="btn-pill sfx-hover" id="btnLetterbox">Letterbox</button>
+          <button class="btn-pill sfx-hover" id="btnConfetti">Confetti</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BAND 1: SPOTLIGHT HERO + BEFORE/AFTER + RIBBON -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="spotlight-hero" id="spotlightHero">
+          <div class="spotlight-hero-grid"></div>
+          <span class="mono-tag">Spotlight Hero · Animated Gradient Text · Typewriter · Liquid Glass</span>
+          <h1 class="gradient-text-anim" style="margin-bottom:0.85rem;">Allostatic Precision-Gated Ignition</h1>
+          <p style="font-family:'JetBrains Mono',monospace; font-size:0.9rem; color:var(--accent-emerald); min-height:1.5em; margin-bottom:1.5rem;">
+            <span id="typewriterTarget"></span><span style="animation:blink 1s infinite;">█</span>
+          </p>
+          <div class="liquid-glass" style="max-width:660px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <span class="mono-tag" style="color:#fff;">Liquid Glass Material (iOS 26-Style)</span>
+              <p style="font-size:0.84rem; color:rgba(255,255,255,0.85);">Specular rim refraction with multi-layered backdrop saturation.</p>
+            </div>
+            <a href="#band-3d" class="magnetic-link sfx-hover" id="magLink">Magnetic Link →</a>
+          </div>
+        </div>
+
+        <div class="ba-hero" id="baHero">
+          <div class="ba-layer ba-after">
+            <span class="mono-tag" style="color:var(--accent-emerald);">AFTER // IGNITED STATE (Π · ε &gt; θ)</span>
+            <h2 style="font-size:1.85rem; margin-bottom:0.5rem;">Global Cortical Coherence</h2>
+            <p style="color:var(--text-secondary); max-width:480px;">Precision-gated ignition routes semantic parameters across temporal hierarchies.</p>
+          </div>
+          <div class="ba-layer ba-before" id="baBefore">
+            <span class="mono-tag" style="color:#0284C7;">BEFORE // SUBLIMINAL BASELINE</span>
+            <h2 style="font-size:1.85rem; margin-bottom:0.5rem;">Unfiltered Sensory Flux</h2>
+            <p style="color:#475569; max-width:480px;">High-entropy prediction errors remain below the allostatic activation threshold.</p>
+          </div>
+          <div class="ba-divider" id="baDivider"></div>
+          <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⇄</div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap" style="margin-top:2rem; border-block:1px solid var(--border-subtle); background:var(--bg-surface);">
+        <div class="marquee-track">
+          <span class="ribbon-item"><span>●</span>EP-0 THRESHOLD CALIBRATION</span>
+          <span class="ribbon-item"><span>●</span>EP-2 HYDRODYNAMIC MANIFOLD</span>
+          <span class="ribbon-item"><span>●</span>EP-5 TEMPORAL NESTING</span>
+          <span class="ribbon-item"><span>●</span>EP-7 EMPIRICAL BENCHMARKS</span>
+          <span class="ribbon-item"><span>●</span>EP-0 THRESHOLD CALIBRATION</span>
+          <span class="ribbon-item"><span>●</span>EP-2 HYDRODYNAMIC MANIFOLD</span>
+          <span class="ribbon-item"><span>●</span>EP-5 TEMPORAL NESTING</span>
+          <span class="ribbon-item"><span>●</span>EP-7 EMPIRICAL BENCHMARKS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: SCROLL TEXT REVEAL -->
+    <section class="snap-band">
+      <div class="container">
+        <span class="mono-tag">Scroll Text Reveal</span>
+        <p class="scroll-reveal-text" id="scrollRevealText">
+          Consciousness is not a continuous passive mirror of the world; it is an active, metabolically gated phase transition triggered when precision-weighted surprise crosses an allostatic threshold.
+        </p>
+      </div>
+    </section>
+
+    <!-- BAND 3: 3D, HOLOGRAPHIC, PARALLAX, EXPLODED VIEW -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="grid-3">
+          <div class="glass-card reveal-item" style="--stagger:0;">
+            <div class="card-head"><span>20 // Exploded Architecture</span><button class="btn-pill" id="explodeToggle">Toggle</button></div>
+            <div class="exploded-stage" id="explodedStage" tabindex="0" role="button">
+              <div class="iso-stack">
+                <div class="iso-layer" style="--z:0;--layer-color:var(--accent-violet)"><span class="iso-label">L0 // ALLOSTATIC DRIVE</span><span class="iso-sub">Homeostatic Priors</span></div>
+                <div class="iso-layer" style="--z:1;--layer-color:var(--accent-emerald)"><span class="iso-label">L1 // SENSORY MANIFOLD</span><span class="iso-sub">Prediction Error (ε)</span></div>
+                <div class="iso-layer" style="--z:2;--layer-color:var(--accent-gold)"><span class="iso-label">L2 // PRECISION GATE</span><span class="iso-sub">Gain Modulation (Π)</span></div>
+                <div class="iso-layer" style="--z:3;--layer-color:var(--accent-crimson)"><span class="iso-label">L3 // GLOBAL IGNITION</span><span class="iso-sub">Threshold Crossover (θ)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card reveal-item" style="--stagger:1;">
+            <div class="card-head"><span>01 // Holographic Card</span><span>Hover</span></div>
+            <div class="holo-card" id="holoCard">
+              <span class="mono-tag">APGI CORE AXIOM</span>
+              <div style="font-family:'JetBrains Mono',monospace; font-size:1.05rem;">I(t) = Θ[ Π(t) · ‖ε(t)‖ − θA(t) ]</div>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">Cursor-tracked interference field & micro-grid.</span>
+            </div>
+          </div>
+
+          <div class="glass-card reveal-item" style="--stagger:2;">
+            <div class="card-head"><span>28 // 3D Parallax</span><span>Move Pointer</span></div>
+            <div class="parallax-stage" id="parallaxStage">
+              <div class="parallax-card" id="parallaxCard">
+                <span class="p-layer-1">Z-DEPTH MANIFOLD</span>
+                <div class="p-layer-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: LIQUID METAL, LIQUID DISTORTION, BUTTON PLAYGROUND -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="card-head"><span>05 // Liquid Metal</span><span>Morphing</span></div>
+            <div class="liquid-metal-orb"></div>
+            <span style="font-size:0.75rem; color:var(--text-secondary); text-align:center;">Specular non-Newtonian droplet</span>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>22 // Liquid Distortion</span><span>Move Across</span></div>
+            <div class="liquid-stage" id="liquidStage">
+              <div class="liquid-manifold" id="liquidManifold"></div>
+              <span class="liquid-caption">HYDRODYNAMIC MANIFOLD // LIVE</span>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>03 Roll · 07 Magnetic · 23 Venom</span></div>
+            <div class="btn-playground">
+              <button class="roll-btn"><span class="roll-inner"><span>Text Roll</span><span>Triggered →</span></span></button>
+              <button class="magnetic-btn" id="magBtn">Magnetic</button>
+              <div class="venom-wrap">
+                <button class="venom-btn">Venom</button>
+                <span class="venom-drop"></span><span class="venom-drop"></span><span class="venom-drop"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: 3D SCENE, GAUSSIAN SPLATS, GPU PARTICLES, ODOMETER -->
+    <section class="snap-band" id="band-3d">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="glass-card bento-span-6 reveal-item" style="--stagger:0;">
+            <div class="card-head"><span>13 // 3D Wireframe Torus Scene</span><span>Drag to Rotate</span></div>
+            <canvas id="threeSceneCanvas" width="520" height="210"></canvas>
+          </div>
+          <div class="glass-card bento-span-6 reveal-item" style="--stagger:1;">
+            <div class="card-head"><span>14 // Gaussian Splatting 3D Cloud</span><span>Ellipsoids</span></div>
+            <canvas id="splatCanvas" width="520" height="210"></canvas>
+          </div>
+          <div class="gradient-border-box bento-span-8 reveal-item" style="--stagger:2;">
+            <div class="card-head"><span>34 // GPU-Style Vector Field Particles</span><span>Animated Stroke</span></div>
+            <canvas id="gpuParticleCanvas" width="700" height="190"></canvas>
+          </div>
+          <div class="glass-card bento-span-4 reveal-item" style="--stagger:3; justify-content:center; text-align:center;">
+            <span class="mono-tag">16 // Odometer Count-Up</span>
+            <div id="odometerVal" style="font-family:'JetBrains Mono',monospace; font-size:2.9rem; font-weight:700; color:var(--accent-gold); margin:0.5rem 0;">0.000</div>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Precision-Weighted Free Energy (nats)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: SCROLLYTELLING + PINNING + STACKING CARDS -->
+    <section class="snap-band" id="scrollyBand">
+      <div class="container">
+        <div class="scrolly-grid">
+          <div class="glass-card pinned-monitor">
+            <div class="card-head"><span>Pinned Canvas + Scroll Sequence</span><span id="seqFrameLabel">Phase 0%</span></div>
+            <canvas id="seqCanvas" width="440" height="220"></canvas>
+            <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.75rem;">Scroll past the stacked cards to scrub wave propagation across the threshold.</p>
+          </div>
+          <div class="stack-cards-col">
+            <div class="stack-card-item" style="--idx:0"><span class="mono-tag">STAGE 01 // SENSORY INPUT</span><h3>Subliminal Wave Perturbation</h3><p style="font-size:0.84rem; color:var(--text-secondary);">Incoming stimuli generate localized prediction errors without global broadcast.</p></div>
+            <div class="stack-card-item" style="--idx:1"><span class="mono-tag" style="color:var(--accent-gold)">STAGE 02 // PRECISION GATING</span><h3>Allostatic Gain Modulation</h3><p style="font-size:0.84rem; color:var(--text-secondary);">Neuromodulatory precision weights amplify salient signals while damping noise.</p></div>
+            <div class="stack-card-item" style="--idx:2"><span class="mono-tag" style="color:var(--accent-crimson)">STAGE 03 // GLOBAL IGNITION</span><h3>Non-Linear Phase Crossover</h3><p style="font-size:0.84rem; color:var(--text-secondary);">Once Π·ε exceeds threshold θ, recurrent reverberation locks into awareness.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: AUDIO VISUALIZER + SOUND-ON-HOVER -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="glass-card bento-span-8">
+            <div class="card-head"><span>23 // Sound-Reactive Audio Spectrum (Web Audio)</span><button class="btn-pill sfx-hover" id="btnAudioToggle">Start Synth Audio</button></div>
+            <canvas id="audioSpecCanvas" width="700" height="150"></canvas>
+          </div>
+          <div class="glass-card bento-span-4">
+            <div class="card-head"><span>33 // Sound-on-Hover</span><span>Tones</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+              <button class="btn-pill sfx-hover" data-freq="330" style="padding:0.9rem;">E4 // 330Hz</button>
+              <button class="btn-pill sfx-hover" data-freq="440" style="padding:0.9rem;">A4 // 440Hz</button>
+              <button class="btn-pill sfx-hover" data-freq="554" style="padding:0.9rem;">C#5 // 554Hz</button>
+              <button class="btn-pill sfx-hover" data-freq="659" style="padding:0.9rem;">E5 // 659Hz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 8: SVG DRAW-ON, SCROLL LINE, RIVE RIG -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="grid-3">
+          <div class="glass-card">
+            <div class="card-head"><span>04 // SVG Stroke Draw-On</span></div>
+            <svg viewBox="0 0 260 120" style="width:100%; height:120px;"><path class="svg-draw-path" d="M10 90 Q 65 10, 130 60 T 250 25" fill="none" stroke="#00B4FF" stroke-width="2.5" /><circle cx="130" cy="60" r="4" fill="#FF3366" /></svg>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>36 // SVG Line on Scroll</span></div>
+            <svg viewBox="0 0 260 120" style="width:100%; height:120px;"><polyline class="svg-scroll-line" points="10,100 55,85 95,92 140,25 185,45 250,15" fill="none" stroke="#00CC99" stroke-width="2.5" /></svg>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>21 // Rive-Style Vector Rig</span><button class="btn-pill sfx-hover" id="btnRigState">Toggle State</button></div>
+            <svg viewBox="0 0 260 120" style="width:100%; height:120px;">
+              <circle id="rigOuter" cx="130" cy="60" r="42" fill="none" stroke="#9966FF" stroke-width="1.5" stroke-dasharray="6 4" style="transition:all 0.5s;" />
+              <polygon id="rigCore" points="130,34 152,74 108,74" fill="rgba(0,180,255,0.25)" stroke="#00B4FF" stroke-width="2" style="transform-origin:130px 60px; transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1);" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 9: HORIZONTAL SCROLL, COVER FLOW, SPIRAL GALLERY -->
+    <section class="snap-band">
+      <div class="container">
+        <span class="mono-tag">18 // Horizontal Scroll</span>
+        <div class="h-scroll-track" style="margin-bottom:2rem;">
+          <div class="h-card"><span class="mono-tag">EP-0</span><strong>Threshold Baseline</strong><span style="font-size:0.74rem; color:var(--text-secondary);">Psychometric calibration</span></div>
+          <div class="h-card"><span class="mono-tag">EP-1</span><strong>Precision Weighting</strong><span style="font-size:0.74rem; color:var(--text-secondary);">Sensory gain estimation</span></div>
+          <div class="h-card"><span class="mono-tag">EP-2</span><strong>Fluid Manifold</strong><span style="font-size:0.74rem; color:var(--text-secondary);">Hydrodynamic state flow</span></div>
+          <div class="h-card"><span class="mono-tag">EP-3</span><strong>Allostatic Load</strong><span style="font-size:0.74rem; color:var(--text-secondary);">Homeostatic drift index</span></div>
+          <div class="h-card"><span class="mono-tag">EP-4</span><strong>Temporal Nesting</strong><span style="font-size:0.74rem; color:var(--text-secondary);">Multi-scale integration</span></div>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card"><div class="card-head"><span>11 // Cover Flow</span><span>Click Cards</span></div><div class="coverflow-stage" id="coverflowStage"><div class="cf-item">NODE 01</div><div class="cf-item">NODE 02</div><div class="cf-item">NODE 03</div><div class="cf-item">NODE 04</div></div></div>
+          <div class="glass-card"><div class="card-head"><span>24 // Spiral Gallery</span><span>Phyllotaxis</span></div><div class="spiral-stage" id="spiralStage"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 10: FLIP, ACCORDION, HOVER REVEAL, TRAIL -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="glass-card">
+            <div class="card-head"><span>15 // FLIP Layout Animation</span><button class="btn-pill" id="flipShuffle">Shuffle</button></div>
+            <div class="flip-grid" id="flipGrid">
+              <div class="flip-tile">α-WAVE</div><div class="flip-tile">β-GAIN</div><div class="flip-tile">γ-SYNC</div>
+              <div class="flip-tile">δ-SLOW</div><div class="flip-tile">θ-GATE</div><div class="flip-tile">ε-FLUX</div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>26 // Image Accordion</span><span>Hover / Focus</span></div>
+            <div class="accordion-row">
+              <div class="acc-panel" tabindex="0"><span class="mono-tag">01</span><strong>Sensory</strong></div>
+              <div class="acc-panel" tabindex="0"><span class="mono-tag">02</span><strong>Precision</strong></div>
+              <div class="acc-panel" tabindex="0"><span class="mono-tag">03</span><strong>Allostasis</strong></div>
+              <div class="acc-panel" tabindex="0"><span class="mono-tag">04</span><strong>Ignition</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-head"><span>14 // Hover Image Reveal</span><span>Hover Rows</span></div>
+            <div>
+              <div class="hr-row" data-preview="[FIG 1: CORTICAL WAVE]"><span>01. Hydrodynamic Cortex</span><span>↗</span></div>
+              <div class="hr-row" data-preview="[FIG 2: PRECISION GATE]"><span>02. Precision Gating Matrix</span><span>↗</span></div>
+              <div class="hr-row" data-preview="[FIG 3: TEMPORAL NEST]"><span>03. Nested Time Horizons</span><span>↗</span></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-head"><span>02 // Image / Vector Trail</span><span>Move Cursor</span></div>
+            <div class="trail-zone" id="trailZone">Move cursor to spawn vector trail</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 11: SPLIT-FLAP, HALFTONE, ASCII, KINETIC, GLITCH, MASK, PRISM, SKELETON -->
+    <section class="snap-band">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="glass-card"><div class="card-head"><span>09 // Split-Flap Display</span><button class="btn-pill" id="flapCycle">Cycle State</button></div><div class="flap-row" id="flapRow"></div></div>
+          <div class="glass-card"><div class="card-head"><span>36 // Halftone Hover</span><span>Move Pointer</span></div><div class="halftone-card" id="halftoneCard"><span>DENSITY MODULATION</span></div></div>
+          <div class="glass-card"><div class="card-head"><span>27 // ASCII Animation</span><span>Live Wave</span></div><pre class="ascii-box" id="asciiAnim"></pre></div>
+          <div class="glass-card"><div class="card-head"><span>33 // ASCII Reveal</span><button class="btn-pill" id="asciiReveal">Decode</button></div><pre class="ascii-box" id="asciiRevealBox" style="color:var(--accent-gold); font-size:0.9rem;">#X9@!%$0&amp;*?+~</pre></div>
+          <div class="glass-card"><div class="card-head"><span>06 // Kinetic Variable Font · 19 // Glitch</span></div><div class="kinetic-var-font" id="kineticVarFont" style="margin-bottom:1rem;">Move cursor horizontally to modulate weight (300 → 800)</div><div class="glitch-text" data-text="PHASE_BIFURCATION_ERR">PHASE_BIFURCATION_ERR</div></div>
+          <div class="glass-card"><div class="card-head"><span>22 // Spotlight Reveal Mask</span><span>Scan</span></div><div class="mask-reveal-card" id="maskRevealCard"><span style="color:var(--text-secondary); font-family:'JetBrains Mono',monospace; font-size:0.76rem;">Scan surface with pointer</span><div class="mask-secret-layer" id="maskSecretLayer">LATENT THRESHOLD θ = 0.742</div></div></div>
+          <div class="glass-card" style="text-align:center;"><div class="card-head"><span>38 // Holographic Prism Sticker</span></div><div class="prism-sticker sfx-hover" id="prismSticker"><div class="prism-sticker-inner"><span>APGI v1.1</span><span style="color:var(--accent-blue);">VERIFIED</span></div></div></div>
+          <div class="glass-card"><div class="card-head"><span>29 // Skeleton Shimmer Loader</span></div><div><div class="skeleton-line" style="width:45%"></div><div class="skeleton-line" style="width:92%"></div><div class="skeleton-line" style="width:76%"></div><div class="skeleton-line" style="width:60%"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 12: PARTICLES, DITHER, HEATMAP, BOIDS, GALAXY, SKY TEAR, EYES, ZOOM -->
+    <section class="snap-band" style="border-bottom:none;">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <div class="glass-card"><div class="card-head"><span>25 // Particle Portrait</span><span>Hover to Disperse</span></div><canvas id="particleCanvas" width="440" height="180"></canvas></div>
+          <div class="glass-card"><div class="card-head"><span>29 // Dither Explosion</span><button class="btn-pill" id="ditherBurst">Burst</button></div><canvas id="ditherCanvas" width="440" height="180"></canvas></div>
+          <div class="glass-card"><div class="card-head"><span>32 // Interactive Heat Map</span><span>Move Cursor</span></div><canvas id="heatmapCanvas" width="440" height="170"></canvas></div>
+          <div class="glass-card"><div class="card-head"><span>37 // Swimming Pixel Boids</span><span>Click to Feed</span></div><canvas id="pixelSwimCanvas" width="440" height="170"></canvas></div>
+          <div class="glass-card"><div class="card-head"><span>30 // Galaxy Hover Reveal</span></div><div class="galaxy-box" id="galaxyBox"><div class="galaxy-glow" id="galaxyGlow"></div><span style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; z-index:2;">DEEP ATTRACTOR BASIN</span></div></div>
+          <div class="glass-card"><div class="card-head"><span>31 // Sky Tear</span><span>Click</span></div><div class="sky-tear-box" id="skyTearBox"><div class="tear-under">LATENT MANIFOLD EXPOSED</div><div class="tear-top">CLICK TO TEAR SURFACE</div></div></div>
+          <div class="glass-card"><div class="card-head"><span>34 // Eyes That Follow You</span></div><div class="eyes-row" id="eyesRow"><div class="eye-socket"><div class="eye-pupil"></div></div><div class="eye-socket"><div class="eye-pupil"></div></div></div></div>
+          <div class="glass-card"><div class="card-head"><span>39 // Zoom Into The Screen</span><span>Click</span></div><div class="zoom-portal" id="zoomPortal"><div class="zoom-target">CORE SINGULARITY</div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DOCK MAGNIFICATION (#12) -->
+  <nav class="dock-bar" id="dockBar" aria-label="Module Dock">
+    <div class="dock-item" onclick="window.scrollTo({top:0,behavior:'smooth'})">TOP</div>
+    <div class="dock-item" onclick="document.getElementById('band-3d').scrollIntoView({behavior:'smooth'})">3D</div>
+    <div class="dock-item" onclick="document.getElementById('scrollyBand').scrollIntoView({behavior:'smooth'})">SEQ</div>
+    <div class="dock-item" onclick="document.getElementById('particleCanvas').scrollIntoView({behavior:'smooth'})">SIM</div>
+    <div class="dock-item" onclick="document.getElementById('btnSeason').click()">THM</div>
+    <div class="dock-item" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">END</div>
+  </nav>
+
+  <!-- REVEAL FOOTER (#16) -->
+  <div class="footer-spacer"></div>
+  <footer class="reveal-footer">
+    <span class="mono-tag">16 // REVEAL FOOTER // CURTAIN UNVEIL</span>
+    <h2 style="font-size:1.75rem; margin-bottom:0.5rem;">Allostatic Precision-Gated Ignition</h2>
+    <p style="color:var(--text-secondary); font-size:0.85rem; max-width:540px;">All unique UI, WebGL, Audio, SVG, and kinetic elements combined into a single self-contained file.</p>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Preloader
+    window.addEventListener("load", () => setTimeout(() => document.getElementById("page-preloader").classList.add("loaded"), 500));
+
+    // Top Bar Controls
+    document.getElementById("btnSeason").addEventListener("click", () => {
+      const html = document.documentElement;
+      html.setAttribute("data-season", html.getAttribute("data-season") === "winter" ? "summer" : "winter");
+    });
+    document.getElementById("btnCrt").addEventListener("click", () => document.body.classList.toggle("crt-active"));
+    document.getElementById("btnLetterbox").addEventListener("click", () => document.body.classList.toggle("letterbox-on"));
+    document.getElementById("btnWipe").addEventListener("click", () => {
+      const w = document.getElementById("curved-wipe-overlay"); w.classList.add("active"); setTimeout(() => w.classList.remove("active"), 800);
+    });
+    document.getElementById("btnCurtain").addEventListener("click", () => {
+      const c = document.getElementById("curtain-wipe"); c.classList.add("active"); setTimeout(() => c.classList.remove("active"), 700);
+    });
+    document.getElementById("btnViewTrans").addEventListener("click", () => {
+      const toggle = () => document.documentElement.style.filter = document.documentElement.style.filter ? "" : "hue-rotate(38deg)";
+      if (document.startViewTransition) document.startViewTransition(toggle); else toggle();
+    });
+
+    // Cursors + Eyes + Kinetic Variable Font
+    const dot = document.getElementById("cursorDot"), ring = document.getElementById("cursorRing"), blob = document.getElementById("cursorBlob");
+    const pupils = document.querySelectorAll(".eye-pupil");
+    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 }, ringPos = { ...mouse }, blobPos = { ...mouse };
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      dot.style.left = `${mouse.x}px`; dot.style.top = `${mouse.y}px`;
+      document.getElementById("kineticVarFont").style.fontVariationSettings = `"wght" ${Math.round(300 + (mouse.x / window.innerWidth) * 500)}`;
+      pupils.forEach(p => {
+        const r = p.parentElement.getBoundingClientRect();
+        const ang = Math.atan2(mouse.y - (r.top + r.height / 2), mouse.x - (r.left + r.width / 2));
+        const d = Math.min(16, Math.hypot(mouse.x - (r.left + r.width / 2), mouse.y - (r.top + r.height / 2)) * 0.06);
+        p.style.transform = `translate(${Math.cos(ang) * d}px, ${Math.sin(ang) * d}px)`;
+      });
+    }, { passive: true });
+
+    const animateCursors = () => {
+      ringPos.x += (mouse.x - ringPos.x) * 0.18; ringPos.y += (mouse.y - ringPos.y) * 0.18;
+      ring.style.left = `${ringPos.x}px`; ring.style.top = `${ringPos.y}px`;
+      blobPos.x += (mouse.x - blobPos.x) * 0.08; blobPos.y += (mouse.y - blobPos.y) * 0.08;
+      blob.style.left = `${blobPos.x}px`; blob.style.top = `${blobPos.y}px`;
+      requestAnimationFrame(animateCursors);
+    };
+    if (!reduceMotion) animateCursors();
+
+    // WebGL Background Shader
+    const glCanvas = document.getElementById("webgl-bg-canvas"), gl = glCanvas.getContext("webgl");
+    if (gl) {
+      const resizeGl = () => { glCanvas.width = window.innerWidth; glCanvas.height = window.innerHeight; gl.viewport(0, 0, glCanvas.width, glCanvas.height); };
+      resizeGl(); window.addEventListener("resize", resizeGl);
+      const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+      const fs = `precision mediump float; uniform float t; uniform vec2 r; void main(){ vec2 uv = gl_FragCoord.xy / r.xy; float w = sin(uv.x * 8.0 + t) * cos(uv.y * 8.0 - t * 0.7); gl_FragColor = vec4(mix(vec3(0.02,0.05,0.12), vec3(0.0,0.45,0.75), smoothstep(-0.6,0.8,w)), 1.0); }`;
+      const comp = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram(); gl.attachShader(prog, comp(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uT = gl.getUniformLocation(prog, "t"), uR = gl.getUniformLocation(prog, "r");
+      const drawGl = (ms) => { gl.uniform1f(uT, ms * 0.001); gl.uniform2f(uR, glCanvas.width, glCanvas.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!reduceMotion) requestAnimationFrame(drawGl); };
+      requestAnimationFrame(drawGl);
+    }
+
+    // Spotlight Hero & Typewriter
+    const hero = document.getElementById("spotlightHero");
+    hero.addEventListener("mousemove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--hx", `${e.clientX - r.left}px`); hero.style.setProperty("--hy", `${e.clientY - r.top}px`); });
+    const twEl = document.getElementById("typewriterTarget"), twPhrases = ["Thresholds make consciousness selective.", "The cortex computes like water.", "Consciousness nests across time."];
+    let pIdx = 0, cIdx = 0, del = false;
+    (function tickTw() {
+      const cur = twPhrases[pIdx]; twEl.textContent = cur.slice(0, cIdx);
+      if (!del && cIdx < cur.length) { cIdx++; setTimeout(tickTw, 55); }
+      else if (!del && cIdx === cur.length) { del = true; setTimeout(tickTw, 1500); }
+      else if (del && cIdx > 0) { cIdx--; setTimeout(tickTw, 28); }
+      else { del = false; pIdx = (pIdx + 1) % twPhrases.length; setTimeout(tickTw, 300); }
+    })();
+
+    // Before/After Slider
+    const baHero = document.getElementById("baHero"), baBefore = document.getElementById("baBefore"), baDivider = document.getElementById("baDivider"), baHandle = document.getElementById("baHandle");
+    let baDrag = false;
+    const setBa = (v) => { const pct = Math.max(8, Math.min(92, v)); baBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`; baDivider.style.left = `${pct}%`; baHandle.style.left = `${pct}%`; baHandle.setAttribute("aria-valuenow", String(Math.round(pct))); };
+    baHero.addEventListener("pointerdown", e => { baDrag = true; setBa(((e.clientX - baHero.getBoundingClientRect().left) / baHero.getBoundingClientRect().width) * 100); });
+    window.addEventListener("pointermove", e => { if (baDrag) setBa(((e.clientX - baHero.getBoundingClientRect().left) / baHero.getBoundingClientRect().width) * 100); });
+    window.addEventListener("pointerup", () => baDrag = false);
+    baHandle.addEventListener("keydown", e => { const c = Number(baHandle.getAttribute("aria-valuenow")); if (e.key === "ArrowLeft") setBa(c - 5); if (e.key === "ArrowRight") setBa(c + 5); });
+
+    // Scroll Reveal Text & Scroll Sequence
+    const revealP = document.getElementById("scrollRevealText");
+    revealP.innerHTML = revealP.textContent.trim().split(/\s+/).map(w => `<span>${w} </span>`).join("");
+    const wordSpans = revealP.querySelectorAll("span");
+    const seqCanvas = document.getElementById("seqCanvas"), seqCtx = seqCanvas.getContext("2d"), seqLabel = document.getElementById("seqFrameLabel");
+    function drawSequenceFrame(t) {
+      seqLabel.textContent = `Phase ${Math.round(t * 100)}%`;
+      const w = seqCanvas.width, h = seqCanvas.height;
+      seqCtx.clearRect(0, 0, w, h);
+      seqCtx.strokeStyle = "rgba(255,51,102,0.5)"; seqCtx.setLineDash([5, 5]);
+      seqCtx.beginPath(); seqCtx.moveTo(0, h * 0.35); seqCtx.lineTo(w, h * 0.35); seqCtx.stroke(); seqCtx.setLineDash([]);
+      seqCtx.strokeStyle = t > 0.6 ? "#FF3366" : "#00B4FF"; seqCtx.lineWidth = 2.5; seqCtx.beginPath();
+      for (let x = 0; x < w; x += 4) {
+        const amp = (18 + t * 80) * Math.exp(-Math.pow((x - w * 0.5) / (80 + t * 90), 2));
+        const y = h * 0.65 - Math.sin(x * 0.05 - t * 14) * amp;
+        x === 0 ? seqCtx.moveTo(x, y) : seqCtx.lineTo(x, y);
+      }
+      seqCtx.stroke();
+    }
+    drawSequenceFrame(0);
+    window.addEventListener("scroll", () => {
+      const r = revealP.getBoundingClientRect();
+      const lit = Math.floor(Math.max(0, Math.min(1, (window.innerHeight * 0.8 - r.top) / (r.height + 120))) * wordSpans.length);
+      wordSpans.forEach((s, i) => s.classList.toggle("lit", i <= lit));
+      const b = document.getElementById("scrollyBand").getBoundingClientRect();
+      drawSequenceFrame(Math.max(0, Math.min(1, -b.top / Math.max(1, b.height - window.innerHeight * 0.5))));
+    }, { passive: true });
+
+    // Exploded View, Holographic Card, 3D Parallax, Liquid Distortion
+    const explodedStage = document.getElementById("explodedStage"), explodeToggle = document.getElementById("explodeToggle");
+    const toggleExplode = () => explodedStage.classList.toggle("is-exploded");
+    explodedStage.addEventListener("click", toggleExplode); explodeToggle.addEventListener("click", toggleExplode);
+    if (!reduceMotion) setTimeout(() => explodedStage.classList.add("is-exploded"), 600);
+
+    const holoCard = document.getElementById("holoCard");
+    holoCard.addEventListener("mousemove", e => {
+      const r = holoCard.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      holoCard.style.setProperty("--mx", `${(x / r.width) * 100}%`); holoCard.style.setProperty("--my", `${(y / r.height) * 100}%`);
+      if (!reduceMotion) holoCard.style.transform = `rotateX(${((y / r.height) - 0.5) * -14}deg) rotateY(${((x / r.width) - 0.5) * 14}deg)`;
+    });
+    holoCard.addEventListener("mouseleave", () => holoCard.style.transform = "none");
+
+    const pStage = document.getElementById("parallaxStage"), pCard = document.getElementById("parallaxCard");
+    pStage.addEventListener("mousemove", e => { const r = pStage.getBoundingClientRect(); pCard.style.transform = `rotateX(${((e.clientY - r.top) / r.height - 0.5) * -28}deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 28}deg)`; });
+    pStage.addEventListener("mouseleave", () => pCard.style.transform = "none");
+
+    const liquidStage = document.getElementById("liquidStage"), liquidManifold = document.getElementById("liquidManifold"), turb = document.getElementById("turb"), disp = document.getElementById("disp");
+    let liqPhase = 0;
+    (function animLiq() { liqPhase += 0.015; if (!reduceMotion) { turb.setAttribute("baseFrequency", `${(0.014 + Math.sin(liqPhase) * 0.003).toFixed(4)} ${(0.022 + Math.cos(liqPhase) * 0.003).toFixed(4)}`); requestAnimationFrame(animLiq); } })();
+    liquidStage.addEventListener("pointermove", e => { const r = liquidStage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; disp.setAttribute("scale", String(14 + Math.abs(x) * 28)); liquidManifold.style.transform = `translate(${-x * 8}px, ${-y * 8}px)`; });
+    liquidStage.addEventListener("pointerleave", () => { disp.setAttribute("scale", "18"); liquidManifold.style.transform = "translate(0,0)"; });
+
+    // Magnetic Button & Link
+    ["magBtn", "magLink"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("mousemove", e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.35}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`; });
+      el.addEventListener("mouseleave", () => el.style.transform = "none");
+    });
+
+    // Intersection Observer + Odometer
+    const odoEl = document.getElementById("odometerVal"); let odoDone = false;
+    const obs = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        if (entry.target.contains(odoEl) && !odoDone) {
+          odoDone = true; let v = 0;
+          const iv = setInterval(() => { v += 0.048; if (v >= 1.618) { odoEl.textContent = "1.618"; clearInterval(iv); } else odoEl.textContent = v.toFixed(3); }, 28);
+        }
+      }
+    }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal-item").forEach(el => obs.observe(el));
+
+    // Cover Flow & Spiral Gallery
+    const cfItems = document.querySelectorAll(".cf-item"); let activeCf = 1;
+    const renderCf = () => cfItems.forEach((el, i) => { const d = i - activeCf, a = Math.abs(d); el.style.transform = `translateX(${d * 24}px) rotateY(${d * -30}deg) scale(${1 - a * 0.14})`; el.style.zIndex = 10 - a; el.style.borderColor = d === 0 ? "var(--accent-blue)" : "var(--border-subtle)"; });
+    cfItems.forEach((el, i) => el.addEventListener("click", () => { activeCf = i; renderCf(); })); renderCf();
+
+    const spiralStage = document.getElementById("spiralStage");
+    for (let i = 0; i < 14; i++) {
+      const n = document.createElement("div"); n.className = "spiral-node";
+      const a = i * 0.72, rad = 14 + i * 6;
+      n.style.transform = `translate(${Math.cos(a) * rad}px, ${Math.sin(a) * rad}px)`; n.textContent = `S${i + 1}`;
+      spiralStage.appendChild(n);
+    }
+
+    // FLIP, Hover Reveal, Trail
+    document.getElementById("flipShuffle").addEventListener("click", () => {
+      const g = document.getElementById("flipGrid"), tiles = [...g.children], pos = new Map(tiles.map(t => [t, t.getBoundingClientRect()]));
+      tiles.sort(() => Math.random() - 0.5).forEach(t => g.appendChild(t));
+      tiles.forEach(t => { const o = pos.get(t), n = t.getBoundingClientRect(); t.animate([{ transform: `translate(${o.left - n.left}px,${o.top - n.top}px)` }, { transform: "translate(0,0)" }], { duration: reduceMotion ? 1 : 500, easing: "cubic-bezier(.16,1,.3,1)" }); });
+    });
+
+    const fp = document.getElementById("floating-preview");
+    document.querySelectorAll(".hr-row").forEach(r => {
+      r.addEventListener("mouseenter", () => { fp.textContent = r.dataset.preview; fp.style.opacity = "1"; });
+      r.addEventListener("mousemove", e => { fp.style.left = `${e.clientX + 100}px`; fp.style.top = `${e.clientY}px`; });
+      r.addEventListener("mouseleave", () => fp.style.opacity = "0");
+    });
+
+    const trailZone = document.getElementById("trailZone");
+    trailZone.addEventListener("pointermove", e => {
+      const r = trailZone.getBoundingClientRect(), d = document.createElement("span"); d.className = "trail-dot";
+      d.style.left = `${e.clientX - r.left - 5}px`; d.style.top = `${e.clientY - r.top - 5}px`;
+      trailZone.appendChild(d); setTimeout(() => d.remove(), 650);
+    });
+
+    // Split-Flap, Halftone, ASCII
+    const alphabet = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", flapStates = ["IGNITION ON ", "PROTOCOL EP0", "SUBLIMINAL  ", "CRITICALITY "], flapRow = document.getElementById("flapRow"), flapSlots = [];
+    for (let i = 0; i < 12; i++) { const c = document.createElement("div"); c.className = "flap-char"; flapRow.appendChild(c); flapSlots.push(c); }
+    let flapIdx = 0;
+    const flipTo = txt => { const pad = txt.padEnd(12, " ").slice(0, 12); flapSlots.forEach((cell, i) => { let st = 4 + i * 2; const iv = setInterval(() => { cell.classList.add("is-flipping"); if (st-- > 0) cell.textContent = alphabet[Math.floor(Math.random() * alphabet.length)]; else { cell.textContent = pad[i]; cell.classList.remove("is-flipping"); clearInterval(iv); } }, 40); }); };
+    flipTo(flapStates[0]);
+    document.getElementById("flapCycle").addEventListener("click", () => flipTo(flapStates[++flapIdx % flapStates.length]));
+
+    const ht = document.getElementById("halftoneCard");
+    ht.addEventListener("pointermove", e => { const r = ht.getBoundingClientRect(); ht.style.setProperty("--hx", `${e.clientX - r.left}px`); ht.style.setProperty("--hy", `${e.clientY - r.top}px`); });
+
+    const asciiAnim = document.getElementById("asciiAnim"); let aF = 0;
+    setInterval(() => {
+      let out = ""; for (let y = 0; y < 8; y++) { for (let x = 0; x < 38; x++) { const v = Math.sin(x * 0.3 + aF * 0.25 + y * 0.5); out += v > 0.45 ? "█" : v > 0 ? "▓" : "·"; } out += "\n"; }
+      asciiAnim.textContent = out; aF++;
+    }, 95);
+
+    document.getElementById("asciiReveal").addEventListener("click", () => {
+      const box = document.getElementById("asciiRevealBox"), target = "PRECISION GATING"; let step = 0;
+      const iv = setInterval(() => { box.textContent = target.split("").map((ch, i) => i < step ? ch : alphabet[Math.floor(Math.random() * alphabet.length)]).join(""); if (++step > target.length) clearInterval(iv); }, 55);
+    });
+
+    // Mask Reveal, Prism Sticker, Galaxy, Sky Tear, Zoom
+    const maskCard = document.getElementById("maskRevealCard"), maskLayer = document.getElementById("maskSecretLayer");
+    maskCard.addEventListener("mousemove", e => { const r = maskCard.getBoundingClientRect(); maskLayer.style.setProperty("--lx", `${e.clientX - r.left}px`); maskLayer.style.setProperty("--ly", `${e.clientY - r.top}px`); });
+    const sticker = document.getElementById("prismSticker");
+    sticker.addEventListener("mousemove", e => { const r = sticker.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * 100, py = ((e.clientY - r.top) / r.height) * 100; sticker.style.setProperty("--sx", `${px}%`); sticker.style.setProperty("--sy", `${py}%`); sticker.style.transform = `perspective(400px) rotateX(${(py - 50) * -0.4}deg) rotateY(${(px - 50) * 0.4}deg)`; });
+    sticker.addEventListener("mouseleave", () => sticker.style.transform = "none");
+    const gb = document.getElementById("galaxyBox"), gg = document.getElementById("galaxyGlow");
+    gb.addEventListener("mousemove", e => { const r = gb.getBoundingClientRect(); gg.style.left = `${e.clientX - r.left}px`; gg.style.top = `${e.clientY - r.top}px`; });
+    document.getElementById("skyTearBox").addEventListener("click", function () { this.classList.toggle("is-torn"); });
+    document.getElementById("zoomPortal").addEventListener("click", function () { this.classList.toggle("zoomed"); });
+
+    // Rive Vector Rig
+    let rigOn = false;
+    document.getElementById("btnRigState").addEventListener("click", () => { rigOn = !rigOn; document.getElementById("rigCore").style.transform = rigOn ? "rotate(180deg) scale(1.25)" : "none"; document.getElementById("rigOuter").setAttribute("r", rigOn ? "52" : "42"); document.getElementById("rigOuter").setAttribute("stroke", rigOn ? "#FF3366" : "#9966FF"); });
+
+    // 3D Torus, Gaussian Splats, GPU Particles
+    const c3d = document.getElementById("threeSceneCanvas"), ctx3d = c3d.getContext("2d"); let rotY = 0, rotX = 0.4, drag3d = false;
+    c3d.addEventListener("mousedown", () => drag3d = true); window.addEventListener("mouseup", () => drag3d = false);
+    c3d.addEventListener("mousemove", e => { if (drag3d) { rotY += e.movementX * 0.015; rotX += e.movementY * 0.015; } });
+
+    const splatC = document.getElementById("splatCanvas"), splatCtx = splatC.getContext("2d");
+    const splats = Array.from({ length: 160 }, (_, i) => { const phi = Math.acos(-1 + (2 * i) / 160), theta = Math.sqrt(160 * Math.PI) * phi; return { x: Math.cos(theta) * Math.sin(phi) * 68, y: Math.sin(theta) * Math.sin(phi) * 68, z: Math.cos(phi) * 68, col: i % 3 === 0 ? "rgba(0,180,255,0.45)" : i % 3 === 1 ? "rgba(153,102,255,0.45)" : "rgba(0,204,153,0.45)" }; });
+
+    const gpuC = document.getElementById("gpuParticleCanvas"), gpuCtx = gpuC.getContext("2d");
+    const gpuPts = Array.from({ length: 600 }, () => ({ x: Math.random() * gpuC.width, y: Math.random() * gpuC.height }));
+
+    // Particle Portrait, Dither, Heat Map, Boids
+    const pCanvas = document.getElementById("particleCanvas"), pCtx = pCanvas.getContext("2d");
+    const pts = Array.from({ length: 140 }, (_, i) => { const a = (i / 140) * Math.PI * 2, rad = 48 + (i % 3) * 14, hx = 220 + Math.cos(a) * rad, hy = 90 + Math.sin(a) * rad * 0.85; return { x: hx, y: hy, hx, hy, vx: 0, vy: 0 }; });
+    let pMouse = { x: -999, y: -999 };
+    pCanvas.addEventListener("mousemove", e => { const r = pCanvas.getBoundingClientRect(); pMouse = { x: (e.clientX - r.left) * (440 / r.width), y: (e.clientY - r.top) * (180 / r.height) }; });
+    pCanvas.addEventListener("mouseleave", () => pMouse = { x: -999, y: -999 });
+
+    const dCanvas = document.getElementById("ditherCanvas"), dCtx = dCanvas.getContext("2d"); let ditherDots = [];
+    const burst = () => { ditherDots = Array.from({ length: 240 }, (_, i) => { const a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 4.5; return { x: 220, y: 90, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: i % 2 === 0 ? "#00B4FF" : "#FFCC00" }; }); };
+    burst(); document.getElementById("ditherBurst").addEventListener("click", burst);
+
+    const hCanvas = document.getElementById("heatmapCanvas"), hCtx = hCanvas.getContext("2d");
+    hCanvas.addEventListener("mousemove", e => { const r = hCanvas.getBoundingClientRect(), x = (e.clientX - r.left) * (440 / r.width), y = (e.clientY - r.top) * (170 / r.height), g = hCtx.createRadialGradient(x, y, 2, x, y, 28); g.addColorStop(0, "rgba(255,51,102,0.35)"); g.addColorStop(0.5, "rgba(255,204,0,0.15)"); g.addColorStop(1, "rgba(0,180,255,0)"); hCtx.fillStyle = g; hCtx.fillRect(0, 0, 440, 170); });
+
+    const sCanvas = document.getElementById("pixelSwimCanvas"), sCtx = sCanvas.getContext("2d");
+    const swimmers = Array.from({ length: 16 }, (_, i) => ({ x: Math.random() * 440, y: Math.random() * 170, vx: 1.2 + Math.random(), vy: (Math.random() - 0.5) * 0.8, col: i % 2 === 0 ? "#00CC99" : "#00B4FF" }));
+    sCanvas.addEventListener("click", e => { const r = sCanvas.getBoundingClientRect(), tx = (e.clientX - r.left) * (440 / r.width), ty = (e.clientY - r.top) * (170 / r.height); swimmers.forEach(s => { s.vx = (tx - s.x) * 0.03; s.vy = (ty - s.y) * 0.03; }); });
+
+    // Confetti
+    const confC = document.getElementById("confettiCanvas"), confCtx = confC.getContext("2d"); let confetti = [];
+    document.getElementById("btnConfetti").addEventListener("click", () => {
+      confC.width = window.innerWidth; confC.height = window.innerHeight;
+      const cols = ["#00B4FF", "#FF3366", "#FFCC00", "#00CC99", "#9966FF"];
+      for (let i = 0; i < 100; i++) confetti.push({ x: confC.width / 2, y: 70, vx: (Math.random() - 0.5) * 14, vy: Math.random() * 8 + 2, col: cols[i % cols.length], life: 1 });
+    });
+
+    // Unified Canvas Animation Loop
+    function tickAll(ms) {
+      const t = ms * 0.001; if (!drag3d) rotY += 0.012;
+      ctx3d.clearRect(0, 0, c3d.width, c3d.height); ctx3d.strokeStyle = "#00B4FF"; ctx3d.beginPath();
+      for (let i = 0; i <= 140; i++) { const u = (i / 140) * Math.PI * 2, x0 = (46 + 17 * Math.cos(3 * u)) * Math.cos(2 * u), y0 = (46 + 17 * Math.cos(3 * u)) * Math.sin(2 * u), z0 = 17 * Math.sin(3 * u), x1 = x0 * Math.cos(rotY) - z0 * Math.sin(rotY), z1 = z0 * Math.cos(rotY) + x0 * Math.sin(rotY), y2 = y0 * Math.cos(rotX) - z1 * Math.sin(rotX); i === 0 ? ctx3d.moveTo(260 + x1 * 1.4, 105 + y2 * 1.4) : ctx3d.lineTo(260 + x1 * 1.4, 105 + y2 * 1.4); }
+      ctx3d.stroke();
+
+      splatCtx.clearRect(0, 0, splatC.width, splatC.height);
+      splats.forEach(s => { const x1 = s.x * Math.cos(t * 0.7) - s.z * Math.sin(t * 0.7), z1 = s.z * Math.cos(t * 0.7) + s.x * Math.sin(t * 0.7), sc = 220 / (220 + z1); splatCtx.fillStyle = s.col; splatCtx.beginPath(); splatCtx.ellipse(260 + x1 * sc, 105 + s.y * sc, 8 * sc, 3.5 * sc, t + s.y * 0.02, 0, Math.PI * 2); splatCtx.fill(); });
+
+      gpuCtx.fillStyle = "rgba(5,8,15,0.18)"; gpuCtx.fillRect(0, 0, gpuC.width, gpuC.height); gpuCtx.fillStyle = "#00CC99";
+      gpuPts.forEach(p => { const a = Math.sin(p.x * 0.012 + t) + Math.cos(p.y * 0.015 - t); p.x = (p.x + Math.cos(a) * 1.8 + gpuC.width) % gpuC.width; p.y = (p.y + Math.sin(a) * 1.8 + gpuC.height) % gpuC.height; gpuCtx.fillRect(p.x, p.y, 1.8, 1.8); });
+
+      pCtx.clearRect(0, 0, 440, 180); pCtx.fillStyle = "#00B4FF";
+      pts.forEach(p => { const dx = p.x - pMouse.x, dy = p.y - pMouse.y, d = Math.hypot(dx, dy); if (d < 55) { p.vx += (dx / d) * 2; p.vy += (dy / d) * 2; } p.vx = (p.vx + (p.hx - p.x) * 0.08) * 0.82; p.vy = (p.vy + (p.hy - p.y) * 0.08) * 0.82; p.x += p.vx; p.y += p.vy; pCtx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3); });
+
+      dCtx.fillStyle = "rgba(5,8,15,0.22)"; dCtx.fillRect(0, 0, 440, 180);
+      ditherDots.forEach(dp => { if (dp.life <= 0) return; dp.x += dp.vx; dp.y += dp.vy; dp.life -= 0.018; dCtx.fillStyle = dp.col; dCtx.globalAlpha = Math.max(0, dp.life); dCtx.fillRect(Math.round(dp.x / 4) * 4, Math.round(dp.y / 4) * 4, 3, 3); }); dCtx.globalAlpha = 1;
+
+      sCtx.clearRect(0, 0, 440, 170);
+      swimmers.forEach(s => { s.x = (s.x + s.vx + 440) % 440; s.y += s.vy; if (s.y > 170 || s.y < 0) s.vy *= -1; const dir = s.vx >= 0 ? 1 : -1; sCtx.fillStyle = s.col; sCtx.fillRect(s.x, s.y, 8, 4); sCtx.fillRect(s.x - dir * 4, s.y - 2, 3, 8); });
+
+      if (confetti.length) { confCtx.clearRect(0, 0, confC.width, confC.height); confetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life -= 0.015; confCtx.fillStyle = p.col; confCtx.globalAlpha = Math.max(0, p.life); confCtx.fillRect(p.x, p.y, 6, 6); }); confCtx.globalAlpha = 1; confetti = confetti.filter(p => p.life > 0); }
+      if (!reduceMotion) requestAnimationFrame(tickAll);
+    }
+    requestAnimationFrame(tickAll);
+
+    // Web Audio API (Visualizer + Hover Tones)
+    let audioCtx = null, analyser = null, audioOn = false, synthIv = null;
+    const specC = document.getElementById("audioSpecCanvas"), specCtx = specC.getContext("2d"), freqData = new Uint8Array(32);
+    const ensureAudio = () => { if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); analyser = audioCtx.createAnalyser(); analyser.fftSize = 64; analyser.connect(audioCtx.destination); } if (audioCtx.state === "suspended") audioCtx.resume(); };
+    document.querySelectorAll(".sfx-hover").forEach(el => el.addEventListener("mouseenter", () => { try { ensureAudio(); const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = Number(el.dataset.freq) || 520; g.gain.setValueAtTime(0.025, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1); o.connect(g); g.connect(analyser); o.start(); o.stop(audioCtx.currentTime + 0.11); } catch (e) {} }));
+    document.getElementById("btnAudioToggle").addEventListener("click", function () {
+      ensureAudio(); audioOn = !audioOn; this.textContent = audioOn ? "Stop Synth Audio" : "Start Synth Audio";
+      if (audioOn) { const notes = [220, 277.18, 329.63, 440, 554.37]; let st = 0; synthIv = setInterval(() => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "triangle"; o.frequency.value = notes[st++ % notes.length]; g.gain.setValueAtTime(0.05, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32); o.connect(g); g.connect(analyser); o.start(); o.stop(audioCtx.currentTime + 0.33); }, 320); } else clearInterval(synthIv);
+    });
+    (function drawSpec() { specCtx.clearRect(0, 0, specC.width, specC.height); if (analyser) analyser.getByteFrequencyData(freqData); const bw = specC.width / 32; for (let i = 0; i < 32; i++) { const val = analyser ? freqData[i] : (Math.sin(Date.now() * 0.004 + i * 0.4) + 1) * 28, h = (val / 255) * specC.height * 0.85; specCtx.fillStyle = i % 2 === 0 ? "#00B4FF" : "#9966FF"; specCtx.fillRect(i * bw + 3, specC.height - h, bw - 6, h); } requestAnimationFrame(drawSpec); })();
+
+    // Dock Magnification
+    const dockBar = document.getElementById("dockBar"), dockItems = document.querySelectorAll(".dock-item");
+    dockBar.addEventListener("mousemove", e => dockItems.forEach(it => { const r = it.getBoundingClientRect(), sc = Math.max(1, 1.45 - Math.abs(e.clientX - (r.left + r.width / 2)) / 110); it.style.width = `${40 * sc}px`; it.style.height = `${40 * sc}px`; }));
+    dockBar.addEventListener("mouseleave", () => dockItems.forEach(it => { it.style.width = "40px"; it.style.height = "40px"; }));
+  </script>
+</body>
+</html>
