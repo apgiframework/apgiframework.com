@@ -149,14 +149,13 @@
     /* ---- See also: related pages for research content ---- */
     var related = {
       "/framework-paper.html": ["/liquid-networks-paper.html", "/epistemic-architecture-paper.html", "/how-to-falsify-apgi.html"],
-      "/liquid-networks-paper.html": ["/framework-paper.html", "/epistemic-architecture-paper.html", "/apgi_protocol_reference.html"],
+      "/liquid-networks-paper.html": ["/framework-paper.html", "/epistemic-architecture-paper.html", "/how-to-falsify-apgi.html"],
       "/epistemic-architecture-paper.html": ["/framework-paper.html", "/how-to-falsify-apgi.html", "/papers-index.html"],
-      "/how-to-falsify-apgi.html": ["/apgi_protocol_reference.html", "/framework-paper.html", "/epistemic-architecture-paper.html"],
-      "/apgi_protocol_reference.html": ["/how-to-falsify-apgi.html", "/framework-paper.html", "/apgi-experiments.html"],
-      "/apgi-experiments.html": ["/apgi_protocol_reference.html", "/apgi-software-system.html", "/how-to-falsify-apgi.html"],
-      "/apgi-software-system.html": ["/apgi-experiments.html", "/framework-paper.html", "/app-appendix.html"],
-      "/app-appendix.html": ["/apgi-software-system.html", "/papers-index.html", "/framework-paper.html"],
-      "/papers-index.html": ["/how-to-falsify-apgi.html", "/apgi_protocol_reference.html", "/about.html"],
+      "/how-to-falsify-apgi.html": ["/framework-paper.html", "/epistemic-architecture-paper.html", "/software-experiments.html"],
+      "/software-experiments.html": ["/software-system.html", "/how-to-falsify-apgi.html", "/papers-index.html"],
+      "/software-system.html": ["/software-experiments.html", "/framework-paper.html", "/app-appendix.html"],
+      "/app-appendix.html": ["/software-system.html", "/papers-index.html", "/framework-paper.html"],
+      "/papers-index.html": ["/how-to-falsify-apgi.html", "/software-experiments.html", "/about.html"],
       "/about.html": ["/papers-index.html", "/faq.html", "/contact.html"],
       "/faq.html": ["/about.html", "/papers-index.html", "/contact.html"]
     };
@@ -165,9 +164,8 @@
       "/liquid-networks-paper.html": "Conscious Access Through Liquid Network Dynamics",
       "/epistemic-architecture-paper.html": "Epistemic Architecture: Evaluating Theories of Conscious Access",
       "/how-to-falsify-apgi.html": "How to Falsify APGI",
-      "/apgi_protocol_reference.html": "Empirical Protocol Reference",
-      "/apgi-experiments.html": "Experiment Paradigms",
-      "/apgi-software-system.html": "APGI Software System",
+      "/software-experiments.html": "Experiment Paradigms",
+      "/software-system.html": "APGI Software System",
       "/app-appendix.html": "Appendix",
       "/papers-index.html": "Research Papers",
       "/about.html": "About APGI",

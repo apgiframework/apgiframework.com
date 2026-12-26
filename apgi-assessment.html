@@ -10,7 +10,7 @@
 <meta property="og:title" content="APGI Cognitive Processing Assessment" />
 <meta property="og:description" content="Four short behavioural tasks and a brief questionnaire that produce a personal session signature. Research tool, not a clinical instrument." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://www.apgiframework.com/apgi-apgi-assessment.html" />
+<meta property="og:url" content="https://www.apgiframework.com/apgi-assessment.html" />
 <meta property="og:image" content="https://www.apgiframework.com/assets/images/APGI-Framework-Diagram.png" />
 <meta property="og:site_name" content="APGI Framework" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -1616,7 +1616,7 @@ function download(name, blob) { const a = document.createElement("a"); a.href = 
 function icsRetest() {
   const d = new Date(Date.now() + CONFIG.retestDays * 864e5), f = x => x.toISOString().slice(0, 10).replace(/-/g, "");
   return new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//APGI//Assessment//EN", "BEGIN:VEVENT", `UID:${S.sessionId}@apgiframework.com`, `DTSTAMP:${f(new Date())}T000000Z`, `DTSTART;VALUE=DATE:${f(d)}`,
-    "SUMMARY:Retake the APGI assessment (see what moved)", `DESCRIPTION:Retake the APGI assessment ${CONFIG.retestDays}-21 days after your first session. ${CONFIG.ids.site}/apgi-apgi-assessment.html`, "END:VEVENT", "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" });
+    "SUMMARY:Retake the APGI assessment (see what moved)", `DESCRIPTION:Retake the APGI assessment ${CONFIG.retestDays}-21 days after your first session. ${CONFIG.ids.site}/apgi-assessment.html`, "END:VEVENT", "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" });
 }
 /**
  * MODULE: Results Display

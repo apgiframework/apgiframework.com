@@ -34,7 +34,7 @@ REQUIRED_HEADERS = [
     "Permissions-Policy",
 ]
 MUST_NOT_SHIP = [
-    "/apgi-assessment.html",
+    "/assessment.html",
     "/assessment-onepage.html",
     "/state-assessment.html",
     "/quiz-signature.html",
