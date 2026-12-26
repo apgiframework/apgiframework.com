@@ -663,6 +663,37 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
 }
   /* Narrow phones only: keep long headings inside the viewport */
     @media (max-width: 389px) { h1.font-display { font-size: 1.625rem; } h2.font-display { font-size: 1.25rem; overflow-wrap: anywhere; } }
+
+  /* Utilities the markup uses but the precompiled block leaves out */
+    .h-0\.5 { height: 0.125rem; }
+    .h-10 { height: 2.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .min-h-\[290px\] { min-height: 290px; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .ml-auto { margin-left: auto; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .gap-x-6 { column-gap: 1.5rem; }
+    .gap-y-4 { row-gap: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .rounded-full { border-radius: 9999px; }
+    .border-dashed { border-style: dashed; }
+    .cursor-crosshair { cursor: crosshair; }
+    .bg-blue-enigma\/10 { background-color: color-mix(in srgb, var(--apgi-blue-surface) 10%, transparent); }
+    .bg-cipher-red\/10 { background-color: color-mix(in srgb, var(--apgi-red) 10%, transparent); }
+    @media (min-width: 640px) { .sm\:min-h-\[320px\] { min-height: 320px; } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* 1024–1279 px: the full menu does not fit beside search, so use the menu button */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      body > header nav.hidden { display: none; }
+      #mobile-menu-btn { display: inline-flex; }
+      #mobile-nav-drawer:not(.hidden) { display: block; }
+    }
+    @media (min-width: 1280px) { #site-search { width: 14rem; } #theme-toggle, #theme-toggle + div > button { flex-shrink: 0; } }
   </style>
 
   <!-- 3 of 3 · Plain HTML, focus, reduced motion and print -->
@@ -673,18 +704,7 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
        HTML in class="apgi-native" and it takes the same look with no
        classes at all. Utilities always win over these rules.
        ------------------------------------------------------------------ */
-    /* Utilities that components use but the precompiled block leaves out */
-    main .h-0\.5 { height: 0.125rem; }
-    main .h-10 { height: 2.5rem; }
-    main .mb-3 { margin-bottom: 0.75rem; }
     main .mt-3 { margin-top: 0.75rem; }
-    main .ml-auto { margin-left: auto; }
-    main .font-medium { font-weight: 500; }
-    main .rounded-full { border-radius: 9999px; }
-    main .border-dashed { border-style: dashed; }
-    main .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    main .bg-blue-enigma\/10 { background-color: color-mix(in srgb, var(--apgi-blue-surface) 10%, transparent); }
-    main .bg-cipher-red\/10 { background-color: color-mix(in srgb, var(--apgi-red) 10%, transparent); }
 
     :where(.apgi-native) { font-size: 0.875rem; line-height: 1.625; }
     :where(.apgi-native) > * + *:not(script) { margin-top: 1rem; }
@@ -743,13 +763,6 @@ html { font-size: calc(100% * var(--apgi-text-scale, 1)); }
     .apgi-native :disabled { opacity: 0.55; cursor: not-allowed; }
     dialog.apgi-native, [popover].apgi-native { margin: auto; max-width: min(34rem, calc(100% - 2rem)); padding: 1.5rem; color: var(--apgi-ink); background: var(--apgi-canvas); border: 2px solid var(--apgi-ink-border); border-radius: 8px; box-shadow: 6px 8px 0 var(--apgi-shadow-window); }
     dialog.apgi-native::backdrop { background: var(--apgi-overlay); }
-
-    /* 1024–1199 px: the full menu does not fit beside search, so use the menu button */
-    @media (min-width: 1024px) and (max-width: 1199px) {
-      body > header nav.hidden { display: none; }
-      #mobile-menu-btn { display: inline-flex; }
-      #mobile-nav-drawer:not(.hidden) { display: block; }
-    }
 
     /* Visible keyboard focus everywhere, in the theme-toggle style */
     :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--apgi-red-text); outline-offset: 2px; }
